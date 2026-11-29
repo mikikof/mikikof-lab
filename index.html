@@ -34,6 +34,7 @@
   --tool-flashcards: #4338ca;
   --tool-python: #1f6db0;
   --tool-turtle: #5f7a1a;
+  --tool-subnet: #8a3f72;
   --tool-joho1: #17675c;       /* 情報Ⅰの一覧（joho1/） */
   --tool-joho1-pale: #e8f1ee;
   --tool-joho1-line: #c3dbd3;
@@ -254,6 +255,7 @@ a { color: inherit; text-decoration: none; }
 .tool-card.flashcards   { --tool-accent: var(--tool-flashcards); }
 .tool-card.python       { --tool-accent: var(--tool-python); }
 .tool-card.turtle       { --tool-accent: var(--tool-turtle); }
+.tool-card.subnet       { --tool-accent: var(--tool-subnet); }
 .tool-card.joho1        { --tool-accent: var(--tool-joho1); }
 .tool-card.coming    { --tool-accent: var(--tool-coming); }
 
@@ -601,9 +603,23 @@ a { color: inherit; text-decoration: none; }
       <div class="tool-cta">enter the lab →</div>
     </a>
 
+    <!-- Tool 9: サブネットマスク特講（subnet-mask/ は本人の 1 本の写し） -->
+    <a href="subnet-mask/" class="tool-card subnet">
+      <div class="tool-meta">
+        <span class="tool-num">09</span>
+        <span class="tool-status live">live</span>
+      </div>
+      <div class="tool-name">Subnet Studio</div>
+      <div class="tool-en">Move the boundary, read the 32 bits</div>
+      <p class="tool-desc">
+        サブネットマスク特講。IPアドレスとマスクのビットを動かし、ネットワークの範囲と AND・OR の計算を確かめる教材。確認問題が 6 問あります。
+      </p>
+      <div class="tool-cta">enter the lab →</div>
+    </a>
+
     <!--
       新しいツールを追加する場合、上記の tool-card をコピーして調整してください。
-      カテゴリクラス: column / daisu-column / lectures / practices / quiz / flashcards / python / turtle / joho1 / coming
+      カテゴリクラス: column / daisu-column / lectures / practices / quiz / flashcards / python / turtle / subnet / joho1 / coming
       幅いっぱいのカード: wide（情報Ⅰの一覧だけ）
       ステータスクラス: live / coming
     -->

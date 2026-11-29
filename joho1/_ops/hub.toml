@@ -484,7 +484,7 @@ title = "単語帳"
 desc  = "用語をカード・赤シート・4択・辞書で覚えます。"
 
 # --- ほかの道具 -----------------------------------------------------------------
-# プログラミング実験室は別の公開リポ（mikikof/programming-lab）。中の各回の頁に解答 PDF へのリンクがある。
+# プログラミング実験室（第5〜12回）とフローチャート（第1〜4回）は別の公開リポ（mikikof/programming-lab。フローチャートは flow/）。中に解答 PDF へのリンクがある。
 [[tools]]
 title = "解説ツール"
 url   = "https://mikikof.github.io/joho-explainer/"
@@ -496,6 +496,11 @@ url   = "https://mikikof.github.io/joho-quiz/"
 desc  = "速さと正答率で、授業の内容を復習します。"
 
 [[tools]]
+title = "フローチャート 第1〜4回"
+url   = "https://mikikof.github.io/programming-lab/flow/"
+desc  = "順次・選択・反復の流れを、図を 1 段ずつ動かして確かめます。"
+
+[[tools]]
 title = "プログラミング実験室"
 url   = "https://mikikof.github.io/programming-lab/"
 desc  = "擬似言語のプログラムを、予想してから 1 行ずつ動かします。"
@@ -504,3 +509,8 @@ desc  = "擬似言語のプログラムを、予想してから 1 行ずつ動�
 title = "Turtle Lab"
 url   = "turtle-lab/"
 desc  = "Python のタートルを 1 行ずつ動かし、位置と向きを確かめます。"
+
+[[tools]]
+title = "サブネットマスク特講"
+url   = "subnet-mask/"
+desc  = "IPアドレスとマスクのビットを動かし、範囲と台数を確かめます。"
