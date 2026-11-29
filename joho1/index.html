@@ -2,341 +2,588 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#1f3648">
 <meta name="apple-mobile-web-app-title" content="情報Ⅰ">
 <meta name="description" content="学習ノート、ベストフィット、Web資料を、章と POINT の順に並べています。">
 <title>情報Ⅰの一覧｜mikikof.lab</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffffff'/%3E%3Crect x='5' y='7' width='22' height='5' rx='2.5' fill='%23253a5c'/%3E%3Crect x='5' y='14' width='16' height='5' rx='2.5' fill='%236b3622'/%3E%3Crect x='5' y='21' width='19' height='5' rx='2.5' fill='%2322513a'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231f3648' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23e3c77d' d='M9 5h14v3h-4.5v16H23v3H9v-3h4.5V8H9z'/%3E%3Cpath fill='none' stroke='%23c9a54e' d='M2.5 2.5h27v27h-27z'/%3E%3C/svg%3E">
 <!-- 生成物: joho1/_ops/build_hub.py が _ops/hub.toml から組む。手で直さない。 -->
-<style>
-:root{
- --ink:#23272e;--sub:#4a515c;--mute:#565e6b;--line:#e1e4e9;--soft:#f3f4f6;--focus:#2f5fa3;
- --note-bg:#e2e9f3;--note-fg:#253a5c;--note-tint:#f6f8fb;--note-line:#d6dfec;
- --web-bg:#f2e3da;--web-fg:#6b3622;--web-tint:#fcf7f4;--web-line:#ecdcd2;
- --bf-bg:#dcebe1;--bf-fg:#22513a;--bf-tint:#f5f9f6;--bf-line:#d2e3d7;
- --tg-bg:#e9e5f1;--tg-hover:#dfd9eb;--tg-fg:#3b3262;
- --stick:122px;
-}
+<style>:root{color-scheme:light;
+--ink:#1f3648;--ink2:#4a5d6e;--line:#b7c6d3;--soft:#eef3f7;--mist:#dfe8ef;
+--navy:#1f3648;--navy2:#14273a;--navy3:#34506a;--steel:#456d8f;--deep:#396683;
+--gold:#c9a54e;--goldt:#e3c77d;--red:#d42b23;--red-dk:#9e1c16;--sky:#9fd9f0;--sky1:#e3f4fb;--sky-dk:#4fa7cf;
+--jp:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+--min:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho",YuMincho,"Noto Serif JP","Noto Serif CJK JP",serif;
+--disp:"Bodoni 72",Didot,"Bodoni MT","Times New Roman","Noto Serif",serif;
+--gut:16px;--rad:6px;--H:59px;--T:54px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:#fff;color:var(--ink);line-break:strict;overflow-wrap:anywhere;
- font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
- font-weight:500;font-size:16px;line-height:1.7}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
-.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-/* 折り返し: 文節で折り（auto-phrase）、最後の行に 1 字だけ残さない（pretty）。
-   教材のカードの説明は pretty だけにする（auto-phrase を当てると 360px で 8 枚が 2 行を超えて切れた） */
-h1,.lead,h2,.ttl,.vt,.note,.empty p,.k-kai .desc{word-break:auto-phrase;text-wrap:pretty}
-.desc{text-wrap:pretty}
-.wrap{max-width:960px;margin:0 auto;padding:0 16px 48px;
- padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
-
-/* 上 */
-.top{padding:10px 0 12px}
-.crumb{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--sub);margin:0}
-.crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--sub);text-underline-offset:3px}
-.crumb .sep{color:#8a919c}
-h1{font-size:28px;line-height:1.3;margin:0 0 4px;font-weight:700;letter-spacing:.02em}
-.lead{margin:0;color:var(--sub);font-size:15px}
-.resume{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:0 0 0 12px;
- border:1px solid var(--line);border-radius:12px;background:var(--soft)}
-.resume a{flex:1;min-width:0;display:block;min-height:48px;padding:7px 0 8px;text-decoration:none}
-.resume .rl{display:block;font-size:13px;color:var(--sub);font-weight:700;line-height:1.4;margin-bottom:2px}
-.resume .rrow{display:flex;align-items:flex-start;gap:8px}
-.resume .tag{flex:none;margin-top:1px}
-.resume .rt{min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:15px;font-weight:700;line-height:1.45}
-.tango{display:flex;align-items:center;gap:10px;margin:12px 0 0;min-height:56px;padding:10px 12px 11px 14px;
- border-radius:12px;background:var(--tg-bg);color:var(--ink);text-decoration:none}
-.tango:hover{background:var(--tg-hover)}
-.tg-b{flex:1;min-width:0;display:block}
-.tg-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:17px;font-weight:700;line-height:1.45;color:var(--tg-fg)}
-.tg-n{font-size:13px;font-weight:700;color:var(--sub)}
-.ttl .tg-n{margin-left:8px}
-.tg-d{display:block;font-size:14px;color:var(--sub);line-height:1.5;margin-top:1px;word-break:auto-phrase;text-wrap:pretty}
-.tg-go{flex:none;font-size:24px;line-height:1;color:var(--tg-fg)}
-.xbtn{flex:none;width:44px;height:44px;border:0;background:transparent;border-radius:10px;color:var(--sub);
- font:inherit;font-size:20px;line-height:1;cursor:pointer}
-.xbtn:hover{background:#e7e9ed}
-
-/* 貼りつく帯（種類の切り替えと検索） */
-.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);
- margin:0 -16px;padding:8px 16px;display:grid;gap:8px}
-.seg{display:flex;gap:3px;padding:3px;background:var(--soft);border-radius:12px}
-.seg button{flex:1 1 auto;min-height:44px;margin:0;border:0;border-radius:9px;background:transparent;white-space:nowrap;
- font:inherit;font-size:14px;font-weight:700;color:var(--sub);cursor:pointer;padding:3px 6px;
- display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
-.seg button .c{font-size:12px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
-.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px #d5d9df}
-.seg button[aria-pressed="true"] .c{color:var(--ink)}
-.search{position:relative}
-.search svg{position:absolute;left:12px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--mute);pointer-events:none}
-.search input{width:100%;height:44px;margin:0;padding:0 46px 0 40px;border:1px solid #c9ced6;border-radius:10px;
- background:#fff;color:var(--ink);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}
-.search input::placeholder{color:#6b7380}
-.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
-.search .xbtn{position:absolute;right:0;top:0}
-
-/* 章へ飛ぶ札 */
-.jump{margin:0 -16px}
-.jump ul{list-style:none;margin:0;padding:12px 16px 4px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
- -webkit-overflow-scrolling:touch}
-.jump ul::-webkit-scrollbar{display:none}
-.jump a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--line);
- border-radius:999px;background:#fff;text-decoration:none;font-size:14px;white-space:nowrap;color:var(--ink)}
-.jump a:hover{border-color:#b9c0ca}
-.jump .cn{display:none;color:var(--sub)}
-
-/* 絞り込みの結果 */
-.result{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 0;
- padding:4px 4px 4px 12px;background:var(--soft);border-radius:12px;font-size:15px}
-.result button,.empty button{min-height:44px;padding:0 14px;border:1px solid #c9ced6;border-radius:10px;background:#fff;
- font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;flex:none}
-.empty{margin:16px 0 0;padding:20px 16px;border:1px dashed #c9ced6;border-radius:12px;text-align:center;color:var(--sub);font-size:15px}
-.empty p{margin:0 0 12px}
-
-/* 見出し */
-h2{font-size:19px;line-height:1.4;font-weight:700;margin:0;display:flex;align-items:baseline;gap:10px}
-h2 .chname{flex:1;min-width:0}
-h2 .chno,h2 .chn,h2 small{flex:none;white-space:nowrap}
-.sec{margin-top:28px;scroll-margin-top:calc(var(--stick) + 8px)}
-.sec > h2{padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:12px}
-h2:focus{outline:none}
-h2 .chno{font-size:14px;padding:1px 9px;border-radius:7px;background:var(--soft);color:var(--ink)}
-h2 .chn,h2 small{margin-left:auto;font-size:13px;font-weight:600;color:var(--mute)}
-
-/* 2学期のWeb資料の棚 */
-.shelf ul{list-style:none;margin:0 -16px;padding:0 16px 6px;display:grid;grid-auto-flow:column;grid-auto-columns:80%;gap:10px;
- overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:thin}
-.shelf li{scroll-snap-align:start;display:flex}
-
-/* 教材の行 */
-.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.item{display:flex;flex-direction:column;min-width:0}
-.card{flex:1;display:block;min-height:56px;padding:12px 14px 13px;border:1px solid var(--line);border-radius:12px;
- text-decoration:none;color:var(--ink);background:#fff}
-.card:hover{border-color:#a9b1bc}
-.card.k-note{background:var(--note-tint);border-color:var(--note-line)}
-.card.k-web{background:var(--web-tint);border-color:var(--web-line)}
-.card.k-bf{background:var(--bf-tint);border-color:var(--bf-line)}
-.card.k-note:hover{border-color:#9fb0c8}.card.k-web:hover{border-color:#cdb2a3}.card.k-bf:hover{border-color:#9fbfaa}
-.card.k-kai{background:var(--soft);border-color:var(--line)}
-.shelf .card{width:100%}
-.shelf .desc{-webkit-line-clamp:3}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 5px}
-.tag{display:inline-block;font-size:12.5px;line-height:1.35;padding:2px 8px;border-radius:6px;font-weight:700;white-space:nowrap}
-.t-note{background:var(--note-bg);color:var(--note-fg)}
-.t-web{background:var(--web-bg);color:var(--web-fg)}
-.t-bf{background:var(--bf-bg);color:var(--bf-fg)}
-.t-pt{background:#fff;color:var(--sub);box-shadow:inset 0 0 0 1px #d9dde3;font-weight:600}
-.t-kai{background:#e6e8ec;color:var(--ink)}
-.ttl{display:block;font-size:17px;font-weight:700;line-height:1.45}
-.desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
- margin-top:3px;font-size:15px;line-height:1.6;color:var(--sub)}
-.ext{display:inline-block;width:13px;height:13px;margin-left:4px;vertical-align:-1px;color:var(--mute)}
-
-/* まとめた版の下に置く旧い版 */
-.vers{list-style:none;margin:6px 0 0 12px;padding:0 0 0 10px;border-left:2px solid var(--web-line);display:grid;gap:6px}
-.ver{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;
- background:#fff;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.45}
-.ver:hover{border-color:#cdb2a3}
-.ver .vt{min-width:0}
-
-.note{margin:0 0 12px;font-size:15px;color:var(--sub)}
-.more{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin:0 0 12px;border:1px solid var(--line);
- border-radius:10px;text-decoration:none;font-size:15px;color:var(--ink)}
-.more:hover{border-color:#b9c0ca}
-
-footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;column-gap:20px}
-footer a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
-footer p{margin:6px 0 0}
-
-@media (max-width:400px){
- h2{font-size:17.5px}
- .seg{gap:2px;padding:2px}
- .seg button{font-size:13px;padding:3px 4px;letter-spacing:-.01em}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#fff;scroll-padding-top:calc(var(--H) + var(--T))}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 var(--jp);font-variant-numeric:tabular-nums;line-break:strict;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+img{display:block}
+b.n,.n{font-family:var(--disp);font-weight:700;line-height:1;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.t{font-weight:700;text-wrap:balance}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.bar :focus-visible,.resume:focus-visible,.pk :focus-visible,.wb:focus-visible,.fb[aria-expanded=true]:focus-visible{outline-color:var(--goldt)}
+.resume:focus-visible{outline-offset:-4px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html:not(.js) .js{display:none!important}
+svg.a{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:3px double var(--gold)}
+.bar-in{max-width:1180px;height:56px;margin:0 auto;padding:0 var(--gut);display:flex;align-items:center}
+.bar h1{flex:1;min-width:0;font:600 22px/1.2 var(--min);letter-spacing:.14em;color:var(--goldt);white-space:nowrap}
+.bar h1::before{content:"";display:inline-block;width:8px;height:8px;margin:0 13px 0 3px;border:1.5px solid var(--gold);transform:rotate(45deg);vertical-align:4px}
+.go{display:flex;align-items:center;gap:7px;min-height:44px;margin-right:-8px;padding:0 8px;font-size:16px;font-weight:700;border-radius:var(--rad)}
+.go svg.a{width:22px;height:22px}
+.go:active{background:var(--navy3)}
+.resume{display:block;background:var(--navy2);color:#fff}
+.resume .in{max-width:1180px;height:44px;margin:0 auto;padding:0 10px 0 var(--gut);display:flex;align-items:center;gap:10px}
+.resume .k{flex:none;font:600 15px/1 var(--min);letter-spacing:.06em;color:var(--goldt)}
+.resume .l{flex:none;font-size:13px;display:flex;align-items:baseline;gap:5px}.resume .l b{font-size:17px}
+.resume .t{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resume:active{background:var(--navy3)}
+.pk{background:var(--steel);color:#fff;border-bottom:3px double var(--gold);padding:10px var(--gut) 14px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;--sg:clamp(90px,27.4vw,112px)}
+.hd h2{padding-bottom:17px;font:600 clamp(31px,10.25vw,44px)/1.27 var(--min);letter-spacing:.01em;white-space:nowrap}
+.hd h2 i{display:block;font-style:normal}
+.sg{position:relative;z-index:1;width:var(--sg);margin-bottom:-1px}
+.sg p span+span{font-feature-settings:normal;padding-left:.2em}
+.sg img{width:100%;height:auto}
+.sg p{position:absolute;left:11.8%;top:4.4%;width:67%;height:26.6%;background:#fbf3e1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--navy);font:800 max(12px,calc(var(--sg)*.132))/1.22 var(--jp);letter-spacing:-.04em;font-feature-settings:"palt";white-space:nowrap}
+.fr{position:relative;display:grid;gap:6px;margin:0 -8px;padding:5px;border:3px double var(--gold);border-radius:var(--rad)}
+.card{display:grid;grid-template-columns:clamp(104px,36vw,140px) minmax(0,1fr);min-height:160px;border:2px solid var(--navy);border-bottom-width:4px;border-radius:var(--rad);background:#fff;color:var(--navy);overflow:hidden}
+.sc{position:relative;min-height:100%;border-right:2px solid var(--navy);background:#141c39}
+.sc picture{display:contents}.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sc.fit img{object-fit:contain;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+.sc::after{content:"";position:absolute;inset:4px;border:1px solid var(--goldt);border-radius:2px}
+.tx{display:flex;flex-direction:column;min-width:0;padding:8px 10px 9px}
+.tx .t{font-size:18px;font-weight:800;line-height:1.3;font-feature-settings:"palt"}
+.tx .d{margin:2px 0 8px;font-size:15px;line-height:1.45;color:var(--ink2);font-feature-settings:"palt"}
+.op{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;height:42px;margin-top:auto;border:2px solid var(--red-dk);border-bottom-width:4px;border-radius:var(--rad);background:var(--red);color:#fff;font-size:17px;font-weight:800;line-height:1;letter-spacing:.04em;text-indent:.04em;padding-top:2px}
+.op::after{content:"";position:absolute;inset:2px;border:1px solid #f7c6bf;border-radius:3px}
+.card:active{background:var(--sky1)}.card:active .op{background:#bb251e}
+.alt{display:none}
+.past #pickup{display:none}.past .alt{display:block}.past .tango{display:none}
+.card.np{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;min-height:0}
+.hd .h{padding-bottom:12px;font:600 clamp(34px,11vw,48px)/1.2 var(--min);letter-spacing:.06em}
+.alt .hd{--sg:clamp(84px,25vw,104px)}.alt .sg{margin-right:6px}
+.bn{display:flex;align-items:baseline;font-size:18px;font-weight:700}.bn{white-space:nowrap}.bn .n{font-size:clamp(66px,21.5vw,84px);line-height:.95;margin-right:8px}
+.bn .rg{margin-left:auto;font-size:16px;font-weight:400;color:var(--ink2);white-space:nowrap}
+.alt .tx{padding:12px 16px 14px}.alt .tx .t{display:none}.alt .tx .d{margin:6px 0 12px;font-size:16px}.alt .op{height:52px;font-size:18px}
+.tango{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto 20px;align-items:center;gap:0 12px;min-height:84px;margin:22px var(--gut) 0;padding:0 10px 0 12px;border:2px solid var(--navy);border-bottom-width:4px;border-radius:var(--rad);background:#fff}
+.tango .bk{align-self:end;width:auto;height:72px;margin-bottom:-1px}
+.tango .t{display:block;font-size:22px;font-weight:800;line-height:1.3;letter-spacing:.04em}
+.tango .rg{font-size:15px;line-height:1.4;color:var(--ink2);white-space:nowrap}
+.tango .tn{font-size:16px;font-weight:700;white-space:nowrap}.tango .tn .n{font-size:50px;margin-right:4px}
+.tango .td{display:none}
+.tango:active{background:var(--sky1)}
+.sh{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.sh h2{position:relative;padding:4px 14px;border:2px solid var(--navy);border-radius:8px;background:#fff;font:800 19px/1.4 var(--jp);letter-spacing:.04em;white-space:nowrap}
+.sh h2::before,.sh h2::after{content:"";position:absolute;width:0;height:0;border:solid transparent;border-bottom:0}
+.sh h2::before{left:16px;bottom:-11px;border-width:11px 9px 0;border-top-color:var(--navy)}
+.sh h2::after{left:18px;bottom:-8px;border-width:9px 7px 0;border-top-color:#fff}
+.sh p{font-size:15px;color:var(--ink2)}
+.web,.kai,.tools{padding:28px var(--gut) 0}
+.wl{border-top:2px solid var(--navy)}
+.w{display:grid;grid-template-columns:minmax(74px,max-content) minmax(0,1fr) 46px 18px;align-items:center;gap:0 6px;min-height:68px;border-bottom:1.5px solid var(--line)}
+.w .n{font-size:27px;letter-spacing:-.01em;white-space:nowrap}
+.w .t{padding:8px 0;font-size:16.5px;line-height:1.36;font-feature-settings:"palt"}
+.w .p{align-self:end;justify-self:center;margin-bottom:-1.5px}
+.w .p img{width:auto;max-width:54px;height:50px;object-fit:contain;object-position:bottom}
+.w svg.a,.it svg.a,.kr svg.a,.tr svg.a,.r svg.a{width:18px;height:18px}
+.subs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid var(--line);background:var(--soft)}
+.subs a{padding:7px 8px 8px 10px;font-size:15px;line-height:1.35;font-feature-settings:"palt"}
+.subs a+a{border-left:1.5px solid var(--line)}
+.subs .s{display:block;text-wrap:balance}
+.subs small,.wk small{display:block;font-size:13px;color:var(--ink2)}
+.w:active,.it:active,.kr:active,.tr:active,.r:active,.subs a:active{background:var(--sky1)}
+.toc,.top{display:contents}
+.th{padding:32px var(--gut) 0}.th:focus{outline:0}
+.th .sh{margin-bottom:0}
+.th .sh img{width:auto;height:62px;margin:0 14px -3px 0;position:relative;z-index:1}
+.th h2{margin-bottom:16px}
+.sb{padding:0 var(--gut);background:#fff}
+.qb{position:relative;display:flex;align-items:center;height:52px;border:2px solid var(--navy);border-bottom-width:4px;border-radius:var(--rad);background:#fff}
+.qb>svg.a{position:absolute;left:13px;width:22px;height:22px;pointer-events:none}
+.qb input{flex:1;min-width:0;height:100%;padding:0 48px 0 46px;border:0;border-radius:4px;background:none;font-size:17px;-webkit-appearance:none;appearance:none;outline:0}
+.qb input::placeholder{color:#5d6d7d;opacity:1}
+.qb input::-webkit-search-cancel-button{display:none}
+.qb:focus-within{outline:3px solid var(--navy);outline-offset:2px}
+.qb button{position:absolute;right:2px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;padding:0}
+.sgw{padding:10px var(--gut) 0}
+.seg{display:flex;border:2px solid var(--navy);border-radius:var(--rad);overflow:hidden;background:#fff}
+.seg button{position:relative;flex:1 1 auto;min-height:54px;padding:3px 4px 5px;border:0;border-left:2px solid var(--navy);background:#fff;font-size:14px;line-height:1.3;white-space:nowrap;color:var(--navy);font-feature-settings:"palt"}
+.seg button:first-child{border-left:0}
+.seg button span{display:block}.seg .c{font:700 20px/1.1 var(--disp)}
+.seg button[aria-pressed=true]{background:var(--sky);font-weight:800}
+.seg button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--navy)}
+.seg button:focus-visible{outline-offset:-5px;outline-color:var(--navy)}
+.tabs{position:sticky;top:var(--H);z-index:10;margin-top:12px;background:#fff;border-bottom:1px solid var(--gold)}
+.tabs ul{display:flex;height:calc(var(--T) - 1px);margin-right:var(--gut);padding:0 0 0 4px;overflow-x:auto;scrollbar-width:none}
+.tabs ul::-webkit-scrollbar{display:none}
+.tabs li{flex:1 0 0;min-width:38px;display:flex}.tabs li.js{position:sticky;right:0;z-index:1;background:#fff}
+.tabs li>a,.tabs li>button{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 2px;border:0;background:none;font-size:15px;font-weight:700;white-space:nowrap;color:var(--navy)}
+.tabs .n{font-size:21px}.tabs .ln,.tabs .cn{display:none}
+.tabs a.on{background:var(--sky1)}
+.tabs a.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--navy)}
+.tabs a.off{color:#65768a;font-weight:400}
+.tabs :focus-visible{outline-offset:-4px}
+.fb{border:2px solid var(--navy)!important;border-radius:4px;margin:4px 0 4px 2px;min-height:0!important;padding:0 2px!important;font-size:14px!important}
+.fb[data-f]{background:var(--sky)!important;font-feature-settings:"palt";letter-spacing:-.04em}
+.fb[aria-expanded=true]{background:var(--navy)!important;color:#fff!important}
+.fp{position:absolute;left:0;right:0;top:100%;padding:10px var(--gut) 12px;background:#fff;border-top:1px solid var(--gold);border-bottom:3px double var(--gold)}
+.rs{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px var(--gut)}
+.rs p{font-size:17px;font-weight:800;line-height:1.35;font-feature-settings:"palt"}
+.rs p .n{font-size:26px;margin:0 3px 0 5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 14px;border:2px solid var(--navy);border-bottom-width:4px;border-radius:var(--rad);background:#fff;font-size:16px;font-weight:700;color:var(--navy);white-space:nowrap}
+.btn:active{background:var(--sky1)}
+.res{margin:0 var(--gut);border-top:2px solid var(--navy)}
+.r{display:grid;grid-template-columns:96px minmax(0,1fr) 18px;align-items:center;gap:0 8px;min-height:60px;border-bottom:1.5px solid var(--line)}
+.r .k{padding:6px 0 7px;font-size:13px;font-weight:700;line-height:1.25;color:var(--ink2);white-space:nowrap;font-feature-settings:"palt"}.r .k small{display:block;font-size:13px;font-weight:400;letter-spacing:-.02em}
+.r .k .n{display:block;font-size:24px;color:var(--navy)}
+.r .x{padding:8px 0}.r .t{display:block;font-size:17px;line-height:1.36;font-feature-settings:"palt"}.r .m{display:block;font-size:15px;line-height:1.45;color:var(--ink2)}
+.nil{padding:26px var(--gut) 20px}
+.nil>div{display:flex;align-items:flex-end;border-bottom:1px solid var(--gold)}
+.nil img{width:auto;height:84px;margin-bottom:-2px}
+.nil p{margin:14px 0 14px;font-size:18px;font-weight:800;line-height:1.4}.nil p span{white-space:nowrap}
+.nil .btn+.btn{margin-left:8px}
+.ch{padding:0 var(--gut)}
+.cl{display:flex;justify-content:flex-end;align-items:flex-end;height:66px;border-bottom:1px solid var(--gold);padding-right:8px}
+.cl:empty{height:44px}.ch:first-child .cl:empty{height:14px;border:0}[data-f] .ch:first-child .cl:empty{height:0;border-bottom:1px solid var(--gold)}.ch:first-child .cl:empty+.rib{margin-top:0}[data-f] .ch:first-child .cl:empty+.rib{margin-top:10px}
+.cl img{width:auto;height:54px;margin-bottom:-2px}
+.ch:nth-child(even) .cl{padding-right:68px}
+.lab{position:relative;margin-top:10px;padding:10px 10px 12px;background:var(--steel);color:#fff;border:3px double var(--gold);border-radius:var(--rad)}
+.lh{display:flex;align-items:flex-end;justify-content:space-between}
+.lh .h{padding:0 0 9px 2px;font:600 clamp(20px,7.2vw,28px)/1.28 var(--min);letter-spacing:.02em;overflow-wrap:normal}
+.lh img{position:relative;z-index:1;width:auto;height:clamp(56px,17.4vw,68px);margin:0 4px -1px 4px}
+.lab .card::after{content:"";position:absolute;inset:0}
+.lab .card{scroll-margin:10px;grid-template-columns:clamp(104px,34vw,132px) minmax(0,1fr);grid-template-rows:auto;min-height:150px}
+.lab .sc{min-height:100%;border:0;border-right:2px solid var(--navy);background:#fff}
+.lab .sc::after{border-color:var(--gold)}
+.lab .tx{justify-content:center;padding:10px 12px}.lab .tx .d{margin:0 0 10px;font-size:16px}.lab .op{margin-top:0}
+.lab :focus-visible{outline-color:var(--goldt)}
+[data-f] .lab{display:none}
+html:not([data-f]) .hl .col span:nth-child(n+3){display:none}
+.rib{display:flex;align-items:baseline;width:fit-content;max-width:100%;margin:10px 0 8px;padding:3px 26px 4px 12px;background:var(--sky);font:800 17px/1.4 var(--jp);color:var(--navy);clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%)}
+.rib .n{font-size:24px;margin-right:11px}
+.col{display:grid;grid-template-columns:minmax(0,1fr) var(--bf);font-size:13px;font-weight:700;line-height:1.2;color:var(--ink2);padding-bottom:5px}
+.ch{--bf:120px;--no:38px}.col span:nth-child(n+3){display:none}
+.col>span:first-child{padding-left:9px}.col .cb{padding-left:10px}
+.blk{display:grid;grid-template-columns:minmax(0,1fr) var(--bf);margin-bottom:6px;border:1.5px solid var(--line);border-radius:4px;background:#fff;overflow:hidden}
+.ns{display:grid}
+.it{display:grid;align-items:center;min-height:52px;padding:4px 6px 4px 9px}
+.it .t{line-height:1.32;font-size:16px;font-feature-settings:"palt"}
+.it .d{display:none}
+.it:focus-visible{outline-offset:-4px}
+.nt{grid-template-columns:minmax(var(--no),max-content) minmax(0,1fr) 16px}
+.nt+.nt{border-top:1.5px solid var(--line)}
+.nt .n{font-size:25px}
+.it svg.a{width:16px;height:16px}
+.bf{grid-template-columns:minmax(0,1fr) 16px;align-content:center;gap:1px 2px;border-left:1.5px solid var(--sky-dk);background:var(--sky1);box-shadow:inset 0 -4px 0 var(--sky-dk);padding:5px 6px 9px 9px}
+.bf .lb{font-size:13px;font-weight:700;line-height:1.1;white-space:nowrap}.bf .lb .n{font-size:21px;margin-right:4px}
+.bf .t{grid-column:1/-1;font-size:14px;line-height:1.36}.bf.s .t{font-size:13px;letter-spacing:-.02em}
+.bf .pp2{grid-column:1/-1;font-size:13px;line-height:1.3;color:var(--ink2)}
+.bf.same .t,.bf.cov .pp2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bf.wide{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr) auto 16px;gap:0 10px;border-left:0}.bf.wide>*{grid-row:1}.bf.wide .t{grid-column:2;font-size:16px}.bf.wide .pp2{grid-column:3}.bf.wide svg.a{grid-column:4}
+.st{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr) 16px;gap:0 12px;border-left:0;padding:5px 6px 8px 9px}
+.st .t{grid-column:auto;font-size:16px}
+.wb{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr) 16px;gap:0 9px;min-height:48px;background:var(--steel);color:#fff}
+.ns+.wb,.bf+.wb{margin-top:0}
+.wb small{font-size:13px;font-weight:700;margin-right:6px}.wb .n{font-size:21px}
+.wb+.wb{border-top:1.5px solid #fff}
+.wb:active{background:var(--deep)}
+.kids{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;background:var(--soft)}
+.wk{display:block;padding:7px 8px 8px 9px}.wk .t{font-size:15px;font-weight:400;display:block}
+.wk+.wk{border-left:1.5px solid var(--line)}
+[data-f] .blk{grid-template-columns:minmax(0,1fr)}
+[data-f] .col,[data-f] .kids[hidden]{display:none}
+[data-f] .rib{margin-bottom:10px}
+[data-f=bf] .bf:not(.st){border-left:0;grid-template-columns:minmax(var(--no),max-content) minmax(0,1fr) 16px;padding:5px 6px 8px 9px}
+[data-f=bf] .bf:not(.st) .lb{grid-row:1/span 2}[data-f=bf] .bf .lb .n{font-size:25px}[data-f=bf] .bf .q{display:none}
+[data-f=bf] .bf:not(.st) .t,[data-f=bf] .bf .pp2{position:static;width:auto;height:auto;clip-path:none;grid-column:2}
+[data-f=bf] .bf:not(.st) .t{font-size:16px;grid-row:1}[data-f=bf] .bf .pp2{grid-row:2}
+[data-f=bf] .bf:not(.st) svg.a{grid-column:3;grid-row:1/span 2}
+[data-f=web] .kids .wk{min-height:52px}
+.kai,.tools{padding-top:40px;scroll-margin-top:-14px}
+.kai .sh img,.tools .sh img{width:auto;height:58px;margin:0 10px -20px 0}
+.kl,.tl{border-top:2px solid var(--navy)}
+.kr{display:grid;grid-template-columns:38px minmax(0,1fr) auto 18px;align-items:center;gap:0 6px;min-height:54px;border-bottom:1.5px solid var(--line)}
+.kr>.n{font-size:25px}.kr .t{display:block;font-size:16.5px;line-height:1.36;font-feature-settings:"palt"}
+.kr .x{padding:5px 0}.kr .d{display:none}
+.kr .p{font-size:13px;color:var(--ink2);white-space:nowrap}.kr .p .n{font-size:19px;margin-left:4px;color:var(--navy)}
+.more{display:flex;justify-content:space-between;width:100%;margin-top:14px;min-height:52px;font-size:17px}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 18px;align-items:center;gap:0 10px;min-height:68px;padding:9px 0;border-bottom:1.5px solid var(--line)}
+.tr .t{display:block;font-size:17px;line-height:1.36}.tr .d{display:block;font-size:15px;line-height:1.5;color:var(--ink2);font-feature-settings:"palt"}
+footer{max-width:1180px;margin:34px auto 0;padding:0}
+.fl{display:grid;gap:10px;padding:0 var(--gut)}
+.fl .btn{justify-content:space-between;min-height:52px;font-size:17px}
+footer p{padding:12px var(--gut) 0;font-size:15px;color:var(--ink2)}
+.line{position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-end;gap:2.4vw;margin-top:26px;padding:0 var(--gut)}
+.line img{width:auto;height:clamp(37px,11.7vw,48px);margin-bottom:-1px}
+.end{height:26px;border-top:3px double var(--gold);background:var(--navy)}
+.srch .idx{min-height:calc(100vh - var(--H))}
+.srch .sb{position:sticky;top:var(--H);z-index:9;margin-top:-8px;padding-top:8px;padding-bottom:8px;border-bottom:1px solid var(--gold)}
+.srch .sgw,.srch .tabs,.srch .lists{display:none}
+.srch .res{margin-bottom:24px}
+@media(hover:hover){.card:hover .t,.tango:hover .t,.w:hover .t,.subs a:hover,.it:hover .t,.kr:hover .t,.tr:hover .t,.r:hover .t,.resume:hover .t,.lab:hover .h{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.btn:hover{background:var(--sky1)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:379px){
+.tabs ul{padding-left:0}
+.ch{--bf:111px;--no:31px}.it{padding-left:7px}.it .t{font-size:15px}.nt .n{font-size:22px}.bf .t{font-size:13px}.bf.s .t{font-size:12.5px;letter-spacing:-.03em}
+.w{grid-template-columns:minmax(66px,max-content) minmax(0,1fr) 42px 16px}.w .n{font-size:24px}.w .t{font-size:16px}
+.tango{gap:0 9px;padding:0 6px 0 9px}.tango .bk{height:62px}.tango .tn .n{font-size:42px}.tango .t{font-size:20px}
+.seg button{font-size:13px;padding-left:1px;padding-right:1px}
 }
-@media (max-width:340px){
- .desc,.shelf .desc{-webkit-line-clamp:3}
+@media(max-width:339px){
+.tabs li{min-width:0;flex-grow:1}.tabs a{font-size:14px!important}
+:root{--gut:12px}
+.sh h2{font-size:17px;padding:4px 10px}
+.ch{--bf:105px;--no:28px}.nt{grid-template-columns:minmax(var(--no),max-content) minmax(0,1fr);padding-right:4px;gap:0 3px}.nt svg.a{display:none}.nt .t{letter-spacing:-.02em}
+.bf{padding-left:7px;padding-right:4px}
+.rib{font-size:16px;padding-left:10px;padding-right:20px}.rib .n{margin-right:8px;font-size:22px}
+.tx{padding:7px 8px 8px}.tx .t{font-size:17px}
+.resume .l{display:none}
+.seg button{font-size:12px;letter-spacing:-.04em}
+.tango .t{font-size:18px;letter-spacing:0}.tango .rg{font-size:14px}.tango .tn .n{font-size:38px}
 }
-@media (min-width:560px){
- .seg button{flex-direction:row;gap:6px}
+@media(min-width:720px){
+:root{--gut:24px}
+main{max-width:760px;margin:0 auto}
+.bar-in,.resume .in{max-width:760px}
+.pk{margin:22px var(--gut) 0;padding:10px 18px 18px;border:3px double var(--gold);border-radius:var(--rad)}
+.hd h2{font-size:44px;padding-bottom:16px}.hd h2 i{display:inline}.hd{--sg:112px}
+.fr{grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:0;border:0}
+.card{grid-template-columns:minmax(0,1fr);grid-template-rows:200px auto}
+.sc{min-height:0;border-right:0;border-bottom:2px solid var(--navy)}
+.tx{padding:10px 14px 14px}.tx .t{font-size:20px}.tx .d{margin-bottom:12px}
+.fr.one{grid-template-columns:minmax(0,1fr)}
+.fr.one .card{grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto}
+.fr.one .sc{border-bottom:0;border-right:2px solid var(--navy);min-height:180px}
+.tango{grid-template-columns:auto auto minmax(0,1fr) auto 20px;gap:0 18px;padding:0 16px 0 18px}
+.tango .td{display:block;font-size:15px;color:var(--ink2);line-height:1.5}
+.w{grid-template-columns:minmax(92px,max-content) minmax(0,1fr) 70px 20px;min-height:66px}.w .n{font-size:31px}.w .t{font-size:18px}
+.subs a{padding-left:16px}.subs a:first-child{padding-left:94px}
+.sh h2{font-size:20px}
+.seg button{font-size:16px}.seg .c{font-size:22px}
+.seg button span{display:inline}.seg .c{margin-left:8px}
+.tabs ul{padding-left:12px}.tabs li{flex:1 0 auto}.tabs .ln{display:inline}.tabs .sn{display:none}
+.kr{grid-template-columns:44px minmax(0,1fr) auto 20px;min-height:58px}.kr .d{display:block;font-size:15px;line-height:1.45;color:var(--ink2)}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.tr{height:100%;align-items:start;padding-top:11px}.tr svg.a{margin-top:3px}
+.fl{grid-template-columns:1fr 1fr}
+footer{max-width:760px}
+.line{gap:22px}.line img{height:56px}.fb{margin-left:8px}
+.r{grid-template-columns:120px minmax(0,1fr) 20px}
 }
-@media (min-width:720px){
- h1{font-size:32px}
- .shelf ul{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin:0;padding:0}
+@media(min-width:720px) and (max-width:959px),(min-width:1140px){
+.ch{--bf:114px;--no:34px}.nt .n{font-size:23px}.bf{padding-left:8px;padding-right:4px}
+.col{grid-template-columns:minmax(0,1fr) var(--bf) minmax(0,1fr) var(--bf)}
+.col span:nth-child(n+3):not([hidden]){display:block}
+.col span:nth-child(2){margin-right:24px;margin-left:-12px}.col span:nth-child(3){margin-left:12px;padding-left:9px}
+.bs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:start}
+html:not([data-f]) .hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto 1fr;column-gap:24px}
+.hl .cl{grid-column:1/-1}.hl .rib,.hl .col,.hl .bs{grid-column:1}
+html:not([data-f]) .hl .bs{display:block}
+html:not([data-f]) .hl .col{grid-template-columns:minmax(0,1fr) var(--bf)}html:not([data-f]) .hl .col span:nth-child(2){margin:0}
+.hl .lab{grid-area:2/2/span 3;align-self:start;margin-top:10px;padding:6px 10px 10px}
+.hl .lh .h{font-size:22px;padding-bottom:8px}.hl .lh img{height:54px;margin-right:2px}
+.hl .card{grid-template-columns:104px minmax(0,1fr);min-height:140px}
+.hl .tx{padding:8px 10px 9px}.hl .tx .d{font-size:15px;margin-bottom:8px}
 }
-@media (min-width:820px){
- .list{grid-template-columns:repeat(2,minmax(0,1fr))}
- .item:has(.vers){grid-column:1/-1}
- .vers{grid-template-columns:repeat(2,minmax(0,1fr))}
- .jump .cn{display:inline}
- .jump ul{flex-wrap:wrap;overflow:visible}
+@media(min-width:960px) and (max-width:1139px){
+.hl .tx{flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:10px 16px}.hl .tx .d{margin:0}.hl .op{flex:none;width:150px}
 }
-@media (min-width:900px){
- :root{--stick:68px}
- .bar{grid-template-columns:auto minmax(0,1fr);align-items:center}
- .seg button{flex:none;padding:3px 10px}
- .shelf ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:340px) and (max-width:359px),(min-width:720px) and (max-width:739px),(min-width:1140px) and (max-width:1199px){.nt .t{letter-spacing:-.03em}}
+@media(min-width:960px){
+main,.bar-in,.resume .in,footer{max-width:1180px}
+main{display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:44px;padding:0 var(--gut)}
+.side{grid-area:1/1;min-width:0}
+.idx{display:contents}
+.toc{display:block;grid-area:1/2/span 3;min-width:0}
+.kai{grid-area:2/1}
+.tools{grid-area:4/1/auto/span 2}
+.tl{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tabs{margin-top:14px}
+.pk{margin:22px 0 0;padding:8px 14px 14px}
+.hd{--sg:98px}.hd h2{font-size:32px;padding-bottom:12px}.hd h2 i{display:block}
+.fr{grid-template-columns:minmax(0,1fr);gap:10px}
+.card{grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto}
+.sc{min-height:100%;border-bottom:0;border-right:2px solid var(--navy)}
+.tx{padding:8px 10px 10px}.tx .t{font-size:18px}.tx .d{margin-bottom:8px}
+.fr.one .card{grid-template-columns:112px minmax(0,1fr)}.fr.one .sc{min-height:100%}
+.tango{margin:22px 0 0;grid-template-columns:auto minmax(0,1fr) auto 20px;gap:0 12px;padding:0 10px 0 12px}
+.tango .td{display:none}
+.web,.kai,.tools,.th,.sb,.sgw,.ch,.rs,.nil{padding-left:0;padding-right:0}
+.th{padding-top:22px}.res{margin:0}
+.w{grid-template-columns:minmax(74px,max-content) minmax(0,1fr) 46px 18px}.w .n{font-size:27px}.w .t{font-size:16.5px}
+.kr{grid-template-columns:38px minmax(0,1fr) auto 18px;min-height:54px}.kr .d{display:none}
+.subs a,.subs a:first-child{padding-left:10px}
+.tabs ul{margin:0;padding:0}.fp{padding-left:0;padding-right:0}
+.tabs .cn{display:none}
+.srch .toc{min-height:calc(100vh - 160px)}.srch .th .sh img{z-index:10}
 }
-@media (prefers-reduced-motion:reduce){
- *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(min-width:960px) and (max-width:1139px){
+.tools{grid-area:3/1}.toc{grid-row:1/span 3}
+.tl{display:block}.tr{height:auto}
+.tango .tn .n{font-size:44px}.w .p img{height:46px}
 }
-</style>
+@media(min-width:1140px){
+main{grid-template-columns:372px minmax(0,1fr)}
+.hd{--sg:108px}.hd h2{font-size:37px}
+.card{grid-template-columns:132px minmax(0,1fr)}
+.fr.one .card{grid-template-columns:132px minmax(0,1fr)}
+}
+@media(max-height:480px) and (min-width:640px) and (max-width:959px){
+.pk{padding-top:6px;padding-bottom:12px}
+.hd{--sg:84px}.hd h2{font-size:34px;padding-bottom:10px}.hd h2 i{display:inline}
+.fr{grid-template-columns:1fr 1fr;gap:10px}
+.card{grid-template-columns:128px minmax(0,1fr);grid-template-rows:auto;min-height:0}
+.sc{min-height:100%;border-bottom:0;border-right:2px solid var(--navy)}
+.tx{padding:7px 10px 9px}.tx .t{font-size:17px}.tx .d{margin-bottom:7px}
+.fr.one{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:480px) and (min-width:720px) and (max-width:959px){.pk{margin-top:10px}}
+@media(max-resolution:1.5dppx){.kr>.n,.w .n{font-weight:800}}</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
-<nav aria-label="現在地"><p class="crumb"><a href="../">mikikof.lab</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">情報Ⅰ</span></p></nav>
-<h1>情報Ⅰ</h1>
-<p class="lead">学習ノート、ベストフィット、Web資料を、章と POINT の順に並べています。</p>
-<div class="resume" id="resume" hidden><a href="#" data-rec><span class="rl">続きから</span><span class="rrow"><span class="tag"></span><span class="rt"></span></span></a><button type="button" class="xbtn" aria-label="続きからの表示を消す">×</button></div>
-<a class="tango" href="../flashcards/"><span class="tg-b"><span class="tg-t">単語帳<span class="tg-n">POINT 1〜31・361 語</span></span><span class="tg-d">用語をカード・赤シート・4択・辞書で覚えます。</span></span><span class="tg-go" aria-hidden="true">›</span></a>
-</header>
-<div class="bar" id="bar" hidden>
-<div class="seg" role="group" aria-label="種類で絞る"><button type="button" data-k="all" aria-pressed="true"><span>すべて</span><span class="c">39</span></button><button type="button" data-k="note" aria-pressed="false"><span>学習ノート</span><span class="c">18</span></button><button type="button" data-k="bf" aria-pressed="false"><span>ベストフィット</span><span class="c">14</span></button><button type="button" data-k="web" aria-pressed="false"><span>Web資料</span><span class="c">7</span></button></div>
-<div class="search" role="search"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><label class="vh" for="q">教材を探す</label><input id="q" type="search" placeholder="題・POINT 番号・章名で探す" data-ph="題・POINT 番号・章名で探す" data-ph-s="題・POINT で探す" autocomplete="off" enterkeyhint="search"><button type="button" class="xbtn" id="qx" aria-label="検索語を消す" hidden>×</button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-go" viewBox="0 0 24 24"><path d="m9 4.5 7.5 7.5L9 19.5"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17.5 6.5M9 6h9v9"/></symbol></svg>
+<header class="bar"><div class="bar-in"><h1>情報Ⅰ</h1><a class="go" id="go" href="#toc"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>探す</span></a></div></header>
+<a class="resume" id="resume" href="#toc" data-go hidden><span class="in"><span class="k">続きから</span><span class="l"></span><b class="t"></b><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></span></a>
+<script>(function(){try{var v=localStorage.getItem('joho1.last');if(v&&/^\.\.\/[^/]/.test(v))document.getElementById('resume').hidden=false}catch(e){}})()</script>
+<main>
+<div class="side">
+<section class="pk" id="pickup" data-until="2026-12-06" aria-labelledby="pk-h"><div class="hd"><h2 id="pk-h"><i>対策しにくい</i><i>箇所</i></h2><div class="sg"><img src="img/sign.webp" width="322" height="440" alt="" decoding="async"><p id="sign"><span>期末テスト</span><span>応援してます！</span></p></div></div><div class="fr"><a class="card" href="../turtle-lab/"><span class="sc"><picture><source media="(min-width:720px) and (max-width:959px) and (min-height:481px)" srcset="img/turtle-w.webp" width="700" height="412"><img src="img/turtle.webp" width="460" height="697" alt="Turtle Lab の画面。暗い板に 5 色の円とカメ" decoding="async"></picture></span><span class="tx"><b class="t">Turtle <wbr>Lab</b><span class="d">Python の<wbr>タートルを <wbr>1 行ずつ<wbr>動かし、<wbr>位置と<wbr>向きを<wbr>確かめます。</span><span class="op">開く</span></span></a><a class="card" href="../subnet-mask/"><span class="sc"><picture><source media="(min-width:720px) and (max-width:959px) and (min-height:481px)" srcset="img/subnet-w.webp" width="700" height="425"><img src="img/subnet.webp" width="460" height="624" alt="サブネットマスク特講の画面。IPアドレスとマスクのビットの並びと、ネットワーク部とホスト部の境界" decoding="async"></picture></span><span class="tx"><b class="t">サブネット<wbr>マスク特講</b><span class="d">IPアドレスと<wbr>マスクの<wbr>ビットを<wbr>動かし、<wbr>範囲と<wbr>台数を<wbr>確かめます。</span><span class="op">開く</span></span></a></div></section>
+<script>window.__due=function(){var s=document.getElementById('pickup'),m=/[?&]today=(\d{4}-\d\d-\d\d)(?:&|$)/.exec(location.search),t;if(!s)return;
+try{t=m?m[1]:new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){t=''}
+if(!/^\d{4}-\d\d-\d\d$/.test(t))t=new Date(Date.now()+324e5).toISOString().slice(0,10);
+document.documentElement.classList.toggle('past',t>s.getAttribute('data-until'))};__due();</script>
+<section class="pk alt" aria-label="単語帳"><div class="hd"><p class="h">単語帳</p><div class="sg bk"><img src="img/book.webp" width="337" height="340" alt="" decoding="async"></div></div><div class="fr one"><a class="card np" href="../flashcards/"><span class="tx"><span class="bn"><b class="n">361</b>語<span class="rg">POINT 1〜31</span></span><span class="d">用語を<wbr>カード・<wbr>赤シート・<wbr>4択・<wbr>辞書で<wbr>覚えます。</span><span class="op">開く</span></span></a></div></section>
+<a class="tango" href="../flashcards/" data-p="" data-m="ほかの道具" data-q="ほかの道具 用語"><img src="img/book.webp" width="337" height="340" alt="" class="bk" decoding="async"><span class="tt"><b class="t">単語帳</b><span class="rg">POINT 1〜31</span></span><span class="d td">用語を<wbr>カード・<wbr>赤シート・<wbr>4択・<wbr>辞書で<wbr>覚えます。</span><span class="tn"><b class="n">361</b>語</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a>
+<section class="web" id="shelf" aria-labelledby="web-h"><div class="sh"><h2 id="web-h">2学期のWeb資料</h2><p>新しい順</p></div><div class="wl"><a class="w" href="../情報Ⅰ_2学期/web資料/27-31-network-review-cryptography/" data-rec><span><span class="vh">POINT </span><b class="n">27–31</b></span><b class="t">ネットワークと<wbr>プロトコルの<wbr>総復習&#8288;／<wbr>暗号と鍵</b><span class="p"><img src="img/devil.webp" width="180" height="160" alt="" loading="lazy" decoding="async"></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a><a class="w" href="../情報Ⅰ_2学期/web資料/30-31-security-encryption/" data-rec><span><span class="vh">POINT </span><b class="n">30–31</b></span><b class="t">ネットワーク<wbr>セキュリティと<wbr>暗号</b><span class="p"><img src="img/girl.webp" width="125" height="161" alt="" loading="lazy" decoding="async"></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a><a class="w" href="../情報Ⅰ_2学期/web資料/28-29-dns-packet-web-mail/" data-rec><span><span class="vh">POINT </span><b class="n">28–29</b></span><b class="t">Webページと<wbr>メールが<wbr>届く<wbr>仕組み</b><span class="p"><img src="img/police.webp" width="148" height="171" alt="" loading="lazy" decoding="async"></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a><a class="w" href="../情報Ⅰ_2学期/web資料/27-28-network-ip-address/" data-rec><span><span class="vh">POINT </span><b class="n">27–28</b></span><b class="t">ネットワークと<wbr>IPアドレス</b><span class="p"><img src="img/router.webp" width="224" height="140" alt="" loading="lazy" decoding="async"></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a><a class="w" href="../情報Ⅰ_2学期/web資料/17-18-computer-architecture-performance/" data-rec><span><span class="vh">POINT </span><b class="n">17–18</b></span><b class="t">コンピュータの<wbr>構成と<wbr>性能</b><span class="p"><img src="img/ram.webp" width="83" height="191" alt="" loading="lazy" decoding="async"></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a><div class="subs"><a href="../情報Ⅰ_2学期/web資料/17-computer-architecture/" data-rec><small>POINT 17 だけの版</small><span class="s">コンピュータの<wbr>構成と<wbr>動作</span></a><a href="../情報Ⅰ_2学期/web資料/18-computer-performance/" data-rec><small>POINT 18 だけの版</small><span class="s">コンピュータの<wbr>性能</span></a></div></div></section>
 </div>
-<nav class="jump" aria-label="章へ移動"><ul><li><a href="#ch1"><span>1章</span><span class="cn">情報社会と問題解決</span></a></li><li><a href="#ch2"><span>2章</span><span class="cn">コミュニケーションと情報デザイン</span></a></li><li><a href="#ch3"><span>3章</span><span class="cn">コンピュータの仕組み</span></a></li><li><a href="#ch4"><span>4章</span><span class="cn">プログラミングとシミュレーション</span></a></li><li><a href="#ch5"><span>5章</span><span class="cn">ネットワークと情報システム</span></a></li><li><a href="#kai">授業の回</a></li><li><a href="#tools">ほかの道具</a></li></ul></nav>
-<p class="vh" id="live" role="status" aria-live="polite"></p>
-<div class="result" id="result" hidden><span id="rtext"></span><button type="button" id="reset">絞り込みを解除</button></div>
-<div class="empty" id="empty" hidden><p>合うものはありません。</p><button type="button" id="reset2">絞り込みを解除</button></div>
-<main id="main">
-<section class="sec shelf" id="shelf" aria-labelledby="shelf-h"><h2 id="shelf-h">2学期のWeb資料<small>新しい順</small></h2><ul><li><a class="card k-web" href="../情報Ⅰ_2学期/web資料/27-31-network-review-cryptography/" data-rec data-kind="web" data-t="ネットワークとプロトコルの総復習／暗号と鍵"><span class="tags"><span class="tag t-pt">POINT 27〜31</span></span><span class="ttl">ネットワークとプロトコルの総復習／暗号と鍵</span><span class="desc">Web ページが届く経路と各層の役割を確かめ、暗号と署名の鍵を比べます。</span></a></li><li><a class="card k-web" href="../情報Ⅰ_2学期/web資料/30-31-security-encryption/" data-rec data-kind="web" data-t="ネットワークセキュリティと暗号"><span class="tags"><span class="tag t-pt">POINT 30・31</span></span><span class="ttl">ネットワークセキュリティと暗号</span><span class="desc">ネットワークを守る仕組み、誤りの検出、暗号とデジタル署名を扱います。</span></a></li><li><a class="card k-web" href="../情報Ⅰ_2学期/web資料/28-29-dns-packet-web-mail/" data-rec data-kind="web" data-t="Webページとメールが届く仕組み"><span class="tags"><span class="tag t-pt">POINT 28・29</span></span><span class="ttl">Webページとメールが届く仕組み</span><span class="desc">DNS とパケット交換、Web ページの表示とメールの送受信を扱います。</span></a></li><li><a class="card k-web" href="../情報Ⅰ_2学期/web資料/27-28-network-ip-address/" data-rec data-kind="web" data-t="ネットワークとIPアドレス"><span class="tags"><span class="tag t-pt">POINT 27・28</span></span><span class="ttl">ネットワークとIPアドレス</span><span class="desc">ヘッダの付く順と外れる順、IP アドレスのネットワーク部とホスト部を扱います。</span></a></li><li><a class="card k-web" href="../情報Ⅰ_2学期/web資料/17-18-computer-architecture-performance/" data-rec data-kind="web" data-t="コンピュータの構成と性能"><span class="tags"><span class="tag t-pt">POINT 17・18</span></span><span class="ttl">コンピュータの構成と性能</span><span class="desc">命令が動く流れを見たあと、クロック・記憶・キャッシュから性能を考えます。</span></a></li></ul></section>
-<section class="sec ch grp" id="ch1" aria-labelledby="ch1-h"><h2 id="ch1-h" tabindex="-1"><span class="chno">1章</span><span class="chname">情報社会と問題解決</span><span class="chn">12 本</span></h2><ul class="list"><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/01-information-and-media/" data-rec data-kind="note" data-t="情報とメディア" data-q="情報とメディア情報の3つの特性と分類、メディアの種類とメディアリテラシーを扱います。学習ノート1章情報社会と問題解決point1情報とメディア" data-p="1"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 1</span></span><span class="ttl">情報とメディア</span><span class="desc">情報の3つの特性と分類、メディアの種類とメディアリテラシーを扱います。</span></a></li><li class="item" data-kind="bf"><a class="card k-bf" href="../practices/articles/01-01-information-and-media/" data-rec data-kind="bf" data-t="情報とメディア" data-q="情報とメディア情報の特性とメディアの分類、メディアリテラシーとsnsの影響の問題です。ベストフィット1章情報社会と問題解決1章01point1情報とメディア" data-p="1"><span class="tags"><span class="tag t-bf">ベストフィット</span><span class="tag t-pt">1章 01</span><span class="tag t-pt">POINT 1</span></span><span class="ttl">情報とメディア</span><span class="desc">情報の特性とメディアの分類、メディアリテラシーと SNS の影響の問題です。</span></a></li><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/02-society-and-it/" data-rec data-kind="note" data-t="情報技術による社会の変化" data-q="情報技術による社会の変化snsやiotによる社会の変化、aiの3度のブームと生成aiを扱います。学習ノート1章情報社会と問題解決point2情報技術による社会の変化" data-p="2"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 2</span></span><span class="ttl">情報技術による社会の変化</span><span class="desc">SNS や IoT による社会の変化、AI の3度のブームと生成AI を扱います。</span></a></li><li class="item" data-kind="bf"><a class="card k-bf" href="../practices/articles/01-02-problem-solving/" data-rec data-kind="bf" data-t="情報社会と問題解決" data-q="情報社会と問題解決aiとiot、情報社会の課題、問題解決の手順とトレードオフの問題です。ベストフィット1章情報社会と問題解決1章02point2情報技術による社会の変化point3問題の発見と解決" data-p="2 3"><span class="tags"><span class="tag t-bf">ベストフィット</span><span class="tag t-pt">1章 02</span><span class="tag t-pt">POINT 2・3</span></span><span class="ttl">情報社会と問題解決</span><span class="desc">AI と IoT、情報社会の課題、問題解決の手順とトレードオフの問題です。</span></a></li><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/03-problem-solving/" data-rec data-kind="note" data-t="問題の発見と解決" data-q="問題の発見と解決問題と課題の区別、トレードオフ、ppdacサイクルを順に扱います。学習ノート1章情報社会と問題解決point3問題の発見と解決" data-p="3"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 3</span></span><span class="ttl">問題の発見と解決</span><span class="desc">問題と課題の区別、トレードオフ、PPDAC サイクルを順に扱います。</span></a></li><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/04-intellectual-property/" data-rec data-kind="note" data-t="知的財産権" data-q="知的財産権産業財産権の4種、著作権の権利と例外規定、ccライセンスを扱います。学習ノート1章情報社会と問題解決point4知的財産権" data-p="4"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 4</span></span><span class="ttl">知的財産権</span><span class="desc">産業財産権の4種、著作権の権利と例外規定、CC ライセンスを扱います。</span></a></li><li class="item" data-kind="bf"><a class="card k-bf" href="../practices/articles/01-03-intellectual-property/" data-rec data-kind="bf" data-t="知的財産権の扱い" data-q="知的財産権の扱い産業財産権の4種、著作権の中身と例外規定、ccライセンスの問題です。ベストフィット1章情報社会と問題解決1章03point4知的財産権" data-p="4"><span class="tags"><span class="tag t-bf">ベストフィット</span><span class="tag t-pt">1章 03</span><span class="tag t-pt">POINT 4</span></span><span class="ttl">知的財産権の扱い</span><span class="desc">産業財産権の4種、著作権の中身と例外規定、CC ライセンスの問題です。</span></a></li><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/05-personal-information/" data-rec data-kind="note" data-t="個人情報" data-q="個人情報個人情報と要配慮個人情報の区別、匿名加工と仮名加工、肖像権を扱います。学習ノート1章情報社会と問題解決point5個人情報" data-p="5"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 5</span></span><span class="ttl">個人情報</span><span class="desc">個人情報と要配慮個人情報の区別、匿名加工と仮名加工、肖像権を扱います。</span></a></li><li class="item" data-kind="bf"><a class="card k-bf" href="../practices/articles/01-04-security-and-law/" data-rec data-kind="bf" data-t="情報セキュリティと法規" data-q="情報セキュリティと法規個人情報、情報セキュリティの3要素、不正アクセス禁止法などの問題です。ベストフィット1章情報社会と問題解決1章04point5個人情報point6情報に関する法規point7情報セキュリティ" data-p="5 6 7"><span class="tags"><span class="tag t-bf">ベストフィット</span><span class="tag t-pt">1章 04</span><span class="tag t-pt">POINT 5〜7</span></span><span class="ttl">情報セキュリティと法規</span><span class="desc">個人情報、情報セキュリティの3要素、不正アクセス禁止法などの問題です。</span></a></li><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/06-information-law/" data-rec data-kind="note" data-t="情報に関する法規" data-q="情報に関する法規不正アクセス禁止法や特定商取引法など、10の法律を事例で確かめます。学習ノート1章情報社会と問題解決point6情報に関する法規" data-p="6"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 6</span></span><span class="ttl">情報に関する法規</span><span class="desc">不正アクセス禁止法や特定商取引法など、10 の法律を事例で確かめます。</span></a></li><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/07-information-security/" data-rec data-kind="note" data-t="情報セキュリティ" data-q="情報セキュリティ機密性・完全性・可用性の3要素、パスワードの管理、マルウェア対策を扱います。学習ノート1章情報社会と問題解決point7情報セキュリティ" data-p="7"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 7</span></span><span class="ttl">情報セキュリティ</span><span class="desc">機密性・完全性・可用性の3要素、パスワードの管理、マルウェア対策を扱います。</span></a></li><li class="item" data-kind="bf"><a class="card k-bf" href="../practices/articles/01-thinking-step-1/" data-rec data-kind="bf" data-t="パターンロックと経路問題" data-q="パターンロックと経路問題パターンロックやチェーンメールを題材に、場合の数を数え上げます。ベストフィット1章情報社会と問題解決1章思考のステップ1" data-p=""><span class="tags"><span class="tag t-bf">ベストフィット</span><span class="tag t-pt">1章 思考のステップ1</span></span><span class="ttl">パターンロックと経路問題</span><span class="desc">パターンロックやチェーンメールを題材に、場合の数を数え上げます。</span></a></li></ul></section>
-<section class="sec ch grp" id="ch2" aria-labelledby="ch2-h"><h2 id="ch2-h" tabindex="-1"><span class="chno">2章</span><span class="chname">コミュニケーションと情報デザイン</span><span class="chn">10 本</span></h2><ul class="list"><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/08-communication-and-media/" data-rec data-kind="note" data-t="コミュニケーションとメディア" data-q="コミュニケーションとメディアコミュニケーションの形態の分類と、to・cc・bccの使い分けを扱います。学習ノート2章コミュニケーションと情報デザインpoint8コミュニケーションとメディア" data-p="8"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 8</span></span><span class="ttl">コミュニケーションとメディア</span><span class="desc">コミュニケーションの形態の分類と、To・CC・BCC の使い分けを扱います。</span></a></li><li class="item" data-kind="bf"><a class="card k-bf" href="../practices/articles/02-05-information-design-basics/" data-rec data-kind="bf" data-t="情報デザインの基礎" data-q="情報デザインの基礎コミュニケーションの分類、可視化と構造化、色の三要素などの問題です。ベストフィット2章コミュニケーションと情報デザイン2章05point8コミュニケーションとメディアpoint9情報デザイン" data-p="8 9"><span class="tags"><span class="tag t-bf">ベストフィット</span><span class="tag t-pt">2章 05</span><span class="tag t-pt">POINT 8・9</span></span><span class="ttl">情報デザインの基礎</span><span class="desc">コミュニケーションの分類、可視化と構造化、色の三要素などの問題です。</span></a></li><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/09-information-design/" data-rec data-kind="note" data-t="情報デザイン" data-q="情報デザイン可視化・整理・抽象化と、ユニバーサルデザイン、アクセシビリティを扱います。学習ノート2章コミュニケーションと情報デザインpoint9情報デザイン" data-p="9"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 9</span></span><span class="ttl">情報デザイン</span><span class="desc">可視化・整理・抽象化と、ユニバーサルデザイン、アクセシビリティを扱います。</span></a></li><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/10-web-pages/" data-rec data-kind="note" data-t="Web ページ" data-q="webページhtmlとcssの役割の違い、altの役割、レスポンシブデザインを扱います。学習ノート2章コミュニケーションと情報デザインpoint10webサイトの設計" data-p="10"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 10</span></span><span class="ttl">Web ページ</span><span class="desc">HTML と CSS の役割の違い、alt の役割、レスポンシブデザインを扱います。</span></a></li><li class="item" data-kind="bf"><a class="card k-bf" href="../practices/articles/02-06-information-design-applications/" data-rec data-kind="bf" data-t="情報デザインの応用" data-q="情報デザインの応用htmlとcssの役割、主なタグとプロパティ、webサイトの構造の問題です。ベストフィット2章コミュニケーションと情報デザイン2章06point10webサイトの設計" data-p="10"><span class="tags"><span class="tag t-bf">ベストフィット</span><span class="tag t-pt">2章 06</span><span class="tag t-pt">POINT 10</span></span><span class="ttl">情報デザインの応用</span><span class="desc">HTML と CSS の役割、主なタグとプロパティ、Web サイトの構造の問題です。</span></a></li><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/11-analog-and-digital/" data-rec data-kind="note" data-t="アナログとデジタル" data-q="アナログとデジタル2進法と16進法、ビットとバイト、進法の変換を扱います。学習ノート2章コミュニケーションと情報デザインpoint11アナログとデジタル" data-p="11"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 11</span></span><span class="ttl">アナログとデジタル</span><span class="desc">2進法と16進法、ビットとバイト、進法の変換を扱います。</span></a></li><li class="item" data-kind="bf"><a class="card k-bf" href="../practices/articles/02-07-digital-info-representation/" data-rec data-kind="bf" data-t="デジタル化された情報とその表し方" data-q="デジタル化された情報とその表し方進数の変換、音と画像のデジタル化、データ量と圧縮率の計算の問題です。ベストフィット2章コミュニケーションと情報デザイン2章07point11アナログとデジタルpoint12情報のデジタル化point13データの圧縮" data-p="11 12 13"><span class="tags"><span class="tag t-bf">ベストフィット</span><span class="tag t-pt">2章 07</span><span class="tag t-pt">POINT 11〜13</span></span><span class="ttl">デジタル化された情報とその表し方</span><span class="desc">進数の変換、音と画像のデジタル化、データ量と圧縮率の計算の問題です。</span></a></li><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/12-digitization/" data-rec data-kind="note" data-t="情報のデジタル化" data-q="情報のデジタル化文字は文字コード、音と画像は標本化・量子化・符号化で数の列に置きかえます。学習ノート2章コミュニケーションと情報デザインpoint12情報のデジタル化" data-p="12"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 12</span></span><span class="ttl">情報のデジタル化</span><span class="desc">文字は文字コード、音と画像は標本化・量子化・符号化で数の列に置きかえます。</span></a></li><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/13-data-compression/" data-rec data-kind="note" data-t="データの圧縮" data-q="データの圧縮可逆圧縮と非可逆圧縮、圧縮率、ランレングス圧縮とハフマン符号を扱います。学習ノート2章コミュニケーションと情報デザインpoint13データの圧縮" data-p="13"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 13</span></span><span class="ttl">データの圧縮</span><span class="desc">可逆圧縮と非可逆圧縮、圧縮率、ランレングス圧縮とハフマン符号を扱います。</span></a></li><li class="item" data-kind="bf"><a class="card k-bf" href="../practices/articles/02-thinking-step-2/" data-rec data-kind="bf" data-t="加法混色と減法混色" data-q="加法混色と減法混色光の三原色と色の三原色の違いを、目が色を感じる仕組みから推論します。ベストフィット2章コミュニケーションと情報デザイン2章思考のステップ2" data-p=""><span class="tags"><span class="tag t-bf">ベストフィット</span><span class="tag t-pt">2章 思考のステップ2</span></span><span class="ttl">加法混色と減法混色</span><span class="desc">光の三原色と色の三原色の違いを、目が色を感じる仕組みから推論します。</span></a></li></ul></section>
-<section class="sec ch grp" id="ch3" aria-labelledby="ch3-h"><h2 id="ch3-h" tabindex="-1"><span class="chno">3章</span><span class="chname">コンピュータの仕組み</span><span class="chn">11 本</span></h2><ul class="list"><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/14-hardware-and-software/" data-rec data-kind="note" data-t="ハードウェアとソフトウェア" data-q="ハードウェアとソフトウェア装置の構成とインタフェース、osとデバイスドライバの役割を扱います。学習ノート3章コンピュータの仕組みpoint14ハードウェアとソフトウェア" data-p="14"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 14</span></span><span class="ttl">ハードウェアとソフトウェア</span><span class="desc">装置の構成とインタフェース、OS とデバイスドライバの役割を扱います。</span></a></li><li class="item" data-kind="bf"><a class="card k-bf" href="../practices/articles/03-08-hardware-and-software/" data-rec data-kind="bf" data-t="ハードウェアとソフトウェア" data-q="ハードウェアとソフトウェア5つの装置とデータの流れ、osとデバイスドライバ、インタフェースの問題です。ベストフィット3章コンピュータの仕組み3章08point14ハードウェアとソフトウェア" data-p="14"><span class="tags"><span class="tag t-bf">ベストフィット</span><span class="tag t-pt">3章 08</span><span class="tag t-pt">POINT 14</span></span><span class="ttl">ハードウェアとソフトウェア</span><span class="desc">5つの装置とデータの流れ、OS とデバイスドライバ、インタフェースの問題です。</span></a></li><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/15-binary-arithmetic/" data-rec data-kind="note" data-t="2進数の計算" data-q="2進数の計算補数を使う引き算、浮動小数点数、丸め誤差と桁あふれ誤差を扱います。学習ノート3章コンピュータの仕組みpoint152進数の計算" data-p="15"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 15</span></span><span class="ttl">2進数の計算</span><span class="desc">補数を使う引き算、浮動小数点数、丸め誤差と桁あふれ誤差を扱います。</span></a></li><li class="item" data-kind="bf"><a class="card k-bf" href="../practices/articles/03-09-binary-and-logic/" data-rec data-kind="bf" data-t="2進数と論理演算" data-q="2進数と論理演算補数を使う減算、浮動小数点数、演算誤差、論理回路と真理値表の問題です。ベストフィット3章コンピュータの仕組み3章09point152進数の計算point16論理回路と論理演算" data-p="15 16"><span class="tags"><span class="tag t-bf">ベストフィット</span><span class="tag t-pt">3章 09</span><span class="tag t-pt">POINT 15・16</span></span><span class="ttl">2進数と論理演算</span><span class="desc">補数を使う減算、浮動小数点数、演算誤差、論理回路と真理値表の問題です。</span></a></li><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/16-logic-circuits/" data-rec data-kind="note" data-t="論理回路と論理演算" data-q="論理回路と論理演算and・or・notと真理値表、階段スイッチ、半加算回路を扱います。学習ノート3章コンピュータの仕組みpoint16論理回路と論理演算" data-p="16"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 16</span></span><span class="ttl">論理回路と論理演算</span><span class="desc">AND・OR・NOT と真理値表、階段スイッチ、半加算回路を扱います。</span></a></li><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/17-computer-architecture/" data-rec data-kind="note" data-t="コンピュータの構成と動作" data-q="コンピュータの構成と動作命令の取り出し・解読・実行を1拍ずつ進め、レジスタの値を追います。学習ノート3章コンピュータの仕組みpoint17コンピュータの構成と動作" data-p="17"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 17</span></span><span class="ttl">コンピュータの構成と動作</span><span class="desc">命令の取り出し・解読・実行を1拍ずつ進め、レジスタの値を追います。</span></a></li><li class="item" data-kind="web"><a class="card k-web" href="../情報Ⅰ_2学期/web資料/17-18-computer-architecture-performance/" data-rec data-kind="web" data-t="コンピュータの構成と性能" data-q="コンピュータの構成と性能命令が動く流れを見たあと、クロック・記憶・キャッシュから性能を考えます。web資料3章コンピュータの仕組みpoint17コンピュータの構成と動作point18コンピュータの性能" data-p="17 18"><span class="tags"><span class="tag t-web">Web資料</span><span class="tag t-pt">POINT 17・18</span></span><span class="ttl">コンピュータの構成と性能</span><span class="desc">命令が動く流れを見たあと、クロック・記憶・キャッシュから性能を考えます。</span></a><ul class="vers"><li><a class="ver" href="../情報Ⅰ_2学期/web資料/17-computer-architecture/" data-rec data-kind="web" data-t="コンピュータの構成と動作" data-q="コンピュータの構成と動作5つの装置と、取り出し・解読・実行の流れを模型で1命令ずつ確かめます。web資料3章コンピュータの仕組みpoint17だけの版point17コンピュータの構成と動作" data-p="17"><span class="tag t-pt">POINT 17 だけの版</span><span class="vt">コンピュータの構成と動作</span></a></li><li><a class="ver" href="../情報Ⅰ_2学期/web資料/18-computer-performance/" data-rec data-kind="web" data-t="コンピュータの性能" data-q="コンピュータの性能同じ仕事が終わるまでの時間を、クロック・記憶・キャッシュから考えます。web資料3章コンピュータの仕組みpoint18だけの版point18コンピュータの性能" data-p="18"><span class="tag t-pt">POINT 18 だけの版</span><span class="vt">コンピュータの性能</span></a></li></ul></li><li class="item" data-kind="bf"><a class="card k-bf" href="../practices/articles/03-10-computer-architecture/" data-rec data-kind="bf" data-t="コンピュータの構成と動作" data-q="コンピュータの構成と動作命令を実行する流れと、クロック周波数から処理能力を求める計算の問題です。ベストフィット3章コンピュータの仕組み3章10point17コンピュータの構成と動作point18コンピュータの性能" data-p="17 18"><span class="tags"><span class="tag t-bf">ベストフィット</span><span class="tag t-pt">3章 10</span><span class="tag t-pt">POINT 17・18</span></span><span class="ttl">コンピュータの構成と動作</span><span class="desc">命令を実行する流れと、クロック周波数から処理能力を求める計算の問題です。</span></a></li><li class="item" data-kind="bf"><a class="card k-bf" href="../practices/articles/03-thinking-step-4/" data-rec data-kind="bf" data-t="真理値表" data-q="真理値表3路スイッチを題材に、0と1の組合せを漏れなく並べて真理値表を作ります。ベストフィット3章コンピュータの仕組み3章思考のステップ4" data-p=""><span class="tags"><span class="tag t-bf">ベストフィット</span><span class="tag t-pt">3章 思考のステップ4</span></span><span class="ttl">真理値表</span><span class="desc">3路スイッチを題材に、0 と 1 の組合せを漏れなく並べて真理値表を作ります。</span></a></li></ul></section>
-<section class="sec ch grp" id="ch4" aria-labelledby="ch4-h"><h2 id="ch4-h" tabindex="-1"><span class="chno">4章</span><span class="chname">プログラミングとシミュレーション</span><span class="chn">2 本</span></h2><ul class="list"><li class="item" data-kind="note"><a class="card k-note" href="../lectures/articles/20-programming-basics/" data-rec data-kind="note" data-t="プログラミングの基本" data-q="プログラミングの基本3つの基本構造、rangeが取る値の範囲、配列と添字を扱います。学習ノート4章プログラミングとシミュレーションpoint20プログラミングの基本" data-p="20"><span class="tags"><span class="tag t-note">学習ノート</span><span class="tag t-pt">POINT 20</span></span><span class="ttl">プログラミングの基本</span><span class="desc">3つの基本構造、range が取る値の範囲、配列と添字を扱います。</span></a></li><li class="item" data-kind="bf"><a class="card k-bf" href="../practices/articles/04-12-programming/" data-rec data-kind="bf" data-t="プログラミング" data-q="プログラミング3つの基本構造、rangeの範囲、配列の添字、関数の引数と戻り値の問題です。ベストフィット4章プログラミングとシミュレーション4章12point20プログラミングの基本point21関数" data-p="20 21"><span class="tags"><span class="tag t-bf">ベストフィット</span><span class="tag t-pt">4章 12</span><span class="tag t-pt">POINT 20・21</span></span><span class="ttl">プログラミング</span><span class="desc">3つの基本構造、range の範囲、配列の添字、関数の引数と戻り値の問題です。</span></a></li></ul></section>
-<section class="sec ch grp" id="ch5" aria-labelledby="ch5-h"><h2 id="ch5-h" tabindex="-1"><span class="chno">5章</span><span class="chname">ネットワークと情報システム</span><span class="chn">4 本</span></h2><ul class="list"><li class="item" data-kind="web"><a class="card k-web" href="../情報Ⅰ_2学期/web資料/27-28-network-ip-address/" data-rec data-kind="web" data-t="ネットワークとIPアドレス" data-q="ネットワークとipアドレスヘッダの付く順と外れる順、ipアドレスのネットワーク部とホスト部を扱います。web資料5章ネットワークと情報システムpoint27ネットワークとプロトコルpoint28インターネットの仕組み" data-p="27 28"><span class="tags"><span class="tag t-web">Web資料</span><span class="tag t-pt">POINT 27・28</span></span><span class="ttl">ネットワークとIPアドレス</span><span class="desc">ヘッダの付く順と外れる順、IP アドレスのネットワーク部とホスト部を扱います。</span></a></li><li class="item" data-kind="web"><a class="card k-web" href="../情報Ⅰ_2学期/web資料/27-31-network-review-cryptography/" data-rec data-kind="web" data-t="ネットワークとプロトコルの総復習／暗号と鍵" data-q="ネットワークとプロトコルの総復習/暗号と鍵webページが届く経路と各層の役割を確かめ、暗号と署名の鍵を比べます。web資料5章ネットワークと情報システムpoint27ネットワークとプロトコルpoint28インターネットの仕組みpoint29webページの閲覧と電子メールの送受信point30ネットワークセキュリティpoint31安全のための情報技術" data-p="27 28 29 30 31"><span class="tags"><span class="tag t-web">Web資料</span><span class="tag t-pt">POINT 27〜31</span></span><span class="ttl">ネットワークとプロトコルの総復習／暗号と鍵</span><span class="desc">Web ページが届く経路と各層の役割を確かめ、暗号と署名の鍵を比べます。</span></a></li><li class="item" data-kind="web"><a class="card k-web" href="../情報Ⅰ_2学期/web資料/28-29-dns-packet-web-mail/" data-rec data-kind="web" data-t="Webページとメールが届く仕組み" data-q="webページとメールが届く仕組みdnsとパケット交換、webページの表示とメールの送受信を扱います。web資料5章ネットワークと情報システムpoint28インターネットの仕組みpoint29webページの閲覧と電子メールの送受信" data-p="28 29"><span class="tags"><span class="tag t-web">Web資料</span><span class="tag t-pt">POINT 28・29</span></span><span class="ttl">Webページとメールが届く仕組み</span><span class="desc">DNS とパケット交換、Web ページの表示とメールの送受信を扱います。</span></a></li><li class="item" data-kind="web"><a class="card k-web" href="../情報Ⅰ_2学期/web資料/30-31-security-encryption/" data-rec data-kind="web" data-t="ネットワークセキュリティと暗号" data-q="ネットワークセキュリティと暗号ネットワークを守る仕組み、誤りの検出、暗号とデジタル署名を扱います。web資料5章ネットワークと情報システムpoint30ネットワークセキュリティpoint31安全のための情報技術" data-p="30 31"><span class="tags"><span class="tag t-web">Web資料</span><span class="tag t-pt">POINT 30・31</span></span><span class="ttl">ネットワークセキュリティと暗号</span><span class="desc">ネットワークを守る仕組み、誤りの検出、暗号とデジタル署名を扱います。</span></a></li></ul></section>
-<section class="sec grp" id="kai" aria-labelledby="kai-h"><h2 id="kai-h" tabindex="-1">2学期の授業の回</h2><div data-intro><p class="note">各回の頁から、授業で使った解説ツールとスピードテストを開けます。</p><a class="more" href="../情報Ⅰ_2学期/">2学期の回の一覧へ</a></div><ul class="list"><li class="item" data-kind="kai"><a class="card k-kai" href="../情報Ⅰ_2学期/第01回_os-mokuteki-to-interface/" data-q="osの目的とハードウェアインタフェース装置の違いを意識せずに使えるのは誰の仕事か第1回2学期の授業の回point14ハードウェアとソフトウェア" data-p="14"><span class="tags"><span class="tag t-kai">第1回</span><span class="tag t-pt">POINT 14</span></span><span class="ttl">OS の目的とハードウェアインタフェース</span><span class="desc">装置の違いを意識せずに使えるのは誰の仕事か</span></a></li><li class="item" data-kind="kai"><a class="card k-kai" href="../情報Ⅰ_2学期/第02回_hosuu-genzan/" data-q="補数と桁上がり引き算を足し算に変える第2回2学期の授業の回point152進数の計算" data-p="15"><span class="tags"><span class="tag t-kai">第2回</span><span class="tag t-pt">POINT 15</span></span><span class="ttl">補数と桁上がり</span><span class="desc">引き算を足し算に変える</span></a></li><li class="item" data-kind="kai"><a class="card k-kai" href="../情報Ⅰ_2学期/第03回_ronri-kairo/" data-q="階段スイッチと真理値表「どちらか一方のときだけ」はorではない第3回2学期の授業の回point16論理回路と論理演算" data-p="16"><span class="tags"><span class="tag t-kai">第3回</span><span class="tag t-pt">POINT 16</span></span><span class="ttl">階段スイッチと真理値表</span><span class="desc">「どちらか一方のときだけ」は OR ではない</span></a></li><li class="item" data-kind="kai"><a class="card k-kai" href="../情報Ⅰ_2学期/第04回_register-taihi/" data-q="命令の並びと退避同じレジスタに読み込めば、途中結果は消える第4回2学期の授業の回point17コンピュータの構成と動作" data-p="17"><span class="tags"><span class="tag t-kai">第4回</span><span class="tag t-pt">POINT 17</span></span><span class="ttl">命令の並びと退避</span><span class="desc">同じレジスタに読み込めば、途中結果は消える</span></a></li><li class="item" data-kind="kai"><a class="card k-kai" href="../情報Ⅰ_2学期/第05回_kurikaeshi-han-i/" data-q="範囲と条件の書き方繰り返しが止まる値は、処理されない第5回2学期の授業の回point20プログラミングの基本" data-p="20"><span class="tags"><span class="tag t-kai">第5回</span><span class="tag t-pt">POINT 20</span></span><span class="ttl">範囲と条件の書き方</span><span class="desc">繰り返しが止まる値は、処理されない</span></a></li><li class="item" data-kind="kai"><a class="card k-kai" href="../情報Ⅰ_2学期/第06回_nuketa-ato-no-soeji/" data-q="配列と添字くり返しを抜けた添字は、1つ先を指している第6回2学期の授業の回point20プログラミングの基本" data-p="20"><span class="tags"><span class="tag t-kai">第6回</span><span class="tag t-pt">POINT 20</span></span><span class="ttl">配列と添字</span><span class="desc">くり返しを抜けた添字は、1つ先を指している</span></a></li><li class="item" data-kind="kai"><a class="card k-kai" href="../情報Ⅰ_2学期/第07回_nibun-tansaku-han-i/" data-q="二分探索調べ終えた中央は、範囲から外す第7回2学期の授業の回point22探索のアルゴリズム" data-p="22"><span class="tags"><span class="tag t-kai">第7回</span><span class="tag t-pt">POINT 22</span></span><span class="ttl">二分探索</span><span class="desc">調べ終えた中央は、範囲から外す</span></a></li><li class="item" data-kind="kai"><a class="card k-kai" href="../情報Ⅰ_2学期/第08回_koushin-no-junjo/" data-q="確定的モデル一段の中で、減らすのが先か増やすのが先か第8回2学期の授業の回point25確定的モデルのシミュレーション" data-p="25"><span class="tags"><span class="tag t-kai">第8回</span><span class="tag t-pt">POINT 25</span></span><span class="ttl">確定的モデル</span><span class="desc">一段の中で、減らすのが先か増やすのが先か</span></a></li><li class="item" data-kind="kai"><a class="card k-kai" href="../情報Ⅰ_2学期/第09回_osoi-hou-wo-toru/" data-q="待ち行列始めるのは、二つのうち遅いほう第9回2学期の授業の回point26確率的モデルのシミュレーション" data-p="26"><span class="tags"><span class="tag t-kai">第9回</span><span class="tag t-pt">POINT 26</span></span><span class="ttl">待ち行列</span><span class="desc">始めるのは、二つのうち遅いほう</span></a></li></ul></section>
-<section class="sec grp" id="tools" aria-labelledby="tools-h"><h2 id="tools-h" tabindex="-1">ほかの道具</h2><ul class="list"><li class="item" data-kind="tool"><a class="card k-kai" href="../flashcards/" data-q="単語帳point1〜31・361語用語をカード・赤シート・4択・辞書で覚えます。ほかの道具" data-p=""><span class="ttl">単語帳<span class="tg-n">POINT 1〜31・361 語</span></span><span class="desc">用語をカード・赤シート・4択・辞書で覚えます。</span></a></li><li class="item" data-kind="tool"><a class="card k-kai" href="https://mikikof.github.io/joho-explainer/" data-q="解説ツール授業の解説で動かした図を、単元ごとに開けます。ほかの道具" data-p=""><span class="ttl">解説ツール<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2h6v6M10 2L3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="desc">授業の解説で動かした図を、単元ごとに開けます。</span></a></li><li class="item" data-kind="tool"><a class="card k-kai" href="https://mikikof.github.io/joho-quiz/" data-q="スピードテスト速さと正答率で、授業の内容を復習します。ほかの道具" data-p=""><span class="ttl">スピードテスト<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2h6v6M10 2L3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="desc">速さと正答率で、授業の内容を復習します。</span></a></li><li class="item" data-kind="tool"><a class="card k-kai" href="https://mikikof.github.io/programming-lab/flow/" data-q="フローチャート第1〜4回順次・選択・反復の流れを、図を1段ずつ動かして確かめます。ほかの道具" data-p=""><span class="ttl">フローチャート 第1〜4回<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2h6v6M10 2L3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="desc">順次・選択・反復の流れを、図を 1 段ずつ動かして確かめます。</span></a></li><li class="item" data-kind="tool"><a class="card k-kai" href="https://mikikof.github.io/programming-lab/" data-q="プログラミング実験室擬似言語のプログラムを、予想してから1行ずつ動かします。ほかの道具" data-p=""><span class="ttl">プログラミング実験室<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2h6v6M10 2L3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="desc">擬似言語のプログラムを、予想してから 1 行ずつ動かします。</span></a></li><li class="item" data-kind="tool"><a class="card k-kai" href="../turtle-lab/" data-q="turtlelabpythonのタートルを1行ずつ動かし、位置と向きを確かめます。ほかの道具" data-p=""><span class="ttl">Turtle Lab</span><span class="desc">Python のタートルを 1 行ずつ動かし、位置と向きを確かめます。</span></a></li><li class="item" data-kind="tool"><a class="card k-kai" href="../subnet-mask/" data-q="サブネットマスク特講ipアドレスとマスクのビットを動かし、範囲と台数を確かめます。ほかの道具" data-p=""><span class="ttl">サブネットマスク特講</span><span class="desc">IPアドレスとマスクのビットを動かし、範囲と台数を確かめます。</span></a></li></ul></section>
+<div class="idx" id="idx"><div class="toc"><div class="top"><div class="th" id="toc" tabindex="-1"><div class="sh"><h2>章とPOINT</h2><img src="img/look.webp" width="198" height="170" alt="" loading="lazy" decoding="async"></div></div><div id="sbo"></div>
+<form class="sb js" id="sf" role="search"><div class="qb"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><label class="vh" for="q">探す</label><input id="q" type="search" placeholder="題・POINT 番号・章名" autocomplete="off" autocapitalize="off" enterkeyhint="search"><button type="button" id="qx" aria-label="検索語を消す" hidden><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button></div></form>
+<div class="sgw js"><div class="seg" role="group" aria-label="種類で絞る"><button type="button" data-k="all" aria-pressed="true"><span>すべて</span><span class="c">39</span></button><button type="button" data-k="note" aria-pressed="false"><span>学習ノート</span><span class="c">18</span></button><button type="button" data-k="bf" aria-pressed="false"><span>ベストフィット</span><span class="c">14</span></button><button type="button" data-k="web" aria-pressed="false"><span>Web資料</span><span class="c">7</span></button></div></div></div>
+<div id="baro"></div><nav class="tabs" id="bar" aria-label="章へ移動"><ul><li><a href="#ch1"><b class="n">1</b><span class="vh">章 情報社会と問題解決</span></a></li><li><a href="#ch2"><b class="n">2</b><span class="vh">章 コミュニケーションと情報デザイン</span></a></li><li><a href="#ch3"><b class="n">3</b><span class="vh">章 コンピュータの仕組み</span></a></li><li><a href="#ch4"><b class="n">4</b><span class="vh">章 プログラミングとシミュレーション</span></a></li><li><a href="#ch5"><b class="n">5</b><span class="vh">章 ネットワークと情報システム</span></a></li><li><a href="#kai"><span class="sn">回</span><span class="ln">授業の回</span></a></li><li><a href="#tools"><span class="sn">道具</span><span class="ln">ほかの道具</span></a></li><li class="js"><button type="button" class="fb" id="fb" aria-expanded="false" aria-controls="fp"><span class="sn">絞る</span><span class="ln">種類で絞る</span></button></li></ul><div class="fp js" id="fp" hidden><div class="seg" role="group" aria-label="種類で絞る"><button type="button" data-k="all" aria-pressed="true"><span>すべて</span><span class="c">39</span></button><button type="button" data-k="note" aria-pressed="false"><span>学習ノート</span><span class="c">18</span></button><button type="button" data-k="bf" aria-pressed="false"><span>ベストフィット</span><span class="c">14</span></button><button type="button" data-k="web" aria-pressed="false"><span>Web資料</span><span class="c">7</span></button></div></div></nav>
+<div class="out"><p class="vh" id="live" role="status" aria-live="polite"></p>
+<div class="rs" id="rs" hidden><p></p><button type="button" class="btn" id="rx">条件を消す</button></div>
+<div class="res" id="res" hidden></div>
+<div class="nil" id="nil" hidden><div><img src="img/detective.webp" width="159" height="180" alt="" loading="lazy" decoding="async"></div><p id="nt"></p><button type="button" class="btn" id="nx">条件を消す</button><button type="button" class="btn" id="nk" hidden>すべての種類で探す</button></div>
+<div class="lists"><section class="ch" id="ch1" aria-labelledby="ch1-h"><div class="cl"></div><h3 class="rib" id="ch1-h"><b class="n">1</b><span class="vh">章 </span><span class="cn">情報社会と<wbr>問題解決</span></h3><div class="col" aria-hidden="true"><span>POINT　学習ノート</span><span class="cb">ベストフィット</span><span>POINT　学習ノート</span><span class="cb">ベストフィット</span></div><div class="bs"><div class="bc"><div class="blk"><div class="ns"><a class="it nt" href="../lectures/articles/01-information-and-media/" data-rec data-kind="note" data-c="1" data-p="1" data-n="1" data-m="学習ノート　POINT 1" data-q><b class="n">1</b><span class="vh">学習ノート </span><span class="t">情報と<wbr>メディア</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">情報の<wbr>3つの<wbr>特性と<wbr>分類、<wbr>メディアの<wbr>種類と<wbr>メディア<wbr>リテラシーを<wbr>扱います。</span></a></div><a class="it bf same cov" href="../practices/articles/01-01-information-and-media/" data-rec data-kind="bf" data-c="1" data-p="1" data-n="01" data-m="ベストフィット　POINT 1" data-s="1章 01" data-q><span class="lb"><span class="vh">ベストフィット </span><b class="n">01</b><span class="q">問題</span></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="t">情報と<wbr>メディア</span><span class="pp2">POINT 1</span><span class="d">情報の<wbr>特性と<wbr>メディアの<wbr>分類、<wbr>メディア<wbr>リテラシーと <wbr>SNS の<wbr>影響の<wbr>問題です。</span></a></div><div class="blk"><div class="ns"><a class="it nt" href="../lectures/articles/02-society-and-it/" data-rec data-kind="note" data-c="1" data-p="2" data-n="2" data-m="学習ノート　POINT 2" data-q><b class="n">2</b><span class="vh">学習ノート </span><span class="t">情報技術による<wbr>社会の<wbr>変化</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">SNS や <wbr>IoT による<wbr>社会の<wbr>変化、<wbr>AI の<wbr>3度の<wbr>ブームと<wbr>生成AI を<wbr>扱います。</span></a><a class="it nt" href="../lectures/articles/03-problem-solving/" data-rec data-kind="note" data-c="1" data-p="3" data-n="3" data-m="学習ノート　POINT 3" data-q><b class="n">3</b><span class="vh">学習ノート </span><span class="t">問題の<wbr>発見と<wbr>解決</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">問題と<wbr>課題の<wbr>区別、<wbr>トレードオフ、<wbr>PPDAC サイクルを<wbr>順に<wbr>扱います。</span></a></div><a class="it bf cov" href="../practices/articles/01-02-problem-solving/" data-rec data-kind="bf" data-c="1" data-p="2 3" data-n="02" data-m="ベストフィット　POINT 2・3" data-s="1章 02" data-q><span class="lb"><span class="vh">ベストフィット </span><b class="n">02</b><span class="q">問題</span></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="t">情報社会と<wbr>問題解決</span><span class="pp2">POINT 2・3</span><span class="d">AI と <wbr>IoT、<wbr>情報社会の<wbr>課題、<wbr>問題解決の<wbr>手順と<wbr>トレードオフの<wbr>問題です。</span></a></div><div class="blk"><div class="ns"><a class="it nt" href="../lectures/articles/04-intellectual-property/" data-rec data-kind="note" data-c="1" data-p="4" data-n="4" data-m="学習ノート　POINT 4" data-q><b class="n">4</b><span class="vh">学習ノート </span><span class="t">知的財産権</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">産業財産権の<wbr>4種、<wbr>著作権の<wbr>権利と<wbr>例外規定、<wbr>CC ライセンスを<wbr>扱います。</span></a></div><a class="it bf cov" href="../practices/articles/01-03-intellectual-property/" data-rec data-kind="bf" data-c="1" data-p="4" data-n="03" data-m="ベストフィット　POINT 4" data-s="1章 03" data-q><span class="lb"><span class="vh">ベストフィット </span><b class="n">03</b><span class="q">問題</span></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="t">知的財産権の<wbr>扱い</span><span class="pp2">POINT 4</span><span class="d">産業財産権の<wbr>4種、<wbr>著作権の<wbr>中身と<wbr>例外規定、<wbr>CC ライセンスの<wbr>問題です。</span></a></div></div><div class="bc"><div class="blk"><div class="ns"><a class="it nt" href="../lectures/articles/05-personal-information/" data-rec data-kind="note" data-c="1" data-p="5" data-n="5" data-m="学習ノート　POINT 5" data-q><b class="n">5</b><span class="vh">学習ノート </span><span class="t">個人情報</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">個人情報と<wbr>要配慮個人情報の<wbr>区別、<wbr>匿名加工と<wbr>仮名加工、<wbr>肖像権を<wbr>扱います。</span></a><a class="it nt" href="../lectures/articles/06-information-law/" data-rec data-kind="note" data-c="1" data-p="6" data-n="6" data-m="学習ノート　POINT 6" data-q><b class="n">6</b><span class="vh">学習ノート </span><span class="t">情報に<wbr>関する<wbr>法規</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">不正<wbr>アクセス<wbr>禁止法や<wbr>特定商取引法など、<wbr>10 の<wbr>法律を<wbr>事例で<wbr>確かめます。</span></a><a class="it nt" href="../lectures/articles/07-information-security/" data-rec data-kind="note" data-c="1" data-p="7" data-n="7" data-m="学習ノート　POINT 7" data-q><b class="n">7</b><span class="vh">学習ノート </span><span class="t">情報<wbr>セキュリティ</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">機密性・<wbr>完全性・<wbr>可用性の<wbr>3要素、<wbr>パスワードの<wbr>管理、<wbr>マルウェア<wbr>対策を<wbr>扱います。</span></a></div><a class="it bf cov s" href="../practices/articles/01-04-security-and-law/" data-rec data-kind="bf" data-c="1" data-p="5 6 7" data-n="04" data-m="ベストフィット　POINT 5〜7" data-s="1章 04" data-q><span class="lb"><span class="vh">ベストフィット </span><b class="n">04</b><span class="q">問題</span></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="t">情報セキュリティ<wbr>と法規</span><span class="pp2">POINT 5〜7</span><span class="d">個人情報、<wbr>情報<wbr>セキュリティの<wbr>3要素、<wbr>不正<wbr>アクセス<wbr>禁止法などの<wbr>問題です。</span></a></div><div class="blk"><a class="it bf st" href="../practices/articles/01-thinking-step-1/" data-rec data-kind="bf" data-c="1" data-p="" data-n="" data-m="ベストフィット　思考のステップ1" data-s="1章 思考のステップ1" data-q><span class="lb"><span class="vh">ベストフィット </span>思考のステップ1</span><span class="t">パターンロックと<wbr>経路問題</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">パターンロックや<wbr>チェーンメールを<wbr>題材に、<wbr>場合の<wbr>数を<wbr>数え上げます。</span></a></div></div></div></section>
+<section class="ch" id="ch2" aria-labelledby="ch2-h"><div class="cl"><img src="img/letter.webp" width="308" height="180" alt="" loading="lazy" decoding="async"></div><h3 class="rib" id="ch2-h"><b class="n">2</b><span class="vh">章 </span><span class="cn">コミュニケーションと<wbr>情報デザイン</span></h3><div class="col" aria-hidden="true"><span>POINT　学習ノート</span><span class="cb">ベストフィット</span><span>POINT　学習ノート</span><span class="cb">ベストフィット</span></div><div class="bs"><div class="bc"><div class="blk"><div class="ns"><a class="it nt" href="../lectures/articles/08-communication-and-media/" data-rec data-kind="note" data-c="2" data-p="8" data-n="8" data-m="学習ノート　POINT 8" data-q><b class="n">8</b><span class="vh">学習ノート </span><span class="t">コミュニケーションと<wbr>メディア</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">コミュニケーションの<wbr>形態の<wbr>分類と、<wbr>To・<wbr>CC・<wbr>BCC の<wbr>使い分けを<wbr>扱います。</span></a><a class="it nt" href="../lectures/articles/09-information-design/" data-rec data-kind="note" data-c="2" data-p="9" data-n="9" data-m="学習ノート　POINT 9" data-q><b class="n">9</b><span class="vh">学習ノート </span><span class="t">情報デザイン</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">可視化・<wbr>整理・<wbr>抽象化と、<wbr>ユニバーサル<wbr>デザイン、<wbr>アクセシビリティを<wbr>扱います。</span></a></div><a class="it bf cov" href="../practices/articles/02-05-information-design-basics/" data-rec data-kind="bf" data-c="2" data-p="8 9" data-n="05" data-m="ベストフィット　POINT 8・9" data-s="2章 05" data-q><span class="lb"><span class="vh">ベストフィット </span><b class="n">05</b><span class="q">問題</span></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="t">情報デザインの<wbr>基礎</span><span class="pp2">POINT 8・9</span><span class="d">コミュニケーションの<wbr>分類、<wbr>可視化と<wbr>構造化、<wbr>色の<wbr>三要素などの<wbr>問題です。</span></a></div><div class="blk"><div class="ns"><a class="it nt" href="../lectures/articles/10-web-pages/" data-rec data-kind="note" data-c="2" data-p="10" data-n="10" data-m="学習ノート　POINT 10" data-q><b class="n">10</b><span class="vh">学習ノート </span><span class="t">Web ページ</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">HTML と <wbr>CSS の<wbr>役割の<wbr>違い、<wbr>alt の<wbr>役割、<wbr>レスポンシブデザインを<wbr>扱います。</span></a></div><a class="it bf cov" href="../practices/articles/02-06-information-design-applications/" data-rec data-kind="bf" data-c="2" data-p="10" data-n="06" data-m="ベストフィット　POINT 10" data-s="2章 06" data-q><span class="lb"><span class="vh">ベストフィット </span><b class="n">06</b><span class="q">問題</span></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="t">情報デザインの<wbr>応用</span><span class="pp2">POINT 10</span><span class="d">HTML と <wbr>CSS の<wbr>役割、<wbr>主な<wbr>タグと<wbr>プロパティ、<wbr>Web サイトの<wbr>構造の<wbr>問題です。</span></a></div></div><div class="bc"><div class="blk"><div class="ns"><a class="it nt" href="../lectures/articles/11-analog-and-digital/" data-rec data-kind="note" data-c="2" data-p="11" data-n="11" data-m="学習ノート　POINT 11" data-q><b class="n">11</b><span class="vh">学習ノート </span><span class="t">アナログと<wbr>デジタル</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">2進法と<wbr>16進法、<wbr>ビットと<wbr>バイト、<wbr>進法の<wbr>変換を<wbr>扱います。</span></a><a class="it nt" href="../lectures/articles/12-digitization/" data-rec data-kind="note" data-c="2" data-p="12" data-n="12" data-m="学習ノート　POINT 12" data-q><b class="n">12</b><span class="vh">学習ノート </span><span class="t">情報の<wbr>デジタル化</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">文字は<wbr>文字コード、<wbr>音と<wbr>画像は<wbr>標本化・<wbr>量子化・<wbr>符号化で<wbr>数の<wbr>列に<wbr>置きかえます。</span></a><a class="it nt" href="../lectures/articles/13-data-compression/" data-rec data-kind="note" data-c="2" data-p="13" data-n="13" data-m="学習ノート　POINT 13" data-q><b class="n">13</b><span class="vh">学習ノート </span><span class="t">データの<wbr>圧縮</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">可逆圧縮と<wbr>非可逆圧縮、<wbr>圧縮率、<wbr>ランレングス<wbr>圧縮と<wbr>ハフマン符号を<wbr>扱います。</span></a></div><a class="it bf cov s" href="../practices/articles/02-07-digital-info-representation/" data-rec data-kind="bf" data-c="2" data-p="11 12 13" data-n="07" data-m="ベストフィット　POINT 11〜13" data-s="2章 07" data-q><span class="lb"><span class="vh">ベストフィット </span><b class="n">07</b><span class="q">問題</span></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="t">デジタル化された<wbr>情報と<wbr>その表し方</span><span class="pp2">POINT 11〜13</span><span class="d">進数の<wbr>変換、<wbr>音と<wbr>画像の<wbr>デジタル化、<wbr>データ量と<wbr>圧縮率の<wbr>計算の<wbr>問題です。</span></a></div><div class="blk"><a class="it bf st" href="../practices/articles/02-thinking-step-2/" data-rec data-kind="bf" data-c="2" data-p="" data-n="" data-m="ベストフィット　思考のステップ2" data-s="2章 思考のステップ2" data-q><span class="lb"><span class="vh">ベストフィット </span>思考のステップ2</span><span class="t">加法混色と<wbr>減法混色</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">光の<wbr>三原色と<wbr>色の<wbr>三原色の<wbr>違いを、<wbr>目が<wbr>色を<wbr>感じる<wbr>仕組みから推論します。</span></a></div></div></div></section>
+<section class="ch" id="ch3" aria-labelledby="ch3-h"><div class="cl"><img src="img/bowl.webp" width="126" height="170" alt="" loading="lazy" decoding="async"></div><h3 class="rib" id="ch3-h"><b class="n">3</b><span class="vh">章 </span><span class="cn">コンピュータの<wbr>仕組み</span></h3><div class="col" aria-hidden="true"><span>POINT　学習ノート</span><span class="cb">ベストフィット</span><span>POINT　学習ノート</span><span class="cb">ベストフィット</span></div><div class="bs"><div class="bc"><div class="blk"><div class="ns"><a class="it nt" href="../lectures/articles/14-hardware-and-software/" data-rec data-kind="note" data-c="3" data-p="14" data-n="14" data-m="学習ノート　POINT 14" data-q><b class="n">14</b><span class="vh">学習ノート </span><span class="t">ハードウェアと<wbr>ソフトウェア</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">装置の<wbr>構成と<wbr>インタフェース、<wbr>OS と<wbr>デバイスドライバの<wbr>役割を<wbr>扱います。</span></a></div><a class="it bf same cov" href="../practices/articles/03-08-hardware-and-software/" data-rec data-kind="bf" data-c="3" data-p="14" data-n="08" data-m="ベストフィット　POINT 14" data-s="3章 08" data-q><span class="lb"><span class="vh">ベストフィット </span><b class="n">08</b><span class="q">問題</span></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="t">ハードウェアと<wbr>ソフトウェア</span><span class="pp2">POINT 14</span><span class="d">5つの<wbr>装置と<wbr>データの<wbr>流れ、<wbr>OS と<wbr>デバイスドライバ、<wbr>インタフェースの<wbr>問題です。</span></a></div><div class="blk"><div class="ns"><a class="it nt" href="../lectures/articles/15-binary-arithmetic/" data-rec data-kind="note" data-c="3" data-p="15" data-n="15" data-m="学習ノート　POINT 15" data-q><b class="n">15</b><span class="vh">学習ノート </span><span class="t">2進数の<wbr>計算</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">補数を<wbr>使う<wbr>引き算、<wbr>浮動小数点数、<wbr>丸め誤差と<wbr>桁あふれ誤差を<wbr>扱います。</span></a><a class="it nt" href="../lectures/articles/16-logic-circuits/" data-rec data-kind="note" data-c="3" data-p="16" data-n="16" data-m="学習ノート　POINT 16" data-q><b class="n">16</b><span class="vh">学習ノート </span><span class="t">論理回路と<wbr>論理演算</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">AND・<wbr>OR・<wbr>NOT と<wbr>真理値表、<wbr>階段スイッチ、<wbr>半加算回路を<wbr>扱います。</span></a></div><a class="it bf cov" href="../practices/articles/03-09-binary-and-logic/" data-rec data-kind="bf" data-c="3" data-p="15 16" data-n="09" data-m="ベストフィット　POINT 15・16" data-s="3章 09" data-q><span class="lb"><span class="vh">ベストフィット </span><b class="n">09</b><span class="q">問題</span></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="t">2進数と<wbr>論理演算</span><span class="pp2">POINT 15・16</span><span class="d">補数を<wbr>使う<wbr>減算、<wbr>浮動小数点数、<wbr>演算誤差、<wbr>論理回路と<wbr>真理値表の<wbr>問題です。</span></a></div></div><div class="bc"><div class="blk"><div class="ns"><a class="it nt" href="../lectures/articles/17-computer-architecture/" data-rec data-kind="note" data-c="3" data-p="17" data-n="17" data-m="学習ノート　POINT 17" data-q><b class="n">17</b><span class="vh">学習ノート </span><span class="t">コンピュータの<wbr>構成と<wbr>動作</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">命令の<wbr>取り出し・<wbr>解読・<wbr>実行を<wbr>1拍ずつ<wbr>進め、<wbr>レジスタの<wbr>値を<wbr>追います。</span></a></div><a class="it bf same" href="../practices/articles/03-10-computer-architecture/" data-rec data-kind="bf" data-c="3" data-p="17 18" data-n="10" data-m="ベストフィット　POINT 17・18" data-s="3章 10" data-q><span class="lb"><span class="vh">ベストフィット </span><b class="n">10</b><span class="q">問題</span></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="t">コンピュータの<wbr>構成と<wbr>動作</span><span class="pp2">POINT 17・18</span><span class="d">命令を<wbr>実行する<wbr>流れと、<wbr>クロック<wbr>周波数から処理能力を<wbr>求める<wbr>計算の<wbr>問題です。</span></a><a class="it wb" href="../情報Ⅰ_2学期/web資料/17-18-computer-architecture-performance/" data-rec data-kind="web" data-c="3" data-p="17 18" data-n="17–18" data-m="Web資料　POINT 17・18" data-q><span><small>Web<span class="vh">資料 POINT</span></small> <b class="n">17–18</b></span><span class="t">コンピュータの<wbr>構成と<wbr>性能</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">命令が<wbr>動く<wbr>流れを<wbr>見たあと、<wbr>クロック・<wbr>記憶・<wbr>キャッシュから性能を<wbr>考えます。</span></a><div class="kids"><a class="it wk" href="../情報Ⅰ_2学期/web資料/17-computer-architecture/" data-rec data-kind="web" data-c="3" data-p="17" data-n="17" data-m="Web資料　POINT 17" data-s="POINT 17 だけの版" data-q><small>POINT 17 だけの版</small><span class="t">コンピュータの<wbr>構成と<wbr>動作</span><span class="d">5つの<wbr>装置と、<wbr>取り出し・<wbr>解読・<wbr>実行の<wbr>流れを<wbr>模型で<wbr>1命令ずつ<wbr>確かめます。</span><svg hidden class="a" aria-hidden="true"><use href="#i-go"/></svg></a><a class="it wk" href="../情報Ⅰ_2学期/web資料/18-computer-performance/" data-rec data-kind="web" data-c="3" data-p="18" data-n="18" data-m="Web資料　POINT 18" data-s="POINT 18 だけの版" data-q><small>POINT 18 だけの版</small><span class="t">コンピュータの<wbr>性能</span><span class="d">同じ仕事が<wbr>終わるまでの<wbr>時間を、<wbr>クロック・<wbr>記憶・<wbr>キャッシュから考えます。</span><svg hidden class="a" aria-hidden="true"><use href="#i-go"/></svg></a></div></div><div class="blk"><a class="it bf st" href="../practices/articles/03-thinking-step-4/" data-rec data-kind="bf" data-c="3" data-p="" data-n="" data-m="ベストフィット　思考のステップ4" data-s="3章 思考のステップ4" data-q><span class="lb"><span class="vh">ベストフィット </span>思考のステップ4</span><span class="t">真理値表</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">3路スイッチを<wbr>題材に、<wbr>0 と <wbr>1 の<wbr>組合せを<wbr>漏れなく<wbr>並べて<wbr>真理値表を<wbr>作ります。</span></a></div></div></div></section>
+<section class="ch hl" id="ch4" aria-labelledby="ch4-h"><div class="cl"><img src="img/server.webp" width="160" height="180" alt="" loading="lazy" decoding="async"></div><h3 class="rib" id="ch4-h"><b class="n">4</b><span class="vh">章 </span><span class="cn">プログラミングと<wbr>シミュレーション</span></h3><div class="col" aria-hidden="true"><span>POINT　学習ノート</span><span class="cb">ベストフィット</span><span hidden>POINT　学習ノート</span><span hidden class="cb">ベストフィット</span></div><div class="bs"><div class="bc"><div class="blk"><div class="ns"><a class="it nt" href="../lectures/articles/20-programming-basics/" data-rec data-kind="note" data-c="4" data-p="20" data-n="20" data-m="学習ノート　POINT 20" data-q><b class="n">20</b><span class="vh">学習ノート </span><span class="t">プログラミングの<wbr>基本</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">3つの<wbr>基本構造、<wbr>range が<wbr>取る<wbr>値の<wbr>範囲、<wbr>配列と<wbr>添字を<wbr>扱います。</span></a></div><a class="it bf" href="../practices/articles/04-12-programming/" data-rec data-kind="bf" data-c="4" data-p="20 21" data-n="12" data-m="ベストフィット　POINT 20・21" data-s="4章 12" data-q><span class="lb"><span class="vh">ベストフィット </span><b class="n">12</b><span class="q">問題</span></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="t">プログラミング</span><span class="pp2">POINT 20・21</span><span class="d">3つの<wbr>基本構造、<wbr>range の<wbr>範囲、<wbr>配列の<wbr>添字、<wbr>関数の<wbr>引数と<wbr>戻り値の<wbr>問題です。</span></a></div></div></div><div class="lab"><div class="lh"><p class="h" aria-hidden="true">プログラミング<wbr>実験室</p><img src="img/desk.webp" width="266" height="170" alt="" loading="lazy" decoding="async"></div><a class="card" href="https://mikikof.github.io/programming-lab/" data-c="4" data-p="" data-m="4章の道具" data-q="4章の道具"><span class="sc"><img src="img/lab.webp" width="460" height="822" alt="プログラミング実験室の画面。プログラムの 1 行に色が付き、その横にパソコンを持ったロボット" loading="lazy" decoding="async"></span><span class="tx"><b class="t vh">プログラミング<wbr>実験室</b><span class="d">擬似言語の<wbr>プログラムを、<wbr>予想してから <wbr>1 行ずつ<wbr>動かします。</span><span class="op">開く</span></span><svg hidden class="a" role="img" aria-label="外のサイト"><use href="#i-ext"/></svg></a></div></section>
+<section class="ch" id="ch5" aria-labelledby="ch5-h"><div class="cl"><img src="img/tag.webp" width="158" height="180" alt="" loading="lazy" decoding="async"></div><h3 class="rib" id="ch5-h"><b class="n">5</b><span class="vh">章 </span><span class="cn">ネットワークと<wbr>情報システム</span></h3><div class="bs"><div class="bc"><div class="blk"><a class="it wb" href="../情報Ⅰ_2学期/web資料/27-28-network-ip-address/" data-rec data-kind="web" data-c="5" data-p="27 28" data-n="27–28" data-m="Web資料　POINT 27・28" data-q><span><small>Web<span class="vh">資料 POINT</span></small> <b class="n">27–28</b></span><span class="t">ネットワークと<wbr>IPアドレス</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">ヘッダの<wbr>付く<wbr>順と<wbr>外れる<wbr>順、<wbr>IP アドレスの<wbr>ネットワーク部と<wbr>ホスト部を<wbr>扱います。</span></a></div><div class="blk"><a class="it wb" href="../情報Ⅰ_2学期/web資料/27-31-network-review-cryptography/" data-rec data-kind="web" data-c="5" data-p="27 28 29 30 31" data-n="27–31" data-m="Web資料　POINT 27〜31" data-q><span><small>Web<span class="vh">資料 POINT</span></small> <b class="n">27–31</b></span><span class="t">ネットワークと<wbr>プロトコルの<wbr>総復習&#8288;／<wbr>暗号と鍵</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">Web ページが<wbr>届く<wbr>経路と<wbr>各層の<wbr>役割を<wbr>確かめ、<wbr>暗号と<wbr>署名の<wbr>鍵を<wbr>比べます。</span></a></div></div><div class="bc"><div class="blk"><a class="it wb" href="../情報Ⅰ_2学期/web資料/28-29-dns-packet-web-mail/" data-rec data-kind="web" data-c="5" data-p="28 29" data-n="28–29" data-m="Web資料　POINT 28・29" data-q><span><small>Web<span class="vh">資料 POINT</span></small> <b class="n">28–29</b></span><span class="t">Webページと<wbr>メールが<wbr>届く<wbr>仕組み</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">DNS と<wbr>パケット交換、<wbr>Web ページの<wbr>表示と<wbr>メールの<wbr>送受信を<wbr>扱います。</span></a></div><div class="blk"><a class="it wb" href="../情報Ⅰ_2学期/web資料/30-31-security-encryption/" data-rec data-kind="web" data-c="5" data-p="30 31" data-n="30–31" data-m="Web資料　POINT 30・31" data-q><span><small>Web<span class="vh">資料 POINT</span></small> <b class="n">30–31</b></span><span class="t">ネットワーク<wbr>セキュリティと<wbr>暗号</span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg><span class="d">ネットワークを<wbr>守る<wbr>仕組み、<wbr>誤りの<wbr>検出、<wbr>暗号と<wbr>デジタル署名を<wbr>扱います。</span></a></div></div></div></section></div></div></div>
+<section class="kai lists" id="kai" aria-labelledby="kai-h"><div class="sh"><h2 id="kai-h">2学期の授業の回</h2><img src="img/cup.webp" width="161" height="179" alt="" loading="lazy" decoding="async"></div><ol class="kl"><li><a class="kr" href="../情報Ⅰ_2学期/第01回_os-mokuteki-to-interface/" data-kai="1" data-p="14" data-n="1" data-m="授業の回　第1回　POINT 14" data-q="授業の回"><b class="n"><span class="vh">第</span>1<span class="vh">回</span></b><span class="x"><span class="t">OS の<wbr>目的と<wbr>ハードウェア<wbr>インタフェース</span><span class="d">装置の<wbr>違いを<wbr>意識せずに<wbr>使えるのは<wbr>誰の<wbr>仕事か</span></span><span class="p">POINT<b class="n">14</b></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a></li><li><a class="kr" href="../情報Ⅰ_2学期/第02回_hosuu-genzan/" data-kai="2" data-p="15" data-n="2" data-m="授業の回　第2回　POINT 15" data-q="授業の回"><b class="n"><span class="vh">第</span>2<span class="vh">回</span></b><span class="x"><span class="t">補数と<wbr>桁上がり</span><span class="d">引き算を<wbr>足し算に<wbr>変える</span></span><span class="p">POINT<b class="n">15</b></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a></li><li><a class="kr" href="../情報Ⅰ_2学期/第03回_ronri-kairo/" data-kai="3" data-p="16" data-n="3" data-m="授業の回　第3回　POINT 16" data-q="授業の回"><b class="n"><span class="vh">第</span>3<span class="vh">回</span></b><span class="x"><span class="t">階段スイッチと<wbr>真理値表</span><span class="d">「どちらか<wbr>一方のときだけ」は <wbr>OR ではない</span></span><span class="p">POINT<b class="n">16</b></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a></li><li><a class="kr" href="../情報Ⅰ_2学期/第04回_register-taihi/" data-kai="4" data-p="17" data-n="4" data-m="授業の回　第4回　POINT 17" data-q="授業の回"><b class="n"><span class="vh">第</span>4<span class="vh">回</span></b><span class="x"><span class="t">命令の<wbr>並びと<wbr>退避</span><span class="d">同じレジスタに<wbr>読み込めば、<wbr>途中結果は<wbr>消える</span></span><span class="p">POINT<b class="n">17</b></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a></li><li><a class="kr" href="../情報Ⅰ_2学期/第05回_kurikaeshi-han-i/" data-kai="5" data-p="20" data-n="5" data-m="授業の回　第5回　POINT 20" data-q="授業の回"><b class="n"><span class="vh">第</span>5<span class="vh">回</span></b><span class="x"><span class="t">範囲と<wbr>条件の<wbr>書き方</span><span class="d">繰り返しが<wbr>止まる<wbr>値は、<wbr>処理されない</span></span><span class="p">POINT<b class="n">20</b></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a></li><li><a class="kr" href="../情報Ⅰ_2学期/第06回_nuketa-ato-no-soeji/" data-kai="6" data-p="20" data-n="6" data-m="授業の回　第6回　POINT 20" data-q="授業の回"><b class="n"><span class="vh">第</span>6<span class="vh">回</span></b><span class="x"><span class="t">配列と<wbr>添字</span><span class="d">くり返しを<wbr>抜けた<wbr>添字は、<wbr>1つ先を<wbr>指している</span></span><span class="p">POINT<b class="n">20</b></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a></li><li><a class="kr" href="../情報Ⅰ_2学期/第07回_nibun-tansaku-han-i/" data-kai="7" data-p="22" data-n="7" data-m="授業の回　第7回　POINT 22" data-q="授業の回"><b class="n"><span class="vh">第</span>7<span class="vh">回</span></b><span class="x"><span class="t">二分探索</span><span class="d">調べ終えた<wbr>中央は、<wbr>範囲から外す</span></span><span class="p">POINT<b class="n">22</b></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a></li><li><a class="kr" href="../情報Ⅰ_2学期/第08回_koushin-no-junjo/" data-kai="8" data-p="25" data-n="8" data-m="授業の回　第8回　POINT 25" data-q="授業の回"><b class="n"><span class="vh">第</span>8<span class="vh">回</span></b><span class="x"><span class="t">確定的モデル</span><span class="d">一段の<wbr>中で、<wbr>減らすのが<wbr>先か<wbr>増やすのが<wbr>先か</span></span><span class="p">POINT<b class="n">25</b></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a></li><li><a class="kr" href="../情報Ⅰ_2学期/第09回_osoi-hou-wo-toru/" data-kai="9" data-p="26" data-n="9" data-m="授業の回　第9回　POINT 26" data-q="授業の回"><b class="n"><span class="vh">第</span>9<span class="vh">回</span></b><span class="x"><span class="t">待ち行列</span><span class="d">始めるのは、<wbr>二つのうち遅いほう</span></span><span class="p">POINT<b class="n">26</b></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a></li></ol><a class="btn more" href="../情報Ⅰ_2学期/">2学期の回の一覧<svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a></section>
+<section class="tools lists" id="tools" aria-labelledby="tools-h"><div class="sh"><h2 id="tools-h">ほかの道具</h2><img src="img/pack.webp" width="169" height="150" alt="" loading="lazy" decoding="async"></div><ul class="tl"><li><a class="tr" href="https://mikikof.github.io/joho-explainer/" data-p="" data-m="ほかの道具" data-q="ほかの道具"><span class="x"><b class="t">解説ツール</b><span class="d">授業の<wbr>解説で<wbr>動かした<wbr>図を、<wbr>単元ごとに<wbr>開けます。</span></span><svg class="a" role="img" aria-label="外のサイト"><use href="#i-ext"/></svg></a></li><li><a class="tr" href="https://mikikof.github.io/joho-quiz/" data-p="" data-m="ほかの道具" data-q="ほかの道具"><span class="x"><b class="t">スピードテスト</b><span class="d">速さと<wbr>正答率で、<wbr>授業の<wbr>内容を<wbr>復習します。</span></span><svg class="a" role="img" aria-label="外のサイト"><use href="#i-ext"/></svg></a></li><li><a class="tr" href="https://mikikof.github.io/programming-lab/flow/" data-p="" data-m="ほかの道具" data-q="ほかの道具"><span class="x"><b class="t">フローチャート <wbr>第1〜4回</b><span class="d">順次・<wbr>選択・<wbr>反復の<wbr>流れを、<wbr>図を <wbr>1 段ずつ<wbr>動かして<wbr>確かめます。</span></span><svg class="a" role="img" aria-label="外のサイト"><use href="#i-ext"/></svg></a></li><li><a class="tr" href="../turtle-lab/" data-p="" data-m="ほかの道具" data-q="ほかの道具"><span class="x"><b class="t">Turtle <wbr>Lab</b><span class="d">Python の<wbr>タートルを <wbr>1 行ずつ<wbr>動かし、<wbr>位置と<wbr>向きを<wbr>確かめます。</span></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a></li><li><a class="tr" href="../subnet-mask/" data-p="" data-m="ほかの道具" data-q="ほかの道具"><span class="x"><b class="t">サブネット<wbr>マスク特講</b><span class="d">IPアドレスと<wbr>マスクの<wbr>ビットを<wbr>動かし、<wbr>範囲と<wbr>台数を<wbr>確かめます。</span></span><svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a></li></ul></section>
+</div>
 </main>
-<footer><ul><li><a href="../">mikikof.lab のトップへ</a></li><li><a href="../lectures/">学習ノートの一覧</a></li><li><a href="../practices/">ベストフィットの一覧</a></li></ul><p>更新 <time datetime="2026-11-29">2026-11-29</time></p></footer>
-</div>
+<footer><div class="fl"><a class="btn" href="../lectures/">学習ノートの一覧<svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a><a class="btn" href="../practices/">ベストフィットの一覧<svg class="a" aria-hidden="true"><use href="#i-go"/></svg></a></div><p>更新 <time datetime="2026-11-29">2026-11-29</time></p><div class="line"><img src="img/baby.webp" width="118" height="140" alt="" loading="lazy" decoding="async"><img src="img/router.webp" width="224" height="140" alt="" loading="lazy" decoding="async"><img src="img/bald.webp" width="130" height="160" alt="" loading="lazy" decoding="async"><img src="img/afro.webp" width="144" height="171" alt="" loading="lazy" decoding="async"><img src="img/server.webp" width="160" height="180" alt="" loading="lazy" decoding="async"><img src="img/police.webp" width="148" height="171" alt="" loading="lazy" decoding="async"></div></footer><div class="end"></div>
 <script>
 (function(){
 'use strict';
-var d=document;
-var LABEL={all:'すべて',note:'学習ノート',web:'Web資料',bf:'ベストフィット'};
-var KEY='joho1.last';
-var bar=d.getElementById('bar');
-var q=d.getElementById('q'),qx=d.getElementById('qx');
-var btns=[].slice.call(bar.querySelectorAll('button[data-k]'));
-var items=[].slice.call(d.querySelectorAll('main .grp .item'));
-var secs=[].slice.call(d.querySelectorAll('main .grp'));
-var chips=[].slice.call(d.querySelectorAll('.jump a'));
-var shelf=d.getElementById('shelf'),intro=[].slice.call(d.querySelectorAll('[data-intro]'));
-var result=d.getElementById('result'),rtext=d.getElementById('rtext'),live=d.getElementById('live');
-var empty=d.getElementById('empty');
-var state={k:'all',q:''};
-bar.hidden=false;
+var d=document,w=window,root=d.documentElement;
+function $(s,r){return (r||d).querySelector(s)}
+function $$(s,r){return [].slice.call((r||d).querySelectorAll(s))}
+var head0=$('.bar');
+function H(){return head0.offsetHeight}
 
-/* 狭い幅では検索の仮文字を短く */
-var mq=window.matchMedia?window.matchMedia('(max-width:340px)'):null;
-function ph(){q.setAttribute('placeholder',q.getAttribute(mq&&mq.matches?'data-ph-s':'data-ph'));}
-if(mq){ph();if(mq.addEventListener)mq.addEventListener('change',ph);else if(mq.addListener)mq.addListener(ph);}
-
-function terms(s){s=String(s||'');if(s.normalize)s=s.normalize('NFKC');return s.toLowerCase().split(/\s+/).filter(Boolean);}
-function hit(a,ts){
- if(!a)return false;
- var hay=a.getAttribute('data-q')||'',ps=' '+(a.getAttribute('data-p')||'')+' ';
- for(var i=0;i<ts.length;i++){
-  var m=/^(?:point|p)?0*(\d{1,2})$/.exec(ts[i]);
-  if(m){if(ps.indexOf(' '+m[1]+' ')<0)return false;}
-  else if(hay.indexOf(ts[i])<0)return false;
- }
- return true;
+/* 続きから（この頁にある教材と授業の回だけを覚える・出す。読めない端末では何もしない） */
+var KEY='joho1.last',known={};
+$$('a[data-rec][data-q],a[data-kai]').forEach(function(a){known[a.getAttribute('href')]=a});
+function get(){try{return w.localStorage.getItem(KEY)}catch(e){return null}}
+function set(v){try{w.localStorage.setItem(KEY,v)}catch(e){}}
+function resume(){
+ var v=get(),a=v&&Object.prototype.hasOwnProperty.call(known,v)?known[v]:null,b=$('#resume');
+ if(!a){b.hidden=true;return}
+ b.setAttribute('href',v);
+ $('.t',b).textContent=$('.t',a).textContent;
+ var k=a.hasAttribute('data-kai'),l=$('.l',b),n=a.getAttribute('data-n');
+ l.textContent=k?'第':SHORT[a.getAttribute('data-kind')]+' ';b.setAttribute('aria-label','続きから　'+a.getAttribute('data-m')+'　'+$('.t',a).textContent);
+ if(n){var x=d.createElement('b');x.className='n';x.textContent=n;l.appendChild(x)}
+ if(k)l.appendChild(d.createTextNode('回'));
+ b.hidden=false;
 }
-/* 数えるのは見えるリンクの数（カード 1 枚と旧い版 1 行をそれぞれ 1 と数える。切り替えの数と同じ数え方） */
-function apply(){
- var ts=terms(state.q),total=0,filtering=state.k!=='all'||ts.length>0;
- items.forEach(function(li){
-  var ok=state.k==='all'||li.getAttribute('data-kind')===state.k;
-  var c=ok&&hit(li.querySelector('.card'),ts),nv=0;
-  [].forEach.call(li.querySelectorAll('.vers > li'),function(v){
-   var h=ok&&hit(v.querySelector('a'),ts);v.hidden=!h;if(h)nv++;
-  });
-  var vs=li.querySelector('.vers');if(vs)vs.hidden=nv===0;
-  var n=(c||nv>0)?1+nv:0;   /* 旧い版だけが当たったときも、親のカードは文脈として見せて数える */
-  li.hidden=n===0;li.setAttribute('data-n',n);total+=n;
- });
- secs.forEach(function(sec){
-  var n=0;[].forEach.call(sec.querySelectorAll('.item'),function(li){n+=+li.getAttribute('data-n');});
-  sec.hidden=n===0;
-  var c=sec.querySelector('.chn');if(c)c.textContent=n+' 本';
- });
- shelf.hidden=filtering;
- intro.forEach(function(el){el.hidden=filtering;});
- chips.forEach(function(a){
-  var t=d.getElementById(a.getAttribute('href').slice(1));
-  a.parentNode.hidden=!t||t.hidden;
- });
- btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-k')===state.k?'true':'false');});
- var msg='';
- if(filtering){
-  var w=[];if(state.k!=='all')w.push(LABEL[state.k]);if(ts.length)w.push('「'+state.q.trim()+'」');
-  msg=w.join('・')+' '+total+' 件';
- }
- rtext.textContent=msg;live.textContent=total===0&&filtering?'合うものはありません':msg;
- result.hidden=!filtering||total===0;
- empty.hidden=total!==0;
- qx.hidden=!q.value;
-}
-function setKind(k,write){
- if(!LABEL[k])k='all';state.k=k;apply();
- if(write&&history.replaceState){
-  try{history.replaceState(null,'',k==='all'?location.pathname+location.search:'#'+k);}catch(e){}
- }
-}
-function fromHash(){var h=location.hash.slice(1);if(h==='note'||h==='web'||h==='bf'||h==='all')setKind(h,false);}
-btns.forEach(function(b){b.addEventListener('click',function(){setKind(b.getAttribute('data-k'),true);});});
-q.addEventListener('input',function(){state.q=q.value;apply();});
-q.addEventListener('keydown',function(e){if(e.key==='Escape'&&q.value){q.value='';state.q='';apply();}});
-function clearQ(){q.value='';state.q='';apply();q.focus();}
-qx.addEventListener('click',clearQ);
-function resetAll(){q.value='';state.q='';setKind('all',true);}
-d.getElementById('reset').addEventListener('click',resetAll);
-d.getElementById('reset2').addEventListener('click',resetAll);
-window.addEventListener('hashchange',fromHash);
-
-var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-chips.forEach(function(a){
- a.addEventListener('click',function(e){
-  var t=d.getElementById(a.getAttribute('href').slice(1));if(!t)return;
-  e.preventDefault();
-  t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
-  var h=t.querySelector('h2');if(h){try{h.focus({preventScroll:true});}catch(x){}}
- });
-});
-
-/* 続きから */
-function store(){try{var s=window.localStorage;s.getItem(KEY);return s;}catch(e){return null;}}
-var S=store();
+var LAB={all:'すべて',note:'学習ノート',bf:'ベストフィット',web:'Web資料'},SHORT={note:'ノート',bf:'問題',web:'Web'};
 d.addEventListener('click',function(e){
- var a=e.target&&e.target.closest?e.target.closest('a[data-rec]'):null;
- if(!a||!S)return;
- try{S.setItem(KEY,a.getAttribute('href'));}catch(x){}
-});
-(function(){
- if(!S)return;var h;try{h=S.getItem(KEY);}catch(e){return;}
- if(!h)return;
- var src=null;[].some.call(d.querySelectorAll('a[data-rec]'),function(a){if(a.getAttribute('href')===h){src=a;return true;}return false;});
- if(!src)return;
- var box=d.getElementById('resume'),link=box.querySelector('a');
- link.setAttribute('href',h);
- var tag=link.querySelector('.tag');tag.textContent=LABEL[src.getAttribute('data-kind')]||'';
- tag.className='tag t-'+src.getAttribute('data-kind');
- link.querySelector('.rt').textContent=src.getAttribute('data-t');
- box.hidden=false;
- box.querySelector('button').addEventListener('click',function(){box.hidden=true;try{S.removeItem(KEY);}catch(e){}});
-})();
+ var a=e.target&&e.target.closest?e.target.closest('a[data-rec],a[data-kai],a[data-go]'):null;
+ if(a&&Object.prototype.hasOwnProperty.call(known,a.getAttribute('href')))set(a.getAttribute('href'));
+},true);
+resume();
 
-fromHash();apply();
+/* 期限（__due は強調の区画のすぐ後ろで定義してある） */
+function due(){if(w.__due)w.__due()}
+w.addEventListener('pageshow',function(){resume();due()});
+d.addEventListener('visibilitychange',function(){if(!d.hidden){resume();due()}});
+w.setInterval(due,60000);
+
+/* 探す・絞る */
+var q=$('#q'),qx=$('#qx'),bar=$('#bar'),rs=$('#rs'),res=$('#res'),nil=$('#nil'),live=$('#live'),fb=$('#fb'),fp=$('#fp');
+var st={q:'',k:'all'};
+function kana(s){return s.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60)})}
+function base(s){s=String(s||'');if(s.normalize)s=s.normalize('NFKC');return s.toLowerCase()}
+var PT={"p":{"1":"情報とメディア","2":"情報技術による社会の変化","3":"問題の発見と解決","4":"知的財産権","5":"個人情報","6":"情報に関する法規","7":"情報セキュリティ","8":"コミュニケーションとメディア","9":"情報デザイン","10":"Webサイトの設計","11":"アナログとデジタル","12":"情報のデジタル化","13":"データの圧縮","14":"ハードウェアとソフトウェア","15":"2進数の計算","16":"論理回路と論理演算","17":"コンピュータの構成と動作","18":"コンピュータの性能","19":"アルゴリズムとプログラミング","20":"プログラミングの基本","21":"関数","22":"探索のアルゴリズム","23":"整列のアルゴリズム","24":"モデル化とシミュレーション","25":"確定的モデルのシミュレーション","26":"確率的モデルのシミュレーション","27":"ネットワークとプロトコル","28":"インターネットの仕組み","29":"Webページの閲覧と電子メールの送受信","30":"ネットワークセキュリティ","31":"安全のための情報技術","32":"情報システム","33":"情報システムを支えるサービスや技術","34":"データベース","35":"データの種類と扱い","36":"データの収集と整理","37":"データの分析"},"c":{"1":"情報社会と問題解決","2":"コミュニケーションと情報デザイン","3":"コンピュータの仕組み","4":"プログラミングとシミュレーション","5":"ネットワークと情報システム","6":"データの活用"}};
+var ent=$$('a[data-q]').map(function(a){
+ var k=a.getAttribute('data-kind')||(a.hasAttribute('data-kai')?'kai':'tool'),p=(a.getAttribute('data-p')||'').split(' '),c=a.getAttribute('data-c'),no=a.getAttribute('data-kai');
+ var t=[$('.t',a).textContent,($('.d',a)||{}).textContent||'',a.getAttribute('data-s')||'',a.getAttribute('data-q'),LAB[k]||'',c?c+'章 '+PT.c[c]:'',no?'第'+no+'回':''].concat(p.map(function(n){return PT.p[n]?'point'+n+' '+PT.p[n]:''}));
+ var r=base(t.join(' ')).replace(/[\s⁠]+/g,''),b=/(?:^| )(\d\d)$/.exec(a.getAttribute('data-s')||'');
+ return{a:a,k:k,p:p,c:c,no:no,b:k==='bf'&&b?b[1]:null,r:r,q:kana(r)};
+});
+function words(s){
+ return base(s).replace(/(^|\s)(point|p|ポイント|ぽいんと)[\s.．。]*(?=\d)/g,'$1p').replace(/(第|問題)\s+(?=\d)/g,'$1')
+  .replace(/(\d)\s+(?=(?:[章回]|問題)(\s|$))/g,'$1').replace(/(\d)\s*([-‐‑–—−~〜・、])\s*(?=\d)/g,'$1$2').split(/\s+/).filter(Boolean);
+}
+function span(x){var m=/^p?0*(\d{1,2})[-‐‑–—−~〜・、ー]p?0*(\d{1,2})$/.exec(x);return m?[Math.min(m[1],m[2]),Math.max(m[1],m[2])]:null}
+function qno(x){var m=/^(?:問題0*(\d{1,2})|0*(\d{1,2})問題)$/.exec(x);return m?('0'+(m[1]||m[2])).slice(-2):null}
+function num(x){var m=/^p?0*(\d{1,2})$/.exec(x);return m?m[1]:null}
+function chap(x){var m=/^第?0*(\d)章$/.exec(x);return m?m[1]:null}
+function kai(x){var m=/^第?0*(\d{1,2})回$/.exec(x);return m?m[1]:null}
+function hit(e,ws){
+ return ws.every(function(x){
+  var n;
+  if((n=span(x)))return e.p.some(function(p){return p&&+p>=n[0]&&+p<=n[1]});
+  if((n=qno(x)))return e.b===n;
+  if((n=num(x)))return e.p.indexOf(n)>=0||e.b===x;
+  if((n=chap(x)))return e.c===n;
+  if((n=kai(x)))return e.no===n;
+  n=kana(x);                                   /* カタカナだけの語は、カタカナのまま探す（「カメ」を「確かめ」に当てない） */
+  return n!==x&&!/[ぁ-ゖ]/.test(x)?e.r.indexOf(x)>=0:e.q.indexOf(n)>=0;
+ });
+}
+function head(ws){
+ var n;
+ if(ws.length===1){
+  if((n=span(ws[0])))return 'POINT '+n[0]+'–'+n[1];
+  if((n=qno(ws[0])))return 'ベストフィット '+n;
+  if((n=num(ws[0]))&&PT.p[n]&&!ent.some(function(e){return e.b===ws[0]}))return 'POINT '+n+'　'+PT.p[n];
+  if((n=chap(ws[0]))&&PT.c[n])return n+'章　'+PT.c[n];
+  if(kai(ws[0]))return '第'+kai(ws[0])+'回';
+ }
+ return '「'+st.q.trim()+'」';
+}
+function row(e){
+ var r=d.createElement('a'),a=e.a,arw=$('svg',a);
+ r.className='r k-'+e.k;r.href=a.getAttribute('href');r.setAttribute('data-go','');
+ var mm=a.getAttribute('data-m').split('　'),k=d.createElement('span');k.className='k';k.textContent=mm[0];
+ var b=d.createElement('b');b.className='n';b.textContent=a.getAttribute('data-n')||'';if(b.textContent)k.appendChild(b);
+ if(e.k==='bf'&&mm[1]){var pt=d.createElement('small');pt.textContent=mm[1];k.appendChild(pt)}
+ var x=d.createElement('span');x.className='x';x.innerHTML='<b class="t">'+$('.t',a).innerHTML+'</b>';
+ var m=$('.d',a);if(m){var s=d.createElement('span');s.className='m';s.innerHTML=m.innerHTML;x.appendChild(s)}
+ r.appendChild(k);r.appendChild(x);arw=arw.cloneNode(true);arw.removeAttribute('hidden');r.appendChild(arw);
+ return r;
+}
+function count(t,n,u){var p=rs.firstChild;p.textContent=t+' ';
+ var b=d.createElement('b');b.className='n';b.textContent=n;p.appendChild(b);p.appendChild(d.createTextNode(u))}
+/* 「ベストフィットに／「語」は／見つかりません」の切れ目でだけ折る（長い語は途中で折ってよい） */
+function none(t,k){
+ var p=$('#nt');p.textContent='';if(!t)return;
+ [k==='all'?'':LAB[k]+'に',t,'見つかりません'].forEach(function(x){
+  if(!x)return;
+  var s=d.createElement('span');s.textContent=x;if(x.length>16)s.style.whiteSpace='normal';
+  if(p.firstChild)p.appendChild(d.createElement('wbr'));
+  p.appendChild(s);
+ });
+}
+function apply(){
+ var ws=words(st.q),on=ws.length>0,k=st.k;
+ root.classList.toggle('srch',on);
+ if(k==='all')root.removeAttribute('data-f');else root.setAttribute('data-f',k);
+ $$('[data-k]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-k')===k))});
+ fb.innerHTML=k==='all'?'<span class="sn">絞る</span><span class="ln">種類で絞る</span>':'<span class="sn">'+SHORT[k]+'</span><span class="ln">'+LAB[k]+'</span>';
+ if(k==='all')fb.removeAttribute('data-f');else fb.setAttribute('data-f',k);
+ qx.hidden=!q.value;
+ res.textContent='';
+ var n=0;
+ if(on){
+  var f=d.createDocumentFragment();
+  ent.forEach(function(e){if((k==='all'||e.k===k)&&hit(e,ws)){f.appendChild(row(e));n++}});
+  res.appendChild(f);
+  count(head(ws)+(k==='all'?'':'　'+LAB[k]),n,'件');
+ }else{
+  ent.forEach(function(e){
+   if(e.k==='tool'&&e.a.closest('.ch'))e.a.hidden=k!=='all';
+   if(e.k==='kai'||e.k==='tool')return;
+   var v=k==='all'||e.k===k;e.a.hidden=!v;if(v)n++;
+  });
+  $$('.ns,.kids').forEach(function(x){x.hidden=!$('a:not([hidden])',x)});
+  $$('.blk,.bc').forEach(function(x){x.hidden=!$('a:not([hidden])',x)});
+  $$('.ch').forEach(function(x){x.hidden=!$('a:not([hidden])',x)});
+  $('#kai').hidden=$('#tools').hidden=k!=='all';
+  $$('a[href^="#"]',bar).forEach(function(a){
+   var t=$(a.getAttribute('href')),off=!t||t.hidden;a.classList.toggle('off',off);
+   if(off){a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1')}else{a.removeAttribute('aria-disabled');a.removeAttribute('tabindex')}
+  });
+  if(k!=='all')count(LAB[k],n,'本');
+ }
+ res.hidden=!on||!n;nil.hidden=n>0;rs.hidden=!(on||k!=='all')||!n;$('#rx').hidden=on&&k==='all';
+ none(on?head(ws)+'は':'',k);$('#nk').hidden=!(on&&k!=='all');
+ live.textContent=on||k!=='all'?(n?rs.firstChild.textContent:'見つかりません'):'';
+ try{history.replaceState({q:st.q,k:k},'')}catch(e){}
+ spy();
+}
+function go(y){try{w.scrollTo({top:y,left:0,behavior:'instant'})}catch(e){w.scrollTo(0,y)}}
+function top(el){return el.getBoundingClientRect().top+w.pageYOffset}
+/* 語があるときは欄を紺の帯のすぐ下へ、無いときと広い画面では見出しごと出す。広い画面で欄がもう上の方に見えているときは動かさない */
+function toField(){
+ var s=$('#sbo'),big=w.innerWidth>=960,y=s.getBoundingClientRect().top;
+ if(big&&y>=H()+60&&y<=w.innerHeight*.4)return;
+ go(Math.max(0,Math.round(!big&&st.q?top(s)-H()-8:top($('#toc'))-H()+(big?0:18))));
+}
+function typed(){st.q=q.value;apply();toField()}
+q.addEventListener('input',typed);
+q.addEventListener('keydown',function(e){if(e.isComposing||e.keyCode===229)return;if(e.key==='Escape'&&q.value){e.preventDefault();clear()}else if(e.key==='Enter'){e.preventDefault();q.blur()}});
+function clear(){q.value='';st.q='';apply();toField();q.focus({preventScroll:true})}
+qx.addEventListener('click',clear);
+function open(v){fp.hidden=!v;fb.setAttribute('aria-expanded',String(v))}
+fb.addEventListener('click',function(){open(fp.hidden)});
+d.addEventListener('click',function(e){if(!fp.hidden&&!(e.target.closest&&e.target.closest('#bar')))open(false)});
+bar.addEventListener('focusout',function(e){if(!fp.hidden&&e.relatedTarget&&!bar.contains(e.relatedTarget))open(false)});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!fp.hidden){open(false);fb.focus({preventScroll:true})}});
+function stuck(){return bar.getBoundingClientRect().top<=H()+1}
+function kind(k,keep){
+ if(!LAB[k])k='all';
+ var deep=!st.q&&stuck(),cur=$('.on',bar),id=cur&&cur.getAttribute('href');
+ st.k=k;apply();open(false);
+ if(k==='all'&&/^#(note|bf|web|all)$/.test(location.hash))try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
+ if(keep)return;
+ if(st.q)toField();
+ else if(deep){var t=id&&$(id);go((t&&!t.hidden&&t.classList.contains('ch')?top(t)-bar.offsetHeight:top($('#baro')))-H())}
+}
+$$('[data-k]').forEach(function(b){b.addEventListener('click',function(){
+ var pan=!!b.closest('#fp');kind(b.getAttribute('data-k'));if(pan)fb.focus({preventScroll:true});
+ try{history.replaceState(history.state,'',st.k==='all'?location.pathname+location.search:'#'+st.k)}catch(e){}
+})});
+function reset(){q.value='';st.q='';kind('all',true);toField();$('#toc').focus({preventScroll:true})}
+$('#rx').addEventListener('click',reset);$('#nx').addEventListener('click',reset);
+$('#nk').addEventListener('click',function(){kind('all');$('#toc').focus({preventScroll:true})});
+$('#go').addEventListener('click',function(e){e.preventDefault();toField();q.focus({preventScroll:true})});
+$('#sf').addEventListener('submit',function(e){e.preventDefault();q.blur()});
+
+/* 帯の、いま見ている所（頁の底に当たったときは、押した所） */
+var links=$$('a[href^="#"]',bar),secs=links.map(function(a){return $(a.getAttribute('href'))}),tick=false,want=-1;
+links.forEach(function(a,i){a.addEventListener('click',function(e){if(a.classList.contains('off'))e.preventDefault();else want=i})});
+['wheel','touchmove'].forEach(function(t){w.addEventListener(t,function(){want=-1},{passive:true})});
+function spy(){
+ tick=false;var b=bar.getBoundingClientRect(),y=b.bottom+40,cur=-1,best=-1e9;
+ if(b.height&&stuck())secs.forEach(function(s,i){var t=s&&!s.hidden?s.getBoundingClientRect().top:1e9;if(t<=y&&t>best+1){cur=i;best=t}});
+ if(want>=0&&b.height&&stuck()&&!secs[want].hidden&&w.pageYOffset+w.innerHeight>=root.scrollHeight-2)cur=want;
+ links.forEach(function(a,i){a.classList.toggle('on',i===cur);if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+}
+w.addEventListener('scroll',function(){if(!tick){tick=true;w.requestAnimationFrame(spy)}},{passive:true});
+
+/* 教材から戻ったときは、絞り込みと検索の語も戻す。#note などで開いたときは、その種類に絞る */
+function fromHash(){var h=location.hash.slice(1);if(/^(note|bf|web|all)$/.test(h))kind(h,true)}
+w.addEventListener('hashchange',fromHash);
+var s0=null;try{s0=history.state}catch(e){}
+if(s0&&typeof s0.q==='string'&&LAB[s0.k]){q.value=st.q=s0.q;st.k=s0.k}
+else{q.value='';var h0=location.hash.slice(1);if(/^(note|bf|web)$/.test(h0))st.k=h0}
+apply();
 })();
 </script>
 </body>

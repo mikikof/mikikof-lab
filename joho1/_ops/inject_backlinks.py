@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
-"""学習ノート(lectures)とベストフィット(practices)の頁に、情報Ⅰの一覧(joho1/)へ戻るリンクを差し込む。
+"""情報Ⅰの一覧(joho1/)へ戻るリンクを、学習ノート(lectures)・ベストフィット(practices)・
+Turtle Lab(turtle-lab)・サブネットマスク特講(subnet-mask)の頁に差し込む。
 
 差し込むのは印で囲んだ塊だけ。教材の中身には触れない。
-  HTML: <!-- joho1-hub:start --> 〜 <!-- joho1-hub:end -->（行頭から書き、改行まで含めて 1 塊）
-  CSS : /* joho1-hub:start */ 〜 /* joho1-hub:end */（</head> の直前の </style> の前）
+  lectures・practices
+    HTML: <!-- joho1-hub:start --> 〜 <!-- joho1-hub:end -->（行頭から書き、改行まで含めて 1 塊）
+    CSS : /* joho1-hub:start */ 〜 /* joho1-hub:end */（</head> の直前の </style> の前）
+  turtle-lab・subnet-mask（用意された 1 本をそのまま置いた頁）
+    HTML: <!-- joho1-hub:start --> 〜 <!-- joho1-hub:end --> を 2 つ（</head> の前に <style>、<body> の直後に帯）。
+          前の改行 1 つまでが塊なので、塊を外すと置いた 1 本と 1 バイトも違わない。
+          改行は頁のもの（LF か CRLF）に合わせ、</style> の形・前後の改行・最後の改行の有無には頼らない。
 
 使い方（python3 3.9 の標準ライブラリだけで動く）:
-  python3 inject_backlinks.py            # 塊を外してから入れ直す（何度流しても同じ結果）
-  python3 inject_backlinks.py --check    # 次の 3 つがそろえば exit 0
-      1. どの頁にも塊が置き場の数だけある（CSS は 1 組、HTML は下の表の数）
+  python3 inject_backlinks.py            # 塊を外してから入れ直す（何度流しても同じ結果。1 頁でも入らなければ何も書かない）
+  python3 inject_backlinks.py --check    # 次の 3 つがそろえば exit 0（下の表の頁が無いときも止まる）
+      1. どの頁にも塊が置き場の数だけある（CSS と HTML の数は下の表）
       2. 塊の中身と位置が正本どおり（塊を外して入れ直すと今の頁と同じになる）
       3. 塊を外した本文が、git の HEAD の版から塊を外したものとバイト単位で同じ
          （HEAD に無い頁は新しい頁として 3 だけ飛ばす。教材の中身を直した頁は commit するまで 3 で止まる）
@@ -20,7 +26,8 @@
   lectures/articles/*/index.html  … CSS 1・上の帯 1（目次ボタンの前。721px 以上で出す）・目次の引き出し 1
   practices/articles/*/index.html … CSS 1・上の帯 1（やり直しボタンの前。721px 以上で出す）・目次の aside 1
   lectures/index.html, practices/index.html … CSS 1・単元一覧の前の案内 1
-上の帯の家のリンクは 721px 以上でだけ出す。狭い幅では帯の題と進み具合の欄を押し縮めるので、
+  turtle-lab/index.html, subnet-mask/index.html … HTML 2（<style> 1・頁のいちばん上の帯 1）。印つきの CSS は 0
+lectures・practices の頁の上の帯の家のリンクは 721px 以上でだけ出す。狭い幅では帯の題と進み具合の欄を押し縮めるので、
 720px 以下は目次の中のリンクから戻る。
 """
 import argparse
@@ -43,6 +50,10 @@ C_END = "/* joho1-hub:end */"
 RE_HTML = re.compile(r"^[ \t]*" + re.escape(H_START) + r".*?" + re.escape(H_END) + r"\n", re.S | re.M)
 RE_CSS = re.compile(r"^" + re.escape(C_START) + r".*?" + re.escape(C_END) + r"\n", re.S | re.M)
 RE_STYLE_END = re.compile(r"</style>\s*</head>")
+# 置いた 1 本の頁（KINDS の "bar"）。塊は前の改行 1 つから終わりの印まで
+RE_BAR = re.compile(r"(?:\r\n|\n|\r)" + re.escape(H_START) + r".*?" + re.escape(H_END), re.S)
+RE_HEAD_BODY = re.compile(r"</head\s*>\s*<body\b[^>]*>", re.I)
+RE_NL = re.compile(r"\r\n|\n|\r")
 
 # ---------------------------------------------------------------- CSS
 CSS_LECTURE = """
@@ -117,6 +128,37 @@ CSS_PRACTICE_INDEX = """
 }
 """
 
+# 置いた 1 本の頁の帯。色と書体は情報Ⅰの一覧の上の帯（紺・金の二重線・淡い金の明朝）に、左右の余白は頁の .shell に合わせる。
+# 字は明朝を名指しする（頁の書体は欧文が先で、「Ⅰ」が細い縦棒になって読みにくい）。
+CSS_BAR = """
+.j1hub-bar { box-sizing: border-box; background: #1F3648; border-bottom: 3px double #C9A54E; }
+.j1hub-bar-in { box-sizing: border-box; display: flex; width: calc(100%% - %(gut)s); max-width: %(max)s; margin: 0 auto; }
+.j1hub-home { box-sizing: border-box; display: flex; align-items: center; gap: 9px; min-height: 44px; margin-left: -10px; padding: 0 10px; color: #E3C77D; font-family: 'Hiragino Mincho ProN', 'Hiragino Mincho Pro', 'Yu Mincho', YuMincho, 'Noto Serif JP', serif; font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: 0.1em; white-space: nowrap; text-decoration: none; }
+.j1hub-home svg { flex: none; width: 17px; height: 17px; fill: none; stroke: #C9A54E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.j1hub-home:hover { background: #34506A; }
+.j1hub-home:focus-visible { outline: 2px solid #E3C77D; outline-offset: -3px; }
+"""
+
+# 拡大表示（body.zoomed）の間は、頁が後ろの見出しなどを inert にするのに合わせて、帯も押せなくする（場所は残すので頁は動かない）。
+# 背の低い窓（740px 以下）では頁がキャンバスの高さを 100dvh から引いて決めているので、帯の 47px も引く。
+# 320px では頁の見出しの帯が元から 1px あまり右へ出るので、すき間を 4px 詰めて収める。
+CSS_TURTLE = CSS_BAR % {"gut": "clamp(48px, 8vw, 124px)", "max": "1488px"} + """\
+body.zoomed .j1hub-bar { visibility: hidden; }
+@media (max-width: 1110px) { .j1hub-bar-in { width: calc(100% - 48px); } }
+@media (max-width: 840px) { .j1hub-bar-in { width: calc(100% - 30px); } }
+@media (max-width: 390px) { .j1hub-bar-in { width: calc(100% - 20px); } }
+@media (max-width: 330px) { .j1hub-bar ~ .masthead .mast-inner { gap: 16px; } }
+@media (min-width: 840px) and (max-height: 740px) { .j1hub-bar ~ main .drawing { height: clamp(205px, calc(100dvh - 444px), 315px); } }
+@media print { .j1hub-bar { display: none; } }
+"""
+
+CSS_SUBNET = CSS_BAR % {"gut": "clamp(48px, 8vw, 136px)", "max": "1460px"} + """\
+@media (max-width: 1110px) { .j1hub-bar-in { width: calc(100% - 44px); } }
+@media (max-width: 860px) { .j1hub-bar-in { width: calc(100% - 32px); } }
+@media (max-width: 700px) { .j1hub-bar-in { width: calc(100% - 26px); } }
+@media print { .j1hub-bar { display: none; } }
+"""
+
 # ---------------------------------------------------------------- HTML
 def top_link(href):
     return ('<a class="j1hub-top" href="%s" aria-label="%s" title="%s"><span class="j1hub-top-c">%s</span></a>'
@@ -149,8 +191,18 @@ def banner(href, kicker, ind):
     ])
 
 
+def bar_lines(href):
+    """頁のいちばん上の帯。<nav> は頁の CSS が要素名で装飾しているので使わない。"""
+    return [
+        '<div class="j1hub-bar" role="navigation" aria-label="情報Ⅰの教材"><div class="j1hub-bar-in">',
+        '<a class="j1hub-home" href="%s" aria-label="%s">%s<span>情報Ⅰ</span></a>' % (href, LABEL, HOUSE),
+        '</div></div>',
+    ]
+
+
 # 置き場ごとの段取り。slot = (名前, 前に差し込む目印の正規表現, 中身を作る関数(字下げ))。
 # 目印の行の行頭に、同じ字下げで塊を入れる。index は <main> の次の行の頭に入れる。
+# "bar" のある頁は、用意された 1 本をそのまま置いたもの。slots を使わず、</head> の前と <body> の直後に塊を入れる。
 KINDS = {
     "lecture": {
         "glob": "lectures/articles/*/index.html",
@@ -180,10 +232,19 @@ KINDS = {
         "slots": [("banner", r"(?<=<main>\n)", lambda ind: banner("../joho1/", "Index", ind))],
         "indent": "  ",
     },
+    "turtle": {"glob": "turtle-lab/index.html", "css": CSS_TURTLE, "bar": "../joho1/"},
+    "subnet": {"glob": "subnet-mask/index.html", "css": CSS_SUBNET, "bar": "../joho1/"},
 }
 
 
-def strip(text):
+def want_blocks(kind):
+    """その置き場の塊の数（HTML, CSS）。"""
+    return (2, 0) if "bar" in KINDS[kind] else (len(KINDS[kind]["slots"]), 1)
+
+
+def strip(text, kind):
+    if "bar" in KINDS[kind]:
+        return RE_BAR.sub("", text)
     return RE_CSS.sub("", RE_HTML.sub("", text))
 
 
@@ -191,9 +252,30 @@ def html_block(ind, body):
     return "%s%s\n%s%s\n%s%s\n" % (ind, H_START, ind, body, ind, H_END)
 
 
+def inject_bar(text, spec):
+    """置いた 1 本の頁に塊を 2 つ入れる。塊 = 改行 1 つ ＋ 印から印まで（strip はこれをそのまま取り除く）。"""
+    if H_START in text or H_END in text:
+        raise ValueError("塊を外した本文に印が残っている")
+    ms = list(RE_HEAD_BODY.finditer(text))
+    if len(ms) != 1:
+        raise ValueError("</head> に続く <body> が %d 個" % len(ms))
+    m = RE_NL.search(text)
+    nl = m.group() if m else "\n"
+
+    def block(lines):
+        return nl + nl.join([H_START] + lines + [H_END])
+
+    head = len(text[:ms[0].start()].rstrip())   # </head> の前の最後の字の後ろ（</style> の形に頼らない）
+    body = ms[0].end()                          # <body …> の直後
+    style = ["<style>"] + spec["css"].strip("\n").split("\n") + ["</style>"]
+    return text[:head] + block(style) + text[head:body] + block(bar_lines(spec["bar"])) + text[body:]
+
+
 def inject(text, kind):
     """塊の無い本文に塊を入れる。目印が 1 つでなければ ValueError。"""
     spec = KINDS[kind]
+    if "bar" in spec:
+        return inject_bar(text, spec)
     out = text
     # CSS: </head> の直前の </style> の行頭
     ms = list(RE_STYLE_END.finditer(out))
@@ -221,11 +303,19 @@ def inject(text, kind):
 
 
 def pages(root):
-    res = []
+    """(置き場, 頁) の並びと、あるはずなのに無い頁。"""
+    res, missing = [], []
     for kind, spec in KINDS.items():
-        for p in sorted(root.glob(spec["glob"])):
-            res.append((kind, p))
-    return res
+        found = sorted(root.glob(spec["glob"]))
+        if not found:
+            missing.append(spec["glob"])
+        res += [(kind, p) for p in found]
+    return res, missing
+
+
+# 改行を変換せずに読み書きする（塊の外をバイト単位で変えないため）
+def read(p):
+    return p.read_bytes().decode("utf-8")
 
 
 def git(git_root, *args):
@@ -262,9 +352,10 @@ def main():
     root = Path(a.root).resolve()
     git_root = Path(a.git_root).resolve() if a.git_root else root
 
-    plist = pages(root)
+    plist, missing = pages(root)
+    for pat in missing:
+        print("NG 頁が見つかりません: %s（%s）" % (pat, root))
     if not plist:
-        print("頁が見つかりません: %s" % root)
         return 1
 
     if a.check:
@@ -272,28 +363,27 @@ def main():
         if in_head is None:
             print("git の HEAD が読めません: %s（HEAD の版と比べられないので止める）" % git_root)
             return 1
-        bad = 0
+        bad = len(missing)
         new_pages = []
         counts = {}
         for kind, p in plist:
             rel = p.relative_to(root).as_posix()
             counts[kind] = counts.get(kind, 0) + 1
-            # 改行を変換せずに読む（HEAD の版とバイト単位で比べるため）
-            cur = p.read_bytes().decode("utf-8")
+            cur = read(p)
             probs = []
             nh_s, nh_e = cur.count(H_START), cur.count(H_END)
             nc_s, nc_e = cur.count(C_START), cur.count(C_END)
-            want_h = len(KINDS[kind]["slots"])
+            want_h, want_c = want_blocks(kind)
             if (nh_s, nh_e) != (want_h, want_h):
                 probs.append("HTML の塊 %d/%d（欲しいのは %d 組）" % (nh_s, nh_e, want_h))
-            if (nc_s, nc_e) != (1, 1):
-                probs.append("CSS の塊 %d/%d（欲しいのは 1 組）" % (nc_s, nc_e))
-            base = strip(cur)
+            if (nc_s, nc_e) != (want_c, want_c):
+                probs.append("CSS の塊 %d/%d（欲しいのは %d 組）" % (nc_s, nc_e, want_c))
+            base = strip(cur, kind)
             if rel not in in_head:
                 new_pages.append(rel)
             else:
                 try:
-                    if base != strip(head_text(git_root, rel)):
+                    if base != strip(head_text(git_root, rel), kind):
                         probs.append("塊を除いた本文が HEAD の版（塊を除いたもの）と違う")
                 except (RuntimeError, UnicodeDecodeError) as e:
                     probs.append(str(e))
@@ -313,15 +403,26 @@ def main():
             total, ", ".join("%s %d" % kv for kv in counts.items()), bad, len(new_pages)))
         return 1 if bad else 0
 
-    changed = 0
+    # 全部の頁の書き換えを先に作り、1 頁でも作れなければ何も書かない
+    todo, bad = [], 0
     for kind, p in plist:
-        cur = p.read_text(encoding="utf-8")
-        new = strip(cur) if a.remove else inject(strip(cur), kind)
+        try:
+            cur = read(p)
+            base = strip(cur, kind)
+            new = base if a.remove else inject(base, kind)
+        except (ValueError, UnicodeDecodeError) as e:
+            print("NG %s: %s" % (p.relative_to(root).as_posix(), e))
+            bad += 1
+            continue
         if new != cur:
-            p.write_text(new, encoding="utf-8")
-            changed += 1
-    print("%s: %d 頁を書き換え（全 %d 頁）" % ("remove" if a.remove else "inject", changed, len(plist)))
-    return 0
+            todo.append((p, new))
+    if bad:
+        print("%d 頁で止まったので、何も書いていません" % bad)
+        return 1
+    for p, new in todo:
+        p.write_bytes(new.encode("utf-8"))
+    print("%s: %d 頁を書き換え（全 %d 頁）" % ("remove" if a.remove else "inject", len(todo), len(plist)))
+    return 1 if missing else 0
 
 
 if __name__ == "__main__":

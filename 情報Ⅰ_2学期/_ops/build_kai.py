@@ -169,20 +169,38 @@ a.card:hover{border-color:var(--blue);transform:translateY(-1px)}
 .blk .n{font-size:15px;color:var(--navy);font-weight:700}
 .empty{background:#fff;border:1px dashed var(--pale);border-radius:10px;padding:22px;
  color:var(--sub);font-size:14px}
-footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--pale);
- font-size:13px;color:var(--sub)}
-@media(max-width:720px){.wrap{padding:22px 16px 64px}h1{font-size:22px}}
+footer{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px;padding-top:18px;border-top:1px solid var(--pale)}
+footer a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;background:#fff;color:#1f3648;
+ border:2px solid #1f3648;border-bottom-width:4px;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none}
+footer a:hover{background:#e3f4fb}
+.home{background:#1f3648;border-bottom:3px double #c9a54e}
+.home div{max-width:760px;margin:0 auto;padding:0 20px}
+.home a{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-left:-10px;padding:0 10px;color:#e3c77d;
+ font:600 16px/1.4 "Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho",YuMincho,"Noto Serif JP",serif;
+ letter-spacing:.1em;text-decoration:none}
+.home svg{flex:none;width:17px;height:17px;fill:none;stroke:#c9a54e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.home a:hover{background:#34506a}
+.home a:focus-visible{outline:2px solid #e3c77d;outline-offset:-3px}
+@media(max-width:720px){.wrap{padding:22px 16px 64px}h1{font-size:22px}.home div{padding:0 16px}}
 """
 
 
-def page(title: str, body: str, extra_css: str = "") -> str:
+HOUSE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+         '<path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg>')
+
+
+def page(title: str, body: str, home: str, subject: str, extra_css: str = "") -> str:
+    # home はいちばん上の帯（家の印＋科目名）の行き先 = 情報Ⅰの一覧。帯の色は joho1 の紺と金にそろえてある
+    # （Turtle Lab・サブネットマスク特講に joho1/_ops/inject_backlinks.py が入れる帯と同じ）。
     # extra_css は回の一覧（hub_index_html）だけが使う。回のランディングは既定の空のままで、出力は変わらない。
     return (
         "<!DOCTYPE html>\n<html lang=\"ja\">\n<head>\n"
         "<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n"
         f"<title>{html.escape(title)}</title>\n"
-        f"<style>{CSS}{extra_css}</style>\n</head>\n<body>\n<div class=\"wrap\">\n{body}\n</div>\n</body>\n</html>\n"
+        f"<style>{CSS}{extra_css}</style>\n</head>\n<body>\n"
+        f'<nav class="home" aria-label="{html.escape(subject)}の教材"><div><a href="{html.escape(home)}" aria-label="{html.escape(subject)}の一覧へ">{HOUSE}<span>{html.escape(subject)}</span></a></div></nav>\n'
+        f"<div class=\"wrap\">\n{body}\n</div>\n</body>\n</html>\n"
     )
 
 
@@ -213,14 +231,16 @@ def kai_index_html(m: dict, k: dict, links: dict) -> str:
         f'<div class="blk">{blocks}</div>'
         "<h2>授業で使うもの</h2>" + "".join(rows[:2]) +
         "<h2>自分で進めるもの</h2>" + "".join(rows[2:]) +
-        '<footer><a href="../">回の一覧へ</a></footer>'
+        f'<footer><a href="../">回の一覧へ</a><a href="../{e(JOHO1_URL)}">{e(m["subject"])}へ</a></footer>'
     )
-    return page(f"第{k['no']}回 {k['theme']}", body)
+    return page(f"第{k['no']}回 {k['theme']}", body, "../" + JOHO1_URL, m["subject"])
 
 
 # 情報Ⅰの一覧（mikikof-lab/joho1/。学習ノート・ベストフィット・Web資料を章と POINT の順に並べる）への入口。
 # 正本は joho1/_ops/hub.toml、組むのは joho1/_ops/build_hub.py。ここは案内のカードを 1 枚置くだけ。
 # 「いつでも使えるもの」には重ねて置かない（同じ頁に同じ行き先を 2 つ並べない。2026-11-27）。
+# 頁のいちばん上の帯（家の印）と、いちばん下の戻る道もここへ向ける（回の一覧＝「情報Ⅰへ」、回の頁＝「回の一覧へ」の隣の
+# 「情報Ⅰへ」。回の頁は 1 つ深いので、前に ../ を足して使う）。
 JOHO1_URL = "../joho1/"
 
 HUB_CSS = """
@@ -274,9 +294,9 @@ def hub_index_html(m: dict) -> str:
         '<div class="ttl">解説ツール</div><div class="meta">動かして確かめる</div></a>'
         f'<a class="card" href="{e(m["hubs"]["quiz"]["public_url"])}">'
         '<div class="ttl">スピードテスト</div><div class="meta">速さと正答率で復習する</div></a>'
-        '<footer><a href="../">mikikof-lab トップへ</a></footer>'
+        f'<footer><a href="{e(JOHO1_URL)}">{e(m["subject"])}へ</a></footer>'
     )
-    return page(f'{m["subject"]} {m["term"]}', body, HUB_CSS)
+    return page(f'{m["subject"]} {m["term"]}', body, JOHO1_URL, m["subject"], HUB_CSS)
 
 
 # --------------------------------------------------------------------------- 本体
