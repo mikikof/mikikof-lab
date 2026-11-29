@@ -434,9 +434,8 @@ svg.a{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-widt
 .hd h2{padding-bottom:17px;font:600 clamp(31px,10.25vw,44px)/1.27 var(--min);letter-spacing:.01em;white-space:nowrap}
 .hd h2 i{display:block;font-style:normal}
 .sg{position:relative;z-index:1;width:var(--sg);margin-bottom:-1px}
-.sg p span+span{font-feature-settings:normal;padding-left:.2em}
 .sg img{width:100%;height:auto}
-.sg p{position:absolute;left:11.8%;top:4.4%;width:67%;height:26.6%;background:#fbf3e1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--navy);font:800 max(12px,calc(var(--sg)*.132))/1.22 var(--jp);letter-spacing:-.04em;font-feature-settings:"palt";white-space:nowrap}
+.sg p{position:absolute;left:3.8%;top:4.4%;width:91%;height:26%;background:#fbf3e1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--navy);font:800 max(12px,calc(var(--sg)*.126))/1.26 var(--jp);letter-spacing:-.04em;font-feature-settings:"palt";white-space:nowrap}
 .fr{position:relative;display:grid;gap:6px;margin:0 -8px;padding:5px;border:3px double var(--gold);border-radius:var(--rad)}
 .card{display:grid;grid-template-columns:clamp(104px,36vw,140px) minmax(0,1fr);min-height:160px;border:2px solid var(--navy);border-bottom-width:4px;border-radius:var(--rad);background:#fff;color:var(--navy);overflow:hidden}
 .sc{position:relative;min-height:100%;border-right:2px solid var(--navy);background:#141c39}
@@ -449,7 +448,7 @@ svg.a{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-widt
 .op{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;height:42px;margin-top:auto;border:2px solid var(--red-dk);border-bottom-width:4px;border-radius:var(--rad);background:var(--red);color:#fff;font-size:17px;font-weight:800;line-height:1;letter-spacing:.04em;text-indent:.04em;padding-top:2px}
 .op::after{content:"";position:absolute;inset:2px;border:1px solid #f7c6bf;border-radius:3px}
 .card:active{background:var(--sky1)}.card:active .op{background:#bb251e}
-.many .hd{--sg:clamp(88px,23vw,96px)}
+.many .hd{--sg:clamp(92px,24.6vw,104px)}
 .many .hd h2{font-size:clamp(28px,9.2vw,40px);padding-bottom:12px}
 .fr.q{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tile{grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:1fr auto!important;align-items:center;gap:6px 8px;min-height:0;padding:7px}
@@ -737,7 +736,7 @@ html:not([data-f]) .hl .col{grid-template-columns:minmax(0,1fr) var(--bf)}html:n
  .sc{min-height:100%;border-bottom:0;border-right:2px solid var(--navy)}
  .tx{padding:8px 10px 10px}.tx .t{font-size:18px}.tx .d{margin-bottom:8px}
  .fr.one .card{grid-template-columns:112px minmax(0,1fr)}.fr.one .sc{min-height:100%}
-.many .hd{--sg:92px}.many .hd h2{font-size:32px;padding-bottom:10px}
+.many .hd{--sg:98px}.many .hd h2{font-size:32px;padding-bottom:10px}
 .fr.q{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{padding:6px;column-gap:7px}.tile .sc{width:46px;height:46px;min-height:0;border:2px solid var(--navy)}.tile .tx{padding:0}.tile .tx .t{font-size:15.5px}.tile .u{font-size:12px;letter-spacing:-.02em}.tile .op{height:34px;font-size:15px}
  .tango{margin:22px 0 0;grid-template-columns:auto minmax(0,1fr) auto 20px;gap:0 12px;padding:0 10px 0 12px}
  .tango .td{display:none}
@@ -772,7 +771,7 @@ html:not([data-f]) .hl .col{grid-template-columns:minmax(0,1fr) var(--bf)}html:n
  .sc{min-height:100%;border-bottom:0;border-right:2px solid var(--navy)}
  .tx{padding:7px 10px 9px}.tx .t{font-size:17px}.tx .d{margin-bottom:7px}
  .fr.one{grid-template-columns:minmax(0,1fr)}
- .many .hd{--sg:88px}.many .hd h2{font-size:32px;padding-bottom:8px}.fr.q{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .many .hd{--sg:94px}.many .hd h2{font-size:32px;padding-bottom:8px}.fr.q{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .tile{padding:6px 8px;grid-template-columns:auto minmax(0,1fr) 92px!important;grid-template-rows:auto!important}.tile .sc{width:56px;height:56px;min-height:0;border:2px solid var(--navy)}
  .tile .tx{padding:0}.tile .tx .t{font-size:16.5px}.tile .u{font-size:13px}.tile .op{grid-column:auto;height:38px}
 }
@@ -1073,12 +1072,12 @@ LEX = ["サブネット", "マスク", "ネットワーク", "セキュリティ
 # 規則では正しく切れない題（題の全体 → | で切り方を書く）
 CUTS = {"情報セキュリティと法規": "情報セキュリティ|と法規",
         "デジタル化された情報とその表し方": "デジタル化された|情報と|その表し方",
-        "対策しにくい箇所": "対策しにくい|箇所"}
+        "対策しにくい箇所": "対策しにくい|箇所", "期末テスト応援してます！": "期末テスト|応援してます！"}
 TITLE_EM = 10      # 題の 1 文節の幅の上限（和字 1・英数字 0.55）。超えると 320px で語の途中で折れる
 BF_EM = 7.5        # ベストフィットの欄（表の右の細い列）の上限。超える題は字を 13px にする（8.5 まで）
 BF_MAX = 8.5
 TILE_EM, TILE_SUB = 5, 7  # 強調を 3 つ以上並べるときの、タイルの名前の 1 行と、その下の 1 行の上限
-HEAD_EM, SIGN_EM = 7, 5   # 強調の見出しと札の 1 行の上限（どちらも 2 行まで）
+HEAD_EM, SIGN_EM = 7, 7   # 強調の見出しと札の 1 行の上限（どちらも 2 行まで）
 NBSP, WJ = " ", "⁠"
 _HEAD = "一-龥々〇ァ-ヶA-Za-z0-9「『（("
 
@@ -1146,9 +1145,11 @@ def heading2(s: str) -> list[str]:
 
 
 def phrases_sign(s: str) -> list[str]:
-    """札の字を 2 行に分ける（札は横 5 字・縦 2 行まで）。短ければ 1 行。漢字とカタカナの変わり目・ひらがなの後ろを優先する。"""
+    """札の字を 2 行に分ける（札は横 7 字・縦 2 行まで）。短ければ 1 行。漢字とカタカナの変わり目・ひらがなの後ろを優先する。"""
     if em(s) <= 5:
         return [s]
+    if s in CUTS:
+        return CUTS[s].split("|")
     cut = [i for i in range(1, len(s)) if not re.match(r"[ァ-ヴー]{2}", s[i - 1:i + 1]) and s[i] not in "！？!?ーっッゃゅょャュョ、。"
            and not re.match(r"[一-龥々]{2}", s[i - 1:i + 1])]
     cut = cut or list(range(1, len(s)))

@@ -46,7 +46,7 @@ Web資料に `art`（下の「絵」）を付けると、「2学期のWeb資料�
 ```toml
 [pickup]
 heading = "対策しにくい箇所"     # 2 行・1 行 7 字まで（超えると build が止まる）
-sign    = "期末テスト応援してます！"          # 荷物が掲げる札の字。2 行・1 行 5 字まで（同じ）
+sign    = "期末テスト応援してます！"          # 荷物が掲げる札の字。2 行・1 行 7 字まで（同じ）
 until   = "2026-12-06"               # この日まで出す（引用符つきの YYYY-MM-DD）
 urls    = ["turtle-lab/", "subnet-mask/", "情報Ⅰ_2学期/python特講/", "https://mikikof.github.io/programming-lab/"]   # [[tools]] の url を 1〜4 つ。書いた順に並ぶ
 ```
