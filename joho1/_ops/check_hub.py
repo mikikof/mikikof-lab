@@ -15,12 +15,12 @@
   S  ファイルが 120KB 以下
   F  joho1/ の下のファイル名が ASCII で、「学習ノート」「ベストフィット」「_source」を含まない
   J  <script> の中身が node --check を通る（node は PATH から探す。無ければ飛ばしてそう書く）
-  P  強調（対策しにくい箇所）の見出し・札の字・data-until・2 つまでのリンクの行き先と並びが hub.toml の [pickup] と一致する
+  P  強調（対策しにくい箇所）の見出し・札の字・data-until・4 つまでのリンクの行き先と並びが hub.toml の [pickup] と一致する
      （[pickup] が無ければ頁にも無い）。until が YYYY-MM-DD。期限で消す書き方（Asia/Tokyo・?today）が頁にある
   D  期限の日付（「12/6」「12月6日」の形。全角も）が、画面に出る字と alt・aria-label・title の中に無い
   I  <img> の src が img/ の webp で実物があり、width・height が実物の大きさと同じで、alt が書いてある。joho1/img/ の合計が 300KB 以下。
      hub.toml に書いていない絵が img/ に無い
-  A  hub.toml に書いた Web資料・章・強調の道具の絵（art・art_wide）、章の枠の道具の絵（art・deco）と、頁の中の絵（[art]）が、その所に出ている
+  A  hub.toml に書いた Web資料・章・強調の道具の絵（2 つまでは art・art_wide、3 つからは tile）、章の枠の道具の絵（art・deco）と、頁の中の絵（[art]）が、その所に出ている
   U  ポータル（../。./../ や ../joho1/../ の形も）へのリンクが 0。この頁が生徒の入口で、上の階へは戻さない
   B  hub.toml から組み直した物と 1 バイトも違わない（頁を手で直していない・組み忘れていない。Python 3.11 未満では飛ばしてそう書く）
   G  git の索引に入っている index.html が指す img/ の絵が、索引にもある（頁だけを commit すると絵が全部落ちる。git が無ければ飛ばす）
@@ -399,8 +399,13 @@ def main() -> int:
             fails["P"].append(f'data-until {s.pickups[0].get("data-until")!r} ≠ hub.toml {want_until!r}')
         if [unquote(x) for x in s.posters] != want_href:
             fails["P"].append(f"強調のリンク {s.posters} ≠ hub.toml {want_href}")
-        if not 1 <= len(want_urls) <= 2:
-            fails["P"].append(f"hub.toml の urls が {len(want_urls)} 本（1 本か 2 本）")
+        if not 1 <= len(want_urls) <= 4:
+            fails["P"].append(f"hub.toml の urls が {len(want_urls)} 本（1〜4 本）")
+        if len(want_urls) > 2:                           # 3 つからはタイル。1 枚ずつ絵が要る
+            tiles = {unquote(x["link"] or "") for x in s.imgs if "tile" in x["cls"] and "pickup" in x["sec"]}
+            for u in want_href:
+                if u not in tiles:
+                    fails["P"].append(f"タイルの絵が無い: {u}")
         tool_urls = [kv.get("url") for n, kv in blocks if n == "tools"]
         for u in want_urls:
             if u not in tool_urls:
@@ -446,7 +451,7 @@ def main() -> int:
             continue
         if (x["a"].get("width"), x["a"].get("height")) != (str(w), str(h)):
             fails["I"].append(f'{src}: width・height {x["a"].get("width")}×{x["a"].get("height")} ≠ 実物 {w}×{h}')
-    named = [v for n, kv in blocks for k, v in kv.items() if k in ("art", "art_wide", "deco") or n == "art"]
+    named = [v for n, kv in blocks for k, v in kv.items() if k in ("art", "art_wide", "deco", "tile") or n == "art"]
     used = {x[4:] for v in named for x in (v if isinstance(v, list) else [v]) if isinstance(x, str)}
     have = {p.name: p.stat().st_size for p in a.img_dir.glob("*") if p.is_file() and not p.name.startswith(".")} if a.img_dir.is_dir() else {}
     total_img = sum(have.values())
@@ -459,7 +464,7 @@ def main() -> int:
     pk_urls = (pk[0].get("urls") or []) if pk else []
     chap_has = {str(kv.get("chapter")) for n, kv in blocks if n == "items"}
     nart = 0
-    for n, kv, k, art in ((n, kv, k, kv[k]) for n, kv in blocks for k in ("art", "art_wide", "deco") if kv.get(k) and n != "art"):
+    for n, kv, k, art in ((n, kv, k, kv[k]) for n, kv in blocks for k in ("art", "art_wide", "deco", "tile") if kv.get(k) and n != "art"):
         if n == "items":
             ok = any(unquote(x["link"] or "") == "../" + kv.get("path", "") and x["src"] == art for x in s.imgs)
             where = kv.get("path")
@@ -471,12 +476,12 @@ def main() -> int:
         else:
             u = kv.get("url", "")
             link = u if is_external(u) else "../" + u
-            if kv.get("chapter"):                       # 章の中に大きく出す道具
+            if kv.get("chapter") and k != "tile":        # 章の中に大きく出す道具
                 nart += 1
                 if not any(f'ch{kv["chapter"]}' in x["sec"] and "lab" in x["cls"] and x["src"] == art
                            and unquote(x["link"] or "") == ("" if k == "deco" else link) for x in s.imgs):
                     fails["A"].append(f"tools {u}: 絵 {art} が {kv['chapter']}章の枠に出ていない")
-            if u not in pk_urls or k == "deco":
+            if u not in pk_urls or k == "deco" or (k == "tile") != (len(pk_urls) > 2):     # 3 つからはタイルの絵、2 つまでは画面の絵
                 continue
             ok = any(unquote(x["link"] or "") == link and "pickup" in x["sec"] and x["src"] == art for x in s.imgs)
             where = u

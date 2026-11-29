@@ -18,13 +18,13 @@ lead    = "学習ノート、ベストフィット、Web資料を、章と POINT
 
 # --- 対策しにくい箇所 ------------------------------------------------------
 # いちばん上の区画。until の日（日本の日付）まで出て、翌日に頁から自動で消える（日付は画面に出さない）。
-# heading … 見出し（2 行・1 行 7 字まで）。sign … 荷物が掲げる札の字（2 行・1 行 5 字まで）。どちらも超えると build が止まる。urls … 下の [[tools]] の url を 1 つか 2 つ（並びの順に出る）。
+# heading … 見出し（2 行・1 行 7 字まで）。sign … 荷物が掲げる札の字（2 行・1 行 5 字まで）。どちらも超えると build が止まる。urls … 下の [[tools]] の url を 1〜4 つ（並びの順に出る。2 つまでは画面の絵つきの大きな札、3 つからは小さなタイルを 2 列に並べる）。
 # 出さないときは [pickup] を丸ごと消す（単語帳が一番上の区画になる）。
 [pickup]
 heading = "対策しにくい箇所"
 sign    = "期末テスト応援してます！"
 until   = "2026-12-06"
-urls    = ["turtle-lab/", "subnet-mask/"]
+urls    = ["turtle-lab/", "subnet-mask/", "情報Ⅰ_2学期/python特講/", "https://mikikof.github.io/programming-lab/"]
 
 # --- 絵 -----------------------------------------------------------------------
 # 頁の中の絵の置き場（joho1/img/ の webp。1 つでも [] の並びでもよい。行を消せば、その所には何も出ない）。
@@ -543,7 +543,20 @@ desc  = "擬似言語のプログラムを、予想してから 1 行ずつ動�
 chapter = 4                                   # この章の中に、枠つきで大きく出す（「ほかの道具」の列には出さない）
 art   = "img/lab.webp"
 art_alt = "プログラミング実験室の画面。プログラムの 1 行に色が付き、その横にパソコンを持ったロボット"
+tile  = "img/lab-s.webp"
+pick  = "擬似言語"                            # 強調のタイルに出す短い名前（tile は正方形の絵、pick_sub は名前の下の 1 行）
+pick_sub = "予想して動かす"
+terms = ["疑似言語", "擬似言語", "プログラミングラボ"]      # 検索だけで当てる語（画面には出さない）
 deco  = "img/desk.webp"                       # 枠の上に座る絵
+
+[[tools]]
+title = "Python特講"
+url   = "情報Ⅰ_2学期/python特講/"
+desc  = "IDLE に似せた画面で、Python を 1 行ずつ実行します。"
+tile  = "img/python-s.webp"
+pick  = "Python"
+pick_sub = "打って動かす"
+terms = ["Python Lab", "パイソン"]
 
 [[tools]]
 title = "Turtle Lab"
@@ -552,6 +565,9 @@ desc  = "Python のタートルを 1 行ずつ動かし、位置と向きを確�
 art   = "img/turtle.webp"
 art_wide = "img/turtle-w.webp"
 art_alt = "Turtle Lab の画面。暗い板に 5 色の円とカメ"
+tile  = "img/turtle-s.webp"
+pick_sub = "カメを動かす"
+terms = ["カメ", "タートルラボ"]
 
 [[tools]]
 title = "サブネットマスク特講"
@@ -560,3 +576,4 @@ desc  = "IPアドレスとマスクのビットを動かし、範囲と台数を
 art   = "img/subnet.webp"
 art_wide = "img/subnet-w.webp"
 art_alt = "サブネットマスク特講の画面。IPアドレスとマスクのビットの並びと、ネットワーク部とホスト部の境界"
+tile  = "img/subnet-s.webp"

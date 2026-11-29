@@ -324,12 +324,22 @@ def check_pickup(cfg: dict) -> None:
         elif re.search(r"\d+\s*[/／月]\s*\d+", pk[k]):
             err(f"pickup: {k} に日付を書かない（画面に日付は出さない）: {pk[k]!r}")
     urls, known = pk["urls"], {t["url"] for t in cfg["tools"]}
-    if not isinstance(urls, list) or not 1 <= len(urls) <= 2 or len(set(map(str, urls))) != len(urls):
-        err(f"pickup: urls は 1 つか 2 つ（重なりなし）で書く: {urls!r}")
+    if not isinstance(urls, list) or not 1 <= len(urls) <= 4 or len(set(map(str, urls))) != len(urls):
+        err(f"pickup: urls は 1〜4 つ（重なりなし）で書く: {urls!r}")
     else:
         for u in urls:
             if u not in known:
                 err(f"pickup: urls の {u!r} が [[tools]] の url に無い")
+        for t in (x for x in cfg["tools"] if len(urls) > 2 and x["url"] in urls):      # 3 つからはタイル。正方形の絵が要る
+            for k in ("pick", "pick_sub"):
+                if k in t and not isinstance(t[k], str):
+                    err(f'pickup: {t["url"]} の {k} は字で書く: {t[k]!r}')
+            rel = t.get("tile")
+            try:
+                if not rel or len(set(img_size(rel))) != 1:
+                    err(f'pickup: {t["url"]} に tile（正方形の絵）が要る: {rel!r}')
+            except (OSError, ValueError, IndexError, struct.error, TypeError):
+                err(f'pickup: {t["url"]} の tile が読めない: {rel!r}')
     until = pk["until"]
     try:
         if not isinstance(until, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", until):
@@ -439,6 +449,16 @@ svg.a{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-widt
 .op{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;height:42px;margin-top:auto;border:2px solid var(--red-dk);border-bottom-width:4px;border-radius:var(--rad);background:var(--red);color:#fff;font-size:17px;font-weight:800;line-height:1;letter-spacing:.04em;text-indent:.04em;padding-top:2px}
 .op::after{content:"";position:absolute;inset:2px;border:1px solid #f7c6bf;border-radius:3px}
 .card:active{background:var(--sky1)}.card:active .op{background:#bb251e}
+.many .hd{--sg:clamp(88px,23vw,96px)}
+.many .hd h2{font-size:clamp(28px,9.2vw,40px);padding-bottom:12px}
+.fr.q{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:1fr auto!important;align-items:center;gap:6px 8px;min-height:0;padding:7px}
+.tile .sc{width:60px;height:60px;min-height:0;border:2px solid var(--navy);border-radius:4px;overflow:hidden;background:#fff}
+.tile .sc::after{content:none}
+.tile .tx{padding:0}.tile .tx .t{font-size:17px;line-height:1.28}
+.tile .u{font-size:13px;line-height:1.3;color:var(--ink2);font-feature-settings:"palt"}
+.tile .op{grid-column:1/-1;height:34px;margin:0;font-size:15px;border-bottom-width:3px;padding-top:1px}
+.q .tile:nth-child(odd):last-child{grid-column:1/-1}
 .alt{display:none}
 .past #pickup{display:none}.past .alt{display:block}.past .tango{display:none}
 
@@ -632,6 +652,10 @@ footer p{padding:12px var(--gut) 0;font-size:15px;color:var(--ink2)}
  .w{grid-template-columns:minmax(66px,max-content) minmax(0,1fr) 42px 16px}.w .n{font-size:24px}.w .t{font-size:16px}
  .tango{gap:0 9px;padding:0 6px 0 9px}.tango .bk{height:62px}.tango .tn .n{font-size:42px}.tango .t{font-size:20px}
  .seg button{font-size:13px;padding-left:1px;padding-right:1px}
+.tile{padding:6px;column-gap:7px}.tile .sc{width:54px;height:54px}.tile .tx .t{font-size:15.5px}.tile .u{font-size:12px}
+}
+@media(max-width:359px){
+ .tile{padding:5px;column-gap:5px}.tile .sc{width:48px;height:48px}.tile .tx .t{font-size:15px;letter-spacing:-.02em}
 }
 @media(max-width:339px){
  .tabs li{min-width:0;flex-grow:1}.tabs a{font-size:14px!important}
@@ -641,6 +665,7 @@ footer p{padding:12px var(--gut) 0;font-size:15px;color:var(--ink2)}
  .bf{padding-left:7px;padding-right:4px}
  .rib{font-size:16px;padding-left:10px;padding-right:20px}.rib .n{margin-right:8px;font-size:22px}
  .tx{padding:7px 8px 8px}.tx .t{font-size:17px}
+.tile{padding:5px;column-gap:5px}.tile .sc{width:44px;height:44px}.tile .tx .t{font-size:15px;letter-spacing:-.02em}
  .resume .l{display:none}
  .seg button{font-size:12px;letter-spacing:-.04em}
  .tango .t{font-size:18px;letter-spacing:0}.tango .rg{font-size:14px}.tango .tn .n{font-size:38px}
@@ -655,8 +680,10 @@ footer p{padding:12px var(--gut) 0;font-size:15px;color:var(--ink2)}
  .card{grid-template-columns:minmax(0,1fr);grid-template-rows:200px auto}
  .sc{min-height:0;border-right:0;border-bottom:2px solid var(--navy)}
  .tx{padding:10px 14px 14px}.tx .t{font-size:20px}.tx .d{margin-bottom:12px}
- .fr.one{grid-template-columns:minmax(0,1fr)}
- .fr.one .card{grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto}
+ .many .hd{--sg:100px}.many .hd h2{font-size:40px;padding-bottom:14px}
+.fr.q{gap:10px}.tile{padding:10px;column-gap:14px}.tile .sc{width:72px;height:72px;border:2px solid var(--navy)}.tile .tx{padding:0}.tile .tx .t{font-size:20px}.tile .u{font-size:15px}.tile .op{height:38px;font-size:16px}
+.fr.one{grid-template-columns:minmax(0,1fr)}
+.fr.one .card{grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto}
  .fr.one .sc{border-bottom:0;border-right:2px solid var(--navy);min-height:180px}
  .tango{grid-template-columns:auto auto minmax(0,1fr) auto 20px;gap:0 18px;padding:0 16px 0 18px}
  .tango .td{display:block;font-size:15px;color:var(--ink2);line-height:1.5}
@@ -710,6 +737,8 @@ html:not([data-f]) .hl .col{grid-template-columns:minmax(0,1fr) var(--bf)}html:n
  .sc{min-height:100%;border-bottom:0;border-right:2px solid var(--navy)}
  .tx{padding:8px 10px 10px}.tx .t{font-size:18px}.tx .d{margin-bottom:8px}
  .fr.one .card{grid-template-columns:112px minmax(0,1fr)}.fr.one .sc{min-height:100%}
+.many .hd{--sg:92px}.many .hd h2{font-size:32px;padding-bottom:10px}
+.fr.q{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{padding:6px;column-gap:7px}.tile .sc{width:46px;height:46px;min-height:0;border:2px solid var(--navy)}.tile .tx{padding:0}.tile .tx .t{font-size:15.5px}.tile .u{font-size:12px;letter-spacing:-.02em}.tile .op{height:34px;font-size:15px}
  .tango{margin:22px 0 0;grid-template-columns:auto minmax(0,1fr) auto 20px;gap:0 12px;padding:0 10px 0 12px}
  .tango .td{display:none}
  .web,.kai,.tools,.th,.sb,.sgw,.ch,.rs,.nil{padding-left:0;padding-right:0}
@@ -730,6 +759,7 @@ html:not([data-f]) .hl .col{grid-template-columns:minmax(0,1fr) var(--bf)}html:n
 @media(min-width:1140px){
  main{grid-template-columns:372px minmax(0,1fr)}
  .hd{--sg:108px}.hd h2{font-size:37px}
+.many .hd{--sg:100px}.many .hd h2{font-size:37px}.tile .sc{width:54px;height:54px}.tile .tx .t{font-size:16.5px}.tile .u{font-size:13px}
  .card{grid-template-columns:132px minmax(0,1fr)}
  .fr.one .card{grid-template-columns:132px minmax(0,1fr)}
 }
@@ -742,6 +772,9 @@ html:not([data-f]) .hl .col{grid-template-columns:minmax(0,1fr) var(--bf)}html:n
  .sc{min-height:100%;border-bottom:0;border-right:2px solid var(--navy)}
  .tx{padding:7px 10px 9px}.tx .t{font-size:17px}.tx .d{margin-bottom:7px}
  .fr.one{grid-template-columns:minmax(0,1fr)}
+ .many .hd{--sg:88px}.many .hd h2{font-size:32px;padding-bottom:8px}.fr.q{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .tile{padding:6px 8px;grid-template-columns:auto minmax(0,1fr) 92px!important;grid-template-rows:auto!important}.tile .sc{width:56px;height:56px;min-height:0;border:2px solid var(--navy)}
+ .tile .tx{padding:0}.tile .tx .t{font-size:16.5px}.tile .u{font-size:13px}.tile .op{grid-column:auto;height:38px}
 }
 @media(max-height:480px) and (min-width:720px) and (max-width:959px){.pk{margin-top:10px}}
 /* 1 倍の画面では細い数字がかすれるので、少し大きくする */
@@ -986,7 +1019,7 @@ def check_art(cfg: dict) -> None:
     rows = [(f"items[{i}] {x.get('path', '')}", x) for i, x in enumerate(cfg["items"])]
     rows += [(f"chapters[{i}]", x) for i, x in enumerate(cfg["chapters"])]
     rows += [(f"tools[{i}] {x.get('url', '')}", x) for i, x in enumerate(cfg["tools"])]
-    use = [(w, x[k]) for w, x in rows for k in ("art", "art_wide", "deco") if k in x]
+    use = [(w, x[k]) for w, x in rows for k in ("art", "art_wide", "deco", "tile") if k in x]
     for k, v in (cfg.get("art") or {}).items():
         use += [(f"art.{k}", r) for r in (v if isinstance(v, list) else [v])]
     for where, rel in use:
@@ -1010,6 +1043,9 @@ def check_art(cfg: dict) -> None:
                 err(f'tools[{i}] {t.get("url", "")}: {k} が空')
         if "art" in t and not str(t.get("art_alt", "")).strip():
             err(f'tools[{i}] {t.get("url", "")}: art には art_alt（絵の説明）を付ける')
+        if not isinstance(t.get("terms", []), list) or any(not isinstance(x, str) or not x.strip() for x in t.get("terms", [])):
+            err(f'tools[{i}] {t.get("url", "")}: terms は字の並びで書く: {t["terms"]!r}')
+            t["terms"] = []
         if "deco" in t and "chapter" not in t:
             err(f'tools[{i}] {t.get("url", "")}: deco は chapter と一緒に書く')
         if "art_bg" in t and not re.fullmatch(r"#[0-9a-fA-F]{6}", str(t["art_bg"])):
@@ -1040,6 +1076,7 @@ CUTS = {"情報セキュリティと法規": "情報セキュリティ|と法規
 TITLE_EM = 10      # 題の 1 文節の幅の上限（和字 1・英数字 0.55）。超えると 320px で語の途中で折れる
 BF_EM = 7.5        # ベストフィットの欄（表の右の細い列）の上限。超える題は字を 13px にする（8.5 まで）
 BF_MAX = 8.5
+TILE_EM, TILE_SUB = 5, 7  # 強調を 3 つ以上並べるときの、タイルの名前の 1 行と、その下の 1 行の上限
 HEAD_EM, SIGN_EM = 7, 5   # 強調の見出しと札の 1 行の上限（どちらも 2 行まで）
 NBSP, WJ = " ", "⁠"
 _HEAD = "一-龥々〇ァ-ヶA-Za-z0-9「『（("
@@ -1133,6 +1170,11 @@ def check_titles(cfg: dict, kai: list[dict]) -> None:
             err(f"pickup: 見出しは 2 行・1 行 {HEAD_EM} 字まで（いまは {'／'.join(h)}）")
         if len(sg) > 2 or any(em(x) > SIGN_EM for x in sg):
             err(f"pickup: 札は 2 行・1 行 {SIGN_EM} 字まで（いまは {'／'.join(sg)}）")
+        if isinstance(pk.get("urls"), list) and len(pk["urls"]) > 2:         # タイルの名前は 2 行・1 行 5 字、下の 1 行は 7 字まで
+            for t in (x for x in cfg["tools"] if x["url"] in pk["urls"]):
+                n, sub = phrases(str(t.get("pick") or t["title"])), str(t.get("pick_sub", ""))
+                if len(n) > 2 or any(em(x.strip()) > TILE_EM for x in n) or em(sub) > TILE_SUB or (len(n) == 2 and sub and em("".join(n)) > TILE_EM + .6):
+                    err(f'pickup: タイルの名前は 2 行・1 行 {TILE_EM} 字まで、pick_sub は {TILE_SUB} 字まで（2 行の名前には付けない）: {"／".join(n)} {sub}')
     for where, t, lim in rows:
         for p in phrases(t):
             if em(p) > lim:
@@ -1221,6 +1263,14 @@ def render(cfg: dict, kinds: dict, chapters: dict, items: list[dict], kai: list[
         return (f'<a class="card{"" if s else " np"}" href="{esc(h)}">{s}<span class="tx"><b class="t">{ph(t["title"])}</b>{body}'
                 f'<span class="d">{ph(t["desc"])}</span><span class="op">開く</span></span></a>')
 
+    def tile(h: str, t: dict) -> str:
+        """強調を 3 つ以上並べるときの小さなタイル（絵・名前・下の 1 行・「開く」）。"""
+        n, sub = t.get("pick") or t["title"], t.get("pick_sub", "")
+        im = f'<span class="sc">{img(t["tile"], "", lazy=False)}</span>' if "tile" in t else ""
+        full = "" if n == t["title"] else f'<span class="vh">（{esc(t["title"])}）</span>'
+        return (f'<a class="card tile" href="{esc(h)}">{im}<span class="tx"><b class="t">{ph(n)}</b>{full}'
+                + (f'<span class="u">{ph(sub)}</span>' if sub else "") + '</span><span class="op">開く</span></a>')
+
     o: list[str] = []
     w = o.append
     pk = cfg.get("pickup")
@@ -1244,14 +1294,15 @@ def render(cfg: dict, kinds: dict, chapters: dict, items: list[dict], kai: list[
     def panel(attrs: str, hid: str, head: list[str], side: str, body: str, one: bool) -> str:
         h = "".join(f"<i>{esc(x)}</i>" for x in head)
         return (f'<section class="pk{attrs} aria-labelledby="{hid}"><div class="hd"><h2 id="{hid}">{h}</h2>{side}</div>'
-                f'<div class="fr{" one" if one else ""}">{body}</div></section>\n')
+                f'<div class="fr{" one" if one else " q" if many else ""}">{body}</div></section>\n')
+    many = bool(pk) and len(pk["urls"]) > 2
     if pk:
         sg = ""
         if "sign" in deco:
             lines = "".join(f"<span>{esc(x)}</span>" for x in phrases_sign(pk["sign"]))
             sg = f'<div class="sg">{img(deco["sign"], "", lazy=False)}<p id="sign">{lines}</p></div>'
-        cards = "".join(card(href(u), tools[u]) for u in pk["urls"])
-        w(panel(f'" id="pickup" data-until="{esc(pk["until"])}"', "pk-h", heading2(pk["heading"]), sg, cards, len(pk["urls"]) == 1))
+        cards = "".join((tile if many else card)(href(u), tools[u]) for u in pk["urls"])
+        w(panel(f'{" many" if many else ""}" id="pickup" data-until="{esc(pk["until"])}"', "pk-h", heading2(pk["heading"]), sg, cards, len(pk["urls"]) == 1))
         w(f"<script>{JS_DUE}</script>\n")
     rg = f'POINT {tango["lo"]}〜{tango["hi"]}'
     big = f'<span class="bn"><b class="n">{tango["n"]}</b>語<span class="rg">{rg}</span></span>'
@@ -1320,7 +1371,7 @@ def render(cfg: dict, kinds: dict, chapters: dict, items: list[dict], kai: list[
         s = screen(t, True)
         m = f'{t["chapter"]}章の道具'
         return (f'<div class="lab"><div class="lh"><p class="h" aria-hidden="true">{ph(t["title"])}</p>{img(t["deco"]) if "deco" in t else ""}</div>'
-                f'<a class="card{"" if s else " np"}" href="{esc(href(t["url"]))}" data-c="{t["chapter"]}" data-p="" data-m="{m}" data-q="{m}">{s}'
+                f'<a class="card{"" if s else " np"}" href="{esc(href(t["url"]))}" data-c="{t["chapter"]}" data-p="" data-m="{m}" data-q="{esc(" ".join([m, *t.get("terms", [])]))}">{s}'
                 f'<span class="tx"><b class="t vh">{ph(t["title"])}</b><span class="d">{ph(t["desc"])}</span><span class="op">開く</span></span>'
                 f'{(EXT if t["url"].startswith("http") else ARW).replace("<svg", "<svg hidden")}</a></div>')
 
@@ -1397,7 +1448,7 @@ def render(cfg: dict, kinds: dict, chapters: dict, items: list[dict], kai: list[
     # ほかの道具
     w(f'<section class="tools lists" id="tools" aria-labelledby="tools-h"><div class="sh"><h2 id="tools-h">ほかの道具</h2>{pic("tools")}</div><ul class="tl">')
     for t in (x for x in cfg["tools"] if "chapter" not in x):
-        w(f'<li><a class="tr" href="{esc(href(t["url"]))}" data-p="" data-m="ほかの道具" data-q="ほかの道具"><span class="x"><b class="t">{ph(t["title"])}</b>'
+        w(f'<li><a class="tr" href="{esc(href(t["url"]))}" data-p="" data-m="ほかの道具" data-q="{esc(" ".join(["ほかの道具", *t.get("terms", [])]))}"><span class="x"><b class="t">{ph(t["title"])}</b>'
           f'<span class="d">{ph(t["desc"])}</span></span>{EXT if t["url"].startswith("http") else ARW}</a></li>')
     w('</ul></section>\n</div>\n</main>\n')
 
