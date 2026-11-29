@@ -26,7 +26,7 @@ prev_session: lec13「データの圧縮」(POINT 13) 新規制作 → codex aud
 
 ## 標準ワークフロー(lec14 = 1本)
 ```bash
-cd /Users/mikiokofune/my-company/.company/education/high-school/mikikof-lab/lectures
+cd lectures   # mikikof-lab の根から
 # 着手前に必ず読む(順序厳守)
 #  1) skills/interactive-lecture/NEW-LECTURE-PLAYBOOK.md(最上位)
 #  2) CLAUDE.md  3) SKILL.md §14/§15  4) components.md(.appx)

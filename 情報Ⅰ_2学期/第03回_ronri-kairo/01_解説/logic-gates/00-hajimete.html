@@ -1062,6 +1062,11 @@ main.page h1, main.page h2{text-wrap:balance}
    body の見出しに文節境界の ZWSP を入れてあるので、keep-all でそこだけを折り位置にする。
    overflow-wrap:anywhere は最後の逃げ道（ZWSP が無い見出しでも版面から溢れない）。 */
 main.page h1{word-break:keep-all; overflow-wrap:anywhere}
+/* ★ リードも同じ扱いにする。ただし**文節の区切りを入れたリードだけ**。
+   区切りの無い文に keep-all を当てると既定の折り方には戻らず、行が詰まらないうえに
+   「探します／。」と句点が行頭へ来たり、「4／行」と数と単位が泣き別れたりする。
+   .bunsetsu は build_series.py が付ける（本文に ZWSP があるとき）。 */
+main.page .lead.bunsetsu{word-break:keep-all; overflow-wrap:anywhere}
 @media(min-width:1280px) and (max-width:1599px){
   main.page h1{font-size:34px}
 }
@@ -1504,7 +1509,16 @@ main.page p{font-weight:500}
   /* ★ 固定高と overflow:hidden にしていたため、「くわしく読む」を開いても
      伸びる先が無くスクロールできなかった。min-height にすれば、
      閉じているときは 1 画面ぴったり、開いたときはページが伸びて読める。 */
-  body:not(.present){overflow:auto}
+  /* ★ 横は**窓の右端**で切る。右上の飾りの円（main.page::after・right:-180px）がカードの
+     右へ出て、窓を横に送れるようにしていた（1280〜1540px で 179px、1600px で 139px）。
+     カードの側で切ると、カードが窓より狭い幅（1541px〜）で円がカードの右端でまっすぐ
+     途切れ、角丸も角ばって見える。body で切れば、円は窓の端まで丸いまま残る。
+     clip は送り先を作らないので、プログラムからも横へは動かない。 */
+  html{overflow-x:hidden}
+  body:not(.present){overflow-x:clip; overflow-y:visible}
+  /* 送りを止めるのは html の役。body の overflow はもう窓へ伝わらないので、
+     モーダルと説明モードが body に書く hidden を、ここで html へ引き継ぐ。 */
+  html:has(> body.present), html:has(> body[style*="overflow: hidden"]){overflow:hidden}
   body:not(.present) .page:has(> .figbox){
     display:flex !important; flex-direction:column;
     min-height:calc(100vh - 20px); margin:10px auto; max-width:1520px;
@@ -1521,7 +1535,13 @@ main.page p{font-weight:500}
 
   /* --- ② 図枠：名前付きの領域で置く（行番号に依存しない） --- */
   body:not(.present) .page > .figbox{
-    flex:1 1 auto; min-height:0; margin:0; position:relative;
+    /* ★ position は !important で戻す。上の `.page:has(> .figbox) > *` が static を
+       !important で当てているので、ここの relative が負けていた。図枠が基準に
+       ならないと、拡大の行（absolute）は頁の右上へ飛び、固定の「ダーク」「説明」の
+       下に隠れる（1280〜1600px で横 59〜84px・縦 25px 重なっていた）。
+       top は §15 の sticky 用の 18px が残っているので auto に戻す。戻さないと
+       relative のずらしとして効き、図枠だけ 18px 下がって指標が下の欄に隠れる。 */
+    flex:1 1 auto; min-height:0; margin:0; position:relative !important; top:auto;
     display:grid;
     grid-template-columns:minmax(0,1fr) 326px;
     grid-template-rows:auto auto minmax(0,1fr) auto;
@@ -1539,9 +1559,12 @@ main.page p{font-weight:500}
   body:not(.present) .figbox > .metrics   {grid-area:mets;  margin:0}
   body:not(.present) .figbox > .legend,
   body:not(.present) .figbox > .cap       {display:none}
+  /* 拡大の行は図枠の右上に置く。段階バーのある頁では、その右端（高さ 56px）に
+     上下 6px ずつ空けて収まる。押せる所は 44px。 */
   body:not(.present) .figbox > .zoomrow{
-    position:absolute; top:-2px; right:0; margin:0; z-index:3}
-  body:not(.present) .figbox > .stagebar{padding-right:100px}
+    position:absolute; top:6px; right:6px; margin:0; z-index:3}
+  body:not(.present) .figbox > .zoomrow .fig-zoom{min-height:44px}
+  body:not(.present) .figbox > .stagebar{padding-right:140px}
 
   /* 中身を画面に合わせて詰める */
   .figbox .stagebar{padding:7px 12px}
@@ -1599,6 +1622,13 @@ html[data-theme="dark"]{
   --navy:#7e8cdd; --navy-deep:#aab4ee; --navy-mid:#6a78cf;
   --navy-tint:#1e2540; --navy-tint-bd:#333c5e;
   --field:#171c26; --field-bd:#2a3140; --ghost:#1a2033;
+  /* ★ 上の :root で --accent と --ok 系を定義し直しているので、ダーク側にも
+     対を置く。片方だけだとライトの藍（#3a4db8）が暗い地の上に残り、
+     判定バナーが青地に青文字で読めなくなる。実際に 4 シリーズ全部でそうなっていた。
+     変数は正しくダークなのに描画された色はライト、という食い違いは
+     「書いた値」ではなく getComputedStyle で測って初めて分かる。 */
+  --accent:#7e8cdd;
+  --ok:#7e8cdd; --ok-bg:#1e2540; --ok-bd:#333c5e; --ok-tint:#171d30;
   --warn:#e0796c; --warn-bg:#2c1a17; --warn-bd:#54302a; --warn-tint:#211613;
   --amber:#d3a154; --amber-tint:#2a2318; --amber-bd:#4a3d23;
   --mk-y:#5d4d18; --mk-p:#5d2338; --mk-b:#20345e;
@@ -1616,9 +1646,11 @@ html[data-theme="dark"]{
   background:linear-gradient(160deg, var(--navy-mid), var(--navy)) !important;
   border-color:var(--navy) !important;
 }
-.banner.ok{background:linear-gradient(180deg, #f3f5fd, var(--ok-bg))}
-.banner.warn{background:linear-gradient(180deg, #fdf3f1, var(--warn-bg))}
-.canvas-box{background:linear-gradient(180deg, #faf8f4, var(--field))}
+/* ★ グラデの上端を直書きすると、下端だけダークに置き換わって
+   「明るい上端＋暗い下端」の帯になる。両端とも変数にする。 */
+.banner.ok{background:linear-gradient(180deg, var(--ok-tint), var(--ok-bg))}
+.banner.warn{background:linear-gradient(180deg, var(--warn-tint), var(--warn-bg))}
+.canvas-box{background:linear-gradient(180deg, var(--subtle), var(--field))}
 .metrics .mcard{box-shadow:0 1px 2px rgba(22,27,34,.04)}
 .figbox #ctlpanel{box-shadow:0 1px 2px rgba(22,27,34,.04), 0 12px 28px rgba(22,27,34,.07)}
 
@@ -1726,6 +1758,26 @@ main.page h2{font-size:28px !important}
 .qcap, .ctl-row label.sl{font-size:16px !important}
 .figbox .metrics .mcard .mlab{font-size:14px !important}
 .figbox .metrics .mcard .mval, .metrics .mcard .mval{font-size:34px !important}
+/* ★ 指標の値は折らない。カードは 1280px でも幅 145px ほどで、「A 0 ・ B 1」が
+   2 行に折れていた。等幅のままで収まらない段だけ、engine.js §8 が data-mfit を付ける。
+     row  … 器の幅を値の長さで分ける。それでも足りなければ、段の全部を同じ級数に詰める
+     list … 本文より小さくなるときは 1 枚 1 行（名前は左、値は右）に組み替える
+   1 枚ずつ詰めると、同じ段に 34・20・17px が並んで値の重みがばらつく。
+   説明モードは別の級数で組むので、ここでは触らない。
+   紙では幅に合わせた手当てが走らないので、画面のときだけ効かせる（紙では折り返す）。 */
+@media screen{
+  body:not(.present) .metrics .mcard .mval{white-space:nowrap}
+  body:not(.present) .metrics[data-mfit] .mcard .mval{font-size:var(--mfit) !important}
+  body:not(.present) .metrics[data-mfit="row"]{
+    grid-template-columns:repeat(var(--mcols),minmax(min-content,1fr))}
+  body:not(.present) .metrics[data-mfit] .mlab{white-space:nowrap}
+  body:not(.present) .metrics[data-mfit="list"]{grid-template-columns:minmax(0,1fr)}
+  body:not(.present) .metrics[data-mfit="list"] .mcard{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px}
+  body:not(.present) .metrics[data-mfit="list"] .mlab{margin:0; flex:none}
+  body:not(.present) .metrics[data-mfit="list"] .mval{flex:none}
+  body:not(.present) .metrics[data-mwrap] .mcard .mval{white-space:normal; flex:0 1 auto}
+}
 .figbox #ctlpanel .ctl-row .sl-out, .ctl-row .sl-out{font-size:26px !important}
 .badge{font-size:13.5px !important}
 
@@ -1811,9 +1863,9 @@ main.page h2{font-size:28px !important}
         <span class="sl-out"><span id="rwval">2</span>/4</span>
       </div>
       <div class="qrow" id="row-sw">
-        <span class="qcap"><svg class="lbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/></svg>スイッチ</span>
-        <button class="qbtn" type="button" data-sw="a">A を押す</button>
-        <button class="qbtn" type="button" data-sw="b">B を押す</button>
+        <span class="qcap"><svg class="lbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/></svg>押す（もう一度で戻す）</span>
+        <button class="qbtn" type="button" data-sw="a">スイッチ A</button>
+        <button class="qbtn" type="button" data-sw="b">スイッチ B</button>
       </div>
       <div class="qrow" id="row-not">
         <span class="qcap"><svg class="lbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3v6M21 6h-8"/><path d="M3 12h10M7 9l-4 3 4 3"/></svg>入ってくる値</span>
@@ -1834,8 +1886,8 @@ main.page h2{font-size:28px !important}
     </div>
 
     <div class="metrics">
-      <div class="mcard hl"><p class="mlab">いまの組合せ</p><p class="mval" id="ro-comb">A 0 ・ B 1</p></div>
-      <div class="mcard"><p class="mlab">ランプ</p><p class="mval" id="ro-lamp">消</p></div>
+      <div class="mcard hl"><p class="mlab" id="lab-comb">いまの組合せ</p><p class="mval" id="ro-comb">A 0 ・ B 1</p></div>
+      <div class="mcard"><p class="mlab" id="lab-lamp">ランプ</p><p class="mval" id="ro-lamp">消</p></div>
       <div class="mcard"><p class="mlab">組合せの数</p><p class="mval" id="ro-n">4</p></div>
     </div>
 
@@ -2499,6 +2551,99 @@ main.page h2{font-size:28px !important}
   });
 })();
 
+/* ===== 8. 指標の値を 1 行に収める ========================================
+   指標の値（.mval）は 34px。広い画面でも指標は図の下に 4〜5 枚並ぶので、
+   等幅だと 1 枚の幅は 145px ほどしかなく、「A 0 ・ B 1」「WRITE (13),A」が 2 行に
+   折れていた。CSS で折らないようにし、等幅で収まらない段だけ、段ごと手当てする。
+     ① row  … 器の幅を値の長さで分ける。足りなければ段の全部を同じ級数に詰める
+     ② list … ①で本文の級数を下回るなら、1 枚 1 行（名前は左、値は右）に組み替える
+     ③ ②でも収まらないときだけ折る（data-mwrap）
+
+   ★ 1 枚ずつ詰めない。同じ段に 34・20・17px が並び、いちばん大事な値が
+     いちばん小さくなることがある。大きさは段でそろえる。
+   ★ 手当ては .metrics の data-mfit（と --mfit・--mcols）に書き、CSS は画面で、かつ
+     body:not(.present) のときだけ読む。説明モードは指標を借りて別の級数で組む。
+   ★ 値は MATERIAL が update のたびに書き換え、カードごと作り直す頁もある。
+     図枠ごとに見張り、中身が変わったらその場で測る（描かれる前に手当てする）。 */
+(function(){
+  function px(v){ return parseFloat(v) || 0; }
+  function clear(m){
+    m.removeAttribute('data-mfit'); m.removeAttribute('data-mwrap');
+    m.style.removeProperty('--mfit'); m.style.removeProperty('--mcols');
+  }
+  function fitOne(m){
+    clear(m);
+    if(document.body.classList.contains('present')) return;
+    var vs = Array.prototype.slice.call(m.querySelectorAll('.mval'))
+      .filter(function(v){ return v.clientWidth > 0; });
+    if(!vs.length) return;
+    function over(v){ return v.scrollWidth > v.clientWidth; }
+    if(!vs.some(over)) return;                       /* 等幅で収まる段は触らない */
+
+    var base  = px(getComputedStyle(vs[0]).fontSize) || 34;
+    var floor = Math.min(base, px(getComputedStyle(document.body).fontSize) || 18);
+    /* いま見えている列の数。auto-fit が畳んだ列は 0px で返るので数えない */
+    var cols  = getComputedStyle(m).gridTemplateColumns.split(' ')
+      .filter(function(t){ return px(t) > 0; }).length || 1;
+    m.style.setProperty('--mcols', String(cols));
+
+    /* 収まるいちばん大きい級数を 0.5px 刻みの二分で探す（1 段ずつ下げると、
+       つまみを動かすたびに版面を 30 回近く測り直す）。 */
+    function tryMode(mode, fits){
+      function ok(f){ m.style.setProperty('--mfit', f + 'px'); return fits(); }
+      m.setAttribute('data-mfit', mode);
+      if(ok(base)) return true;
+      if(!ok(floor)) return false;
+      var lo = Math.ceil(floor * 2), hi = Math.floor(base * 2);   /* lo は収まる・hi は収まらない */
+      while(hi - lo > 1){
+        var mid = (lo + hi) >> 1;
+        if(ok(mid / 2)) lo = mid; else hi = mid;
+      }
+      return ok(lo / 2);
+    }
+    if(tryMode('row', function(){ return m.scrollWidth <= m.clientWidth && !vs.some(over); })) return;
+    if(tryMode('list', function(){
+      return !vs.some(function(v){
+        var c = v.closest('.mcard') || v.parentNode;
+        return over(v) || c.scrollWidth > c.clientWidth;
+      });
+    })) return;
+    m.setAttribute('data-mwrap', '');
+  }
+  function fitIn(root){
+    Array.prototype.forEach.call(root.querySelectorAll('.metrics'), fitOne);
+  }
+  function fitAll(){ fitIn(document); }
+  window.MVAL_FIT = fitAll;
+
+  Array.prototype.forEach.call(document.querySelectorAll('.figbox'), function(fb){
+    function touches(m){
+      var t = m.target, n = (t.nodeType === 1) ? t : t.parentNode;
+      if(n && n.closest && n.closest('.metrics')) return true;
+      for(var j = 0; j < m.addedNodes.length; j++){
+        var a = m.addedNodes[j];
+        if(a.nodeType === 1 && (a.matches('.metrics') || a.querySelector('.metrics'))) return true;
+      }
+      return false;
+    }
+    new MutationObserver(function(ms){
+      for(var i = 0; i < ms.length; i++){
+        if(touches(ms[i])){ fitIn(fb); return; }
+      }
+    }).observe(fb, {childList:true, characterData:true, subtree:true});
+  });
+  new MutationObserver(fitAll).observe(document.body,
+    {attributes:true, attributeFilter:['class']});
+  var raf = 0;
+  window.addEventListener('resize', function(){
+    if(raf) return;
+    raf = requestAnimationFrame(function(){ raf = 0; fitAll(); });
+  });
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fitAll);
+  else setTimeout(fitAll, 0);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+})();
+
 </script>
 <script>
 /* ===================== MATERIAL — イチから図解：スイッチとランプで表を作る ====
@@ -2530,6 +2675,7 @@ main.page h2{font-size:28px !important}
     rw:document.getElementById('rw'), rwval:document.getElementById('rwval'),
     roComb:document.getElementById('ro-comb'), roLamp:document.getElementById('ro-lamp'),
     roN:document.getElementById('ro-n'),
+    labComb:document.getElementById('lab-comb'), labLamp:document.getElementById('lab-lamp'),
     rowComb:document.getElementById('row-comb'), rowSw:document.getElementById('row-sw'),
     rowNot:document.getElementById('row-not'),  rowView:document.getElementById('row-view')
   };
@@ -2564,7 +2710,8 @@ main.page h2{font-size:28px !important}
     }
     if(cur) lines.push(cur);
     for(var q = 1; q < lines.length; q++){
-      while(lines[q] && '。、」）'.indexOf(lines[q].charAt(0)) >= 0){
+      while(lines[q] && '。、」）'.indexOf(lines[q].charAt(0)) >= 0
+            && ctx.measureText(lines[q - 1] + lines[q].charAt(0)).width <= maxW){
         lines[q - 1] += lines[q].charAt(0);
         lines[q] = lines[q].slice(1);
       }
@@ -2657,9 +2804,13 @@ main.page h2{font-size:28px !important}
       for(var j2 = 0; j2 < nc; j2++){
         var v = rows[i][j2];
         var shown = (j2 < nc - 1) || (fillTo === undefined || i <= fillTo);
+        /* ★ まだ決めていない印の「？」は文字列なので、真偽で色を選ぶと truthy になり
+           「点灯」と同じ緑で出る。未定が点灯に見えるのは意味の誤り。先に弾く。 */
+        var undecided = (v === '？');
         ctx.font = F(j2 === nc - 1 ? 14 : 12.5, '800');
         c.fillStyle = (j2 === nc - 1)
-          ? (shown ? (v ? K('--k-ok') : K('--k-inksoft')) : K('--k-dimink'))
+          ? ((!shown || undecided) ? K('--k-dimink')
+             : (v ? K('--k-ok') : K('--k-inksoft')))
           : K('--k-ink');
         c.fillText(shown ? String(v) : '・', x + cw * j2 + cw / 2, yy + rh / 2 + 5);
       }
@@ -2687,9 +2838,18 @@ main.page h2{font-size:28px !important}
     }
     var lw = Math.min(250, W * 0.44), lx = 16;
     var cy = top + 46;
-    swtch(ctx, lx, cy, Math.min(96, lw - 30), A, 'A', true);
-    swtch(ctx, lx, cy + 62, Math.min(96, lw - 30), B, 'B', true);
-    lamp(ctx, lx + Math.min(96, lw - 30) + 44, cy + 31, 17, 0, true);
+    var sw5 = Math.min(96, lw - 30), rx = lx + sw5 + 58;
+    swtch(ctx, lx, cy, sw5, A, 'A', true);
+    swtch(ctx, lx, cy + 62, sw5, B, 'B', true);
+    /* ★ つなぎ方はまだ決めていないので、経路は点線にしておく。
+       線が 1 本も無いと、スイッチとランプが宙に浮いた記号に見える。 */
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = K('--k-line2'); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(lx + sw5, cy); ctx.lineTo(rx - 20, cy + 31); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(lx + sw5, cy + 62); ctx.lineTo(rx - 20, cy + 31); ctx.stroke();
+    ctx.restore();
+    lamp(ctx, rx, cy + 31, 17, 0, true);
     ctx.fillStyle = K('--k-inksoft');
     drawFit('つなぎ方はまだ決めていません', 11.5, lx, cy + 106, 'left', lw, '700');
 
@@ -2790,7 +2950,12 @@ main.page h2{font-size:28px !important}
 
   /* ===== 組み立て ===== */
   function draw(){
-    var d = window.SETUP(cv, Math.max(268, Math.min(392, cv.clientWidth * 0.62)));
+    /* ★ 高さは内容から見積もる。幅の比で決めると、表が 4 行しかない場面で
+       器の下半分が白のまま残る（1440px で 392px の器に 199px しか描いていなかった）。 */
+    var cw0 = cv.clientWidth || cv.parentNode.clientWidth || 600;
+    var narrow = cw0 < 560;
+    var hh0 = (stage === 4) ? (narrow ? 236 : 220) : (narrow ? 300 : 252);
+    var d = window.SETUP(cv, hh0);
     W = d.w; H = d.h;
     ctx.clearRect(0, 0, W, H);
     ctx.textBaseline = 'alphabetic';
@@ -2830,11 +2995,22 @@ main.page h2{font-size:28px !important}
         + '<small>A が ' + A + '、B が ' + B + ' です。' + same + '。</small>';
     }
 
-    el.roComb.textContent = (stage === 4)
-      ? ('入 ' + nIn) : ('A ' + A + ' ・ B ' + B);
-    el.roLamp.textContent = (stage === 1) ? 'まだ'
-      : (stage === 4 ? String(fNot(nIn)) : (out() ? '点' : '消'));
-    el.roN.textContent = (stage === 4) ? '2' : '4';
+    /* ★ 段階 4 は入口が 1 本で、スイッチの組合せでもランプでもない。
+       値だけ入れ替えて名前を据え置くと、指標の名前と中身が食い違う。
+       01 の段階 4 でも同じことをしていた。名前ごと持ち替える。 */
+    if(stage === 4){
+      el.labComb.textContent = '入ってくる値';
+      el.roComb.textContent = String(nIn);
+      el.labLamp.textContent = '出ていく値';
+      el.roLamp.textContent = String(fNot(nIn));
+      el.roN.textContent = '2';
+    } else {
+      el.labComb.textContent = 'いまの組合せ';
+      el.roComb.textContent = 'A ' + A + ' ・ B ' + B;
+      el.labLamp.textContent = 'ランプ';
+      el.roLamp.textContent = (stage === 1) ? 'まだ' : (out() ? '点' : '消');
+      el.roN.textContent = '4';
+    }
 
     el.cap.innerHTML = ['',
       'つまみで組合せを送ると、表のどの行にあたるかが分かります。',
@@ -2850,9 +3026,9 @@ main.page h2{font-size:28px !important}
       s2.classList.toggle('on', +s2.dataset.stage === stage);
     });
     document.querySelectorAll('.qbtn[data-sw]').forEach(function(b){
+      /* ★ ラベルは動かさない。押すたびに名前が変わると、検査はボタンを同定できず
+         「どの段階でも出てこない」と誤って報告する。状態は active だけで示す。 */
       b.classList.toggle('active', b.dataset.sw === 'a' ? A === 1 : B === 1);
-      b.textContent = (b.dataset.sw === 'a' ? 'A' : 'B') + ' を' + (
-        (b.dataset.sw === 'a' ? A : B) ? '戻す' : '押す');
     });
     document.querySelectorAll('.qbtn[data-n]').forEach(function(b){
       b.classList.toggle('active', +b.dataset.n === nIn);
@@ -2985,31 +3161,62 @@ main.page h2{font-size:28px !important}
       fig:function(cv2, B2){
         var root = cv2.closest('.hk-card'), key = 'and';
         function paint(){
-          var d = B2.setupMini(cv2, 0.46, 168), c = d.c, Wd = d.w, Hd = d.h;
+          var d = B2.setupMini(cv2, 0.54, 194), c = d.c, Wd = d.w, Hd = d.h;
           c.clearRect(0, 0, Wd, Hd);
           var isAnd = (key === 'and');
           c.fillStyle = B2.DEEP; c.font = '800 ' + B2.fs(12.5) + 'px ' + B2.font;
           c.textAlign = 'center';
           c.fillText(isAnd ? '1 本の線に 2 つとも置く（両方押した状態）'
                            : '2 本に分けて置く（両方押した状態）', Wd / 2, 22);
-          var cy = Hd / 2 + 6, sw2 = Math.min(64, (Wd - 150) / 2), x0 = 18;
+          /* ★ スイッチの記号を描かないと、ただの直線とランプの丸になり、
+             「1 本の線に 2 つ置く」も「2 本に分ける」も図から読み取れない。
+             つなぎ方の違いを見せる図なので、つなぐ相手を省いてはいけない。 */
+          function swg(cx, yy, w3){
+            c.strokeStyle = B2.LINE2; c.lineWidth = 2.2;
+            c.beginPath(); c.moveTo(cx, yy); c.lineTo(cx + 7, yy); c.stroke();
+            c.beginPath(); c.moveTo(cx + w3 - 7, yy); c.lineTo(cx + w3, yy); c.stroke();
+            c.fillStyle = B2.INKSOFT;
+            c.beginPath(); c.arc(cx + 7, yy, 3, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.arc(cx + w3 - 7, yy, 3, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = B2.OK; c.lineWidth = 3;
+            c.beginPath(); c.moveTo(cx + 7, yy); c.lineTo(cx + w3 - 7, yy); c.stroke();
+          }
+          var cy = Hd / 2 + 8, sw2 = Math.min(58, (Wd - 168) / 2), x0 = 20, lx;
           c.lineWidth = 3; c.strokeStyle = B2.OK;
           if(isAnd){
-            c.beginPath(); c.moveTo(x0, cy); c.lineTo(x0 + 26 + sw2 * 2, cy); c.stroke();
+            c.beginPath(); c.moveTo(x0, cy); c.lineTo(x0 + 8, cy); c.stroke();
+            swg(x0 + 8, cy, sw2);
+            c.strokeStyle = B2.OK; c.lineWidth = 3;
+            c.beginPath(); c.moveTo(x0 + 8 + sw2, cy); c.lineTo(x0 + 16 + sw2, cy); c.stroke();
+            swg(x0 + 16 + sw2, cy, sw2);
+            c.strokeStyle = B2.OK; c.lineWidth = 3;
+            c.beginPath(); c.moveTo(x0 + 16 + sw2 * 2, cy);
+            c.lineTo(x0 + 28 + sw2 * 2, cy); c.stroke();
+            c.fillStyle = B2.DEEP; c.font = '800 ' + B2.fs(11) + 'px ' + B2.font;
+            c.textAlign = 'center';
+            c.fillText('A 1', x0 + 8 + sw2 / 2, cy + 22);
+            c.fillText('B 1', x0 + 16 + sw2 * 1.5, cy + 22);
+            lx = x0 + 46 + sw2 * 2;
           } else {
-            var yA = cy - 22, yB = cy + 22;
+            var yA = cy - 26, yB = cy + 26;
             c.beginPath(); c.moveTo(x0, cy); c.lineTo(x0 + 8, cy); c.stroke();
             c.beginPath(); c.moveTo(x0 + 8, yA); c.lineTo(x0 + 8, yB); c.stroke();
-            c.beginPath(); c.moveTo(x0 + 8, yA); c.lineTo(x0 + 16 + sw2, yA); c.stroke();
-            c.beginPath(); c.moveTo(x0 + 8, yB); c.lineTo(x0 + 16 + sw2, yB); c.stroke();
-            c.beginPath(); c.moveTo(x0 + 16 + sw2, yA); c.lineTo(x0 + 16 + sw2, yB); c.stroke();
-            c.beginPath(); c.moveTo(x0 + 16 + sw2, cy); c.lineTo(x0 + 26 + sw2, cy); c.stroke();
+            swg(x0 + 8, yA, sw2); swg(x0 + 8, yB, sw2);
+            c.strokeStyle = B2.OK; c.lineWidth = 3;
+            c.beginPath(); c.moveTo(x0 + 8 + sw2, yA); c.lineTo(x0 + 18 + sw2, yA); c.stroke();
+            c.beginPath(); c.moveTo(x0 + 8 + sw2, yB); c.lineTo(x0 + 18 + sw2, yB); c.stroke();
+            c.beginPath(); c.moveTo(x0 + 18 + sw2, yA); c.lineTo(x0 + 18 + sw2, yB); c.stroke();
+            c.beginPath(); c.moveTo(x0 + 18 + sw2, cy); c.lineTo(x0 + 28 + sw2, cy); c.stroke();
+            c.fillStyle = B2.DEEP; c.font = '800 ' + B2.fs(11) + 'px ' + B2.font;
+            c.textAlign = 'center';
+            c.fillText('A 1', x0 + 8 + sw2 / 2, yA - 11);
+            c.fillText('B 1', x0 + 8 + sw2 / 2, yB + 21);
+            lx = x0 + 46 + sw2;
           }
-          var lx = isAnd ? (x0 + 44 + sw2 * 2) : (x0 + 44 + sw2);
-          c.beginPath(); c.arc(lx, cy, 15, 0, Math.PI * 2);
+          c.beginPath(); c.arc(lx, cy, 14, 0, Math.PI * 2);
           c.fillStyle = B2.OK; c.fill();
           c.fillStyle = B2.PAPER; c.font = '800 ' + B2.fs(12) + 'px ' + B2.font;
-          c.fillText('1', lx, cy + 5);
+          c.textAlign = 'center'; c.fillText('1', lx, cy + 4);
           c.fillStyle = B2.INKSOFT; c.font = '700 ' + B2.fs(11) + 'px ' + B2.font;
           c.textAlign = 'left';
           c.fillText(isAnd ? '両方押したので、1 本の線がつながりました'

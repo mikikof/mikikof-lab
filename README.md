@@ -1,6 +1,6 @@
 # mikikof-lab
 
-受験生のための学習ツール集を、一つの屋根の下にまとめたモノレポです。
+コラムと情報Ⅰの教材（解説スライド・演習・単語帳など）を、一つのリポジトリにまとめています。
 
 ## 構成
 
@@ -26,12 +26,14 @@ mikikof-lab/
 │   │       └── examples/
 │   └── articles/
 │       └── 07-information-security/
+├── joho1/                  情報Ⅰの一覧(学習ノート・ベストフィット・Web資料を章と POINT の順に。正本 _ops/hub.toml → _ops/build_hub.py)
 └── (将来) quiz/             ツール03:一問一答(未実装)
 ```
 
 ## 公開URL(GitHub Pages)
 
 - ポータル: `https://mikikof.github.io/mikikof-lab/`
+- 情報Ⅰの一覧: `https://mikikof.github.io/mikikof-lab/joho1/`
 - コラム集: `https://mikikof.github.io/mikikof-lab/column/`
 - コラム記事: `https://mikikof.github.io/mikikof-lab/column/articles/{slug}/`
 - 授業サイト: `https://mikikof.github.io/mikikof-lab/lectures/`

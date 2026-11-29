@@ -175,13 +175,14 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--pale);
 """
 
 
-def page(title: str, body: str) -> str:
+def page(title: str, body: str, extra_css: str = "") -> str:
+    # extra_css は回の一覧（hub_index_html）だけが使う。回のランディングは既定の空のままで、出力は変わらない。
     return (
         "<!DOCTYPE html>\n<html lang=\"ja\">\n<head>\n"
         "<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n"
         f"<title>{html.escape(title)}</title>\n"
-        f"<style>{CSS}</style>\n</head>\n<body>\n<div class=\"wrap\">\n{body}\n</div>\n</body>\n</html>\n"
+        f"<style>{CSS}{extra_css}</style>\n</head>\n<body>\n<div class=\"wrap\">\n{body}\n</div>\n</body>\n</html>\n"
     )
 
 
@@ -217,6 +218,25 @@ def kai_index_html(m: dict, k: dict, links: dict) -> str:
     return page(f"第{k['no']}回 {k['theme']}", body)
 
 
+# 情報Ⅰの一覧（mikikof-lab/joho1/。学習ノート・ベストフィット・Web資料を章と POINT の順に並べる）への入口。
+# 正本は joho1/_ops/hub.toml、組むのは joho1/_ops/build_hub.py。ここは案内のカードを 1 枚置くだけ。
+# 「いつでも使えるもの」には重ねて置かない（同じ頁に同じ行き先を 2 つ並べない。2026-11-27）。
+JOHO1_URL = "../joho1/"
+
+HUB_CSS = """
+.card.hub{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center;
+ background:#e8f1ee;border-color:#c3dbd3;margin-bottom:6px}
+.card.hub>div{grid-column:1}
+a.card.hub:hover{border-color:#17675c}
+.card.hub .no{color:#17675c}
+.card.hub .ttl{color:var(--ink)}
+.card.hub .meta{color:#34433f}
+.card.hub .go{grid-column:2;grid-row:1/span 3;font-size:20px;font-weight:700;color:#17675c}
+.card.hub .ttl span{display:inline-block}
+.lead,.card .ttl{text-wrap:pretty;word-break:auto-phrase}
+"""
+
+
 def hub_index_html(m: dict) -> str:
     e = html.escape
     kais = sorted(m.get("kai", []), key=lambda x: x["no"])
@@ -239,19 +259,24 @@ def hub_index_html(m: dict) -> str:
         f'<h1>{e(m["subject"])}</h1>'
         '<p class="lead">授業で使うものと、自分で進めるものをまとめてある。</p>'
         "</header>"
+        f'<a class="card hub" href="{e(JOHO1_URL)}">'
+        f'<div class="no">{e(m["subject"])}の一覧</div>'
+        '<div class="ttl"><span>学習ノート・</span><span>ベストフィット・</span><span>Web資料</span></div>'
+        '<div class="meta">章と POINT の順に探せる</div>'
+        '<span class="go" aria-hidden="true">→</span></a>'
         f"<h2>回の一覧</h2>{cards}"
         "<h2>いつでも使えるもの</h2>"
         f'<a class="card" href="{e(m["hubs"]["lectures"]["public_url"])}">'
         '<div class="ttl">学習ノート</div><div class="meta">単元ごとの解説スライド</div></a>'
         f'<a class="card" href="{e(m["hubs"]["practices"]["public_url"])}">'
-        '<div class="ttl">問題集</div><div class="meta">採点つきの演習</div></a>'
+        '<div class="ttl">ベストフィット</div><div class="meta">採点つきの演習</div></a>'
         f'<a class="card" href="{e(m["hubs"]["explainer"]["public_url"])}">'
         '<div class="ttl">解説ツール</div><div class="meta">動かして確かめる</div></a>'
         f'<a class="card" href="{e(m["hubs"]["quiz"]["public_url"])}">'
         '<div class="ttl">スピードテスト</div><div class="meta">速さと正答率で復習する</div></a>'
         '<footer><a href="../">mikikof-lab トップへ</a></footer>'
     )
-    return page(f'{m["subject"]} {m["term"]}', body)
+    return page(f'{m["subject"]} {m["term"]}', body, HUB_CSS)
 
 
 # --------------------------------------------------------------------------- 本体
@@ -310,7 +335,7 @@ def build_kai(m: dict, k: dict) -> list[str]:
             pra_url = f'{m["hubs"]["practices"]["public_url"]}articles/{hits[0].name}/'
         else:
             warn.append(f"practices: {pra} が未作成（この回のフローで作る）")
-    public.append(("問題集", pra_url,
+    public.append(("ベストフィット", pra_url,
                    f"{pra}　{anchor_title(m,'practice',pra)}" if pra else "対応なし"))
 
     # ② 印刷プリント（解答を含む → 非追跡ディレクトリへ）
@@ -371,7 +396,7 @@ def build_kai(m: dict, k: dict) -> list[str]:
     (d / "04_個人学習" / "README.md").write_text(
         f"# 第{k['no']}回 個人学習\n\n"
         f"- 学習ノート: {lec_url or '（未作成）'}\n"
-        f"- 問題集: {pra_url or '（未作成）'}\n\n"
+        f"- ベストフィット: {pra_url or '（未作成）'}\n\n"
         "授業内では使わない。復習と自習に使う。\n",
         encoding="utf-8")
 

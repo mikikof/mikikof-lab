@@ -15,13 +15,19 @@
 | **Interactive Lecture Lab**(授業用HTMLスライド) | `lectures/` | `/lectures/` | [lectures/CLAUDE.md](lectures/CLAUDE.md) |
 | **Interactive Practice Lab**(演習用HTML教材) | `practices/` | `/practices/` | [practices/CLAUDE.md](practices/CLAUDE.md) |
 | **Quiz Form Kit**(Google フォーム小テスト作成キット / GAS) | `quiz/` | `/quiz/` | [quiz/CLAUDE.md](quiz/CLAUDE.md) |
-| **Flashcards**(HTML 単一ファイルの一問一答 / 単語帳) | `flashcards/` | `/flashcards/` | [flashcards/CLAUDE.md](flashcards/CLAUDE.md) |
+| **Flashcards**(情報Ⅰの単語帳。POINT 1〜31 の用語をカード・赤シート・4択・辞書で回す HTML 単一ファイル) | `flashcards/` | `/flashcards/` | [flashcards/CLAUDE.md](flashcards/CLAUDE.md)。正本は `flashcards/_ops/terms.json`、組むのは `flashcards/_ops/build.py`。`index.html` は生成物なので直接直さない |
 | **情報Ⅰ 2学期**(50分授業1回ぶんの集約ハブ) | `情報Ⅰ_2学期/` | `/情報Ⅰ_2学期/` | [情報Ⅰ_2学期/CLAUDE.md](情報Ⅰ_2学期/CLAUDE.md) |
 | **Python Lab**(情報Ⅰ Python 特講。ポータルのカード 07) | `情報Ⅰ_2学期/python特講/` | `/情報Ⅰ_2学期/python特講/` | 正本は my-company の `education/high-school/python特講/CLAUDE.md`。ここの `index.html` は組んだ 1 本の写しで、直接直さない |
+| **情報Ⅰの一覧**(学習ノート・ベストフィット・Web資料を章と POINT の順に並べた一覧。ポータルのカード 00) | `joho1/` | `/joho1/` | [joho1/CLAUDE.md](joho1/CLAUDE.md)。正本は `joho1/_ops/hub.toml`、生成は `joho1/_ops/build_hub.py`。`index.html` は生成物なので直接直さない |
+| **Turtle Lab**(Python のタートルを 1 行ずつ動かす HTML 単一ファイル。ポータルのカード 08・情報Ⅰの一覧の「ほかの道具」) | `turtle-lab/` | `/turtle-lab/` | [turtle-lab/CLAUDE.md](turtle-lab/CLAUDE.md)。`index.html` は本人の 1 本の写し |
 | (将来) その他ツール | — | — | — |
 
 > `情報Ⅰ_2学期/` だけは**教材を作る場所ではなく、授業1回ぶんを組み立てる場所**。
 > 実体は lectures / practices と、my-company 側の3キット(解説ツール・印刷教材・スピードクイズ)が持つ。
+
+> `joho1/` は一覧を組む場所で、教材の実体は持ちません。lectures・practices・`情報Ⅰ_2学期/web資料/` に公開済みの頁を、章と POINT の順に並べます。
+> 載せる頁が増えたら `joho1/_ops/hub.toml` を直して `build_hub.py` で組み直します(手順は `joho1/CLAUDE.md`)。
+> 入口はポータルのカード 00・ヒーローの下・2学期の回の一覧(`情報Ⅰ_2学期/index.html`)の先頭のカード・学習ノートとベストフィットの一覧頁の案内・各教材(学習ノート 18・ベストフィット 14・Web資料 7)の戻るリンクです。
 
 ---
 
@@ -61,6 +67,18 @@
 - 受験数学と大学数学の橋渡しを意識した硬派な数学読み物の依頼
 
 → [`daisu-column/CLAUDE.md`](daisu-column/CLAUDE.md) を読み、以降はその指示に従う(本ツールは 最新最強の Opus [1M] 死守 + ultrathink + codex は `-p review-paper`)
+
+### ▶ 情報Ⅰの一覧(joho1)に行くキーワード
+
+- 「ハブサイト」「情報Ⅰの一覧」「一覧に載せる」「一元管理」「まとめて見られるように」
+- 学習ノート・ベストフィット・Web資料を、章や POINT から探す入口の話
+- 新しく公開した lec・practice・Web資料を一覧に足すとき。一覧から教材へ、教材から一覧へ戻る導線を直すとき
+
+→ [`joho1/CLAUDE.md`](joho1/CLAUDE.md) を読み、以降はその指示に従う。正本は `joho1/_ops/hub.toml`、生成は `joho1/_ops/build_hub.py`
+
+> 「ハブ」の一語だけでは、2学期の回の一覧(`情報Ⅰ_2学期/index.html`。`build_kai.py --index` が組む)と取り違えます。
+> 生徒が教材を探す入口の話なら joho1、授業1回ぶんの組み立てと回の一覧なら 情報Ⅰ_2学期 です。
+> 教材1本の中身を作る・直すときは、一覧ではなく下の lectures / practices か、Web資料の正本(my-company の `education/high-school/情報Ⅰ_web資料/`)へ行きます。
 
 ### ▶ 情報Ⅰ 2学期の授業1回(情報Ⅰ_2学期)に行くキーワード
 
@@ -105,7 +123,7 @@
 
 - 「一問一答」「フラッシュカード」「単語帳」「用語確認」
 - 「HTML 単一ファイルで」「自習用に」「端末に進捗を保存」
-- 採点機能なしで生徒が自分で進捗チェックする教材
+- 生徒が自分の端末で回す自習用の教材（4択で正解の数を出す。覚え具合の記録はその端末に残る）
 
 → [`flashcards/CLAUDE.md`](flashcards/CLAUDE.md) を読み、以降はその指示に従う
 
@@ -178,6 +196,7 @@ push 先は常に `origin main`。ブランチ運用はせず、main 直接運�
 GitHub Pages で公開される際のURL:
 
 - ポータル: `https://mikikof.github.io/mikikof-lab/`
+- 情報Ⅰの一覧: `https://mikikof.github.io/mikikof-lab/joho1/`
 - コラム集トップ: `https://mikikof.github.io/mikikof-lab/column/`
 - コラム記事: `https://mikikof.github.io/mikikof-lab/column/articles/{slug}/`
 - 数学コラムトップ: `https://mikikof.github.io/mikikof-lab/daisu-column/`
@@ -188,6 +207,7 @@ GitHub Pages で公開される際のURL:
 - 演習教材単元: `https://mikikof.github.io/mikikof-lab/practices/articles/{番号}-{slug}/`
 - (将来)クイズ: `https://mikikof.github.io/mikikof-lab/quiz/`
 - 一問一答 / 単語帳: `https://mikikof.github.io/mikikof-lab/flashcards/`
+- Turtle Lab: `https://mikikof.github.io/mikikof-lab/turtle-lab/`
 
 各ツール内のリンク構造は、この階層を前提に組むこと。
 
@@ -208,7 +228,9 @@ GitHub Pages で公開される際のURL:
 - [x] Interactive Lecture Lab(授業用HTMLスライド) — 稼働中
 - [x] Interactive Practice Lab(演習用HTML教材) — 稼働中(1単元: 1章03 知的財産権の扱い)
 - [x] Quiz Form Kit(Google フォーム小テスト作成キット / GAS) — 稼働中(Phase 2 完了: 25 問構成 / 04 知財 6 + 05 個人情報 6 + 06 情報法 6 + 07 セキュリティ 7)
-- [x] Flashcards(HTML 単一ファイルの一問一答 / 単語帳) — 稼働中(2026-05 新設。情報社会 45 問 / 7 カテゴリ・list / 単語帳の二モード・localStorage で進捗保存)
+- [x] Flashcards(情報Ⅰの単語帳) — 稼働中(2026-05 新設の情報社会 45 問を、2026-11-27 に学習ノート POINT 1〜31 の 361 語の単語帳へ作り替えた。カード〔間隔を空けて出し直す〕・赤シート・4択・辞書の 4 つと範囲の絞り込み。記録は端末の localStorage `joho1-tango:v1`、前の版の「覚えた」は旧いキーから引き継ぐ。入口はポータルのカード 06 と、情報Ⅰの一覧の上の入口・ほかの道具)
+- [x] 情報Ⅰの一覧(joho1。学習ノート・ベストフィット・Web資料を章と POINT の順に並べる) — 2026-11-27 新設。入口はポータルのカード 00・ヒーローの下・2学期の回の一覧の先頭のカード・学習ノートとベストフィットの一覧頁の案内・各教材(学習ノート 18・ベストフィット 14・Web資料 7)の戻るリンク
+- [x] Turtle Lab(Python のタートルを 1 行ずつ動かす。本人の 1 本の写し) — 2026-11-29 追加。入口はポータルのカード 08 と情報Ⅰの一覧の「ほかの道具」
 - [ ] その他のツール — 未定
 
 統合予定のツールがあれば、ユーザーに「今のタイミングで統合しますか?」と確認してから着手。

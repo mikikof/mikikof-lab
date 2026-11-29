@@ -2886,6 +2886,25 @@ main {
   .footnav-btn { padding: 0.55rem 0.7rem; font-size: 0.75rem; }
   .footnav-status { display: none; }
 }
+/* joho1-hub:start */
+.j1hub-top { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: -2px 0; flex-shrink: 0; color: #475673; text-decoration: none; border-radius: 999px; }
+.j1hub-top-c { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 999px; background: #FFFFFF; border: 1px solid #D8E2EE; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.j1hub-top svg, .j1hub-menu-ic svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.j1hub-top svg { width: 16px; height: 16px; }
+.j1hub-top:hover .j1hub-top-c { background: #DAE6F5; color: #2E5894; }
+.j1hub-top:focus-visible { outline: 2px solid #4A78C8; outline-offset: 0; }
+.j1hub-menu { display: flex; align-items: center; gap: 0.55rem; margin: 0.9rem 1.25rem 0.15rem; padding: 0.6rem 0.7rem; min-height: 54px; flex-shrink: 0; background: #E8F0F9; border: 1px solid #D8E2EE; border-radius: 10px; color: #1A2B47; text-decoration: none; font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif; -webkit-font-smoothing: auto; transition: background-color 0.2s, border-color 0.2s; }
+.j1hub-menu:hover { background: #DAE6F5; border-color: #4A78C8; }
+.j1hub-menu:focus-visible { outline: 2px solid #4A78C8; outline-offset: 2px; }
+.j1hub-menu-ic { flex: 0 0 32px; width: 32px; height: 32px; border-radius: 8px; background: #FFFFFF; color: #2E5894; display: flex; align-items: center; justify-content: center; }
+.j1hub-menu-ic svg { width: 17px; height: 17px; }
+.j1hub-menu-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; line-height: 1.45; }
+.j1hub-menu-t { font-size: 0.9rem; font-weight: 700; color: #122E55; letter-spacing: 0.02em; }
+.j1hub-menu-s { font-size: 0.75rem; font-weight: 500; color: #3E4C66; letter-spacing: 0; }
+.j1hub-menu-s > span { white-space: nowrap; }
+.j1hub-menu-ar { flex-shrink: 0; font-size: 0.9rem; font-weight: 700; color: #2E5894; }
+@media (max-width: 720px) { .j1hub-top { display: none; } }
+/* joho1-hub:end */
 </style>
 </head>
 <body>
@@ -2895,10 +2914,17 @@ main {
   <div class="sidebar-head">
     <a href="../../" class="sidebar-brand">
       <span class="mk">practice<span class="dot">.</span>lab</span>
-      <span class="tg">CHAPTER 1.03</span>
+      <span class="tg">CHAPTER 1.02</span>
     </a>
     <button class="sidebar-close" id="sidebar-close" aria-label="閉じる">×</button>
   </div>
+  <!-- joho1-hub:start -->
+  <a class="j1hub-menu" href="../../../joho1/">
+    <span class="j1hub-menu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></span>
+    <span class="j1hub-menu-tx"><span class="j1hub-menu-t">情報Ⅰの一覧へ</span><span class="j1hub-menu-s"><span>学習ノート・</span><span>ベストフィット・</span><span>Web資料</span></span></span>
+    <span class="j1hub-menu-ar" aria-hidden="true">→</span>
+  </a>
+  <!-- joho1-hub:end -->
   <div class="sidebar-content">
     <div class="sb-section">
       <div class="sb-section-title">Overview</div>
@@ -2943,6 +2969,9 @@ main {
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
     </div>
     <div class="topbar-actions">
+      <!-- joho1-hub:start -->
+      <a class="j1hub-top" href="../../../joho1/" aria-label="情報Ⅰの一覧へ" title="情報Ⅰの一覧へ"><span class="j1hub-top-c"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></span></a>
+      <!-- joho1-hub:end -->
       <button class="topbar-btn" id="btn-restart-top" title="最初からやり直す" aria-label="最初からやり直す">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
       </button>

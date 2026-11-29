@@ -1899,6 +1899,7 @@ window.HOSOKU_SUPP = {
     </div></div>`
   }
 };
+const isMobile = () => window.innerWidth <= 720;
 function haptic(ms) { if (typeof ms !== 'number' && !Array.isArray(ms)) ms = 8; if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (_) {} } }
 let lastTouchEndAt = 0;
 document.addEventListener('touchend', (e) => {

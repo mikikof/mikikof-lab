@@ -374,6 +374,20 @@ footer .mark .dot { color: var(--action); font-style: normal; }
   .hero-meta { gap: 1rem; font-size: 0.65rem; }
   .about { padding: 1.5rem 1.25rem; }
 }
+/* joho1-hub:start */
+.j1hub-banner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; margin: 0 0 2.75rem; padding: 1.25rem 1.5rem; background: #E4ECF6; border: 1px solid #D8E2EE; border-radius: 14px; color: #1A2B47; text-decoration: none; -webkit-font-smoothing: auto; transition: border-color 0.2s; }
+.j1hub-banner:hover { border-color: #4A78C8; }
+.j1hub-banner:focus-visible { outline: 2px solid #4A78C8; outline-offset: 3px; }
+.j1hub-banner-tx { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.j1hub-banner-k { font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; color: #122E55; }
+.j1hub-banner-p { font-size: 0.95rem; font-weight: 500; line-height: 1.8; color: #1A2B47; }
+.j1hub-banner-p > span { white-space: nowrap; }
+.j1hub-banner-go { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 44px; padding: 0 1.1rem; background: #FFFFFF; border: 1px solid #B8C5D7; border-radius: 999px; font-size: 0.88rem; font-weight: 700; color: #122E55; white-space: nowrap; transition: background-color 0.2s; }
+.j1hub-banner:hover .j1hub-banner-go { background: #F4F8FC; }
+@media (max-width: 720px) {
+  .j1hub-banner { flex-direction: column; align-items: stretch; gap: 0.9rem; margin-bottom: 2rem; padding: 1.1rem 1.1rem 1.15rem; }
+}
+/* joho1-hub:end */
 </style>
 </head>
 <body>
@@ -400,6 +414,15 @@ footer .mark .dot { color: var(--action); font-style: normal; }
 </section>
 
 <main>
+  <!-- joho1-hub:start -->
+  <a class="j1hub-banner" href="../joho1/">
+    <span class="j1hub-banner-tx">
+      <span class="j1hub-banner-k">Index</span>
+      <span class="j1hub-banner-p"><span>学習ノート・</span><span>ベストフィット・</span><span>Web資料を、</span><span>章と POINT の順に</span><span>まとめた一覧があります。</span></span>
+    </span>
+    <span class="j1hub-banner-go">情報Ⅰの一覧へ<span aria-hidden="true">→</span></span>
+  </a>
+  <!-- joho1-hub:end -->
 
   <div class="section-head">
     <h2 class="section-title">単元一覧 <span class="en">Units</span></h2>

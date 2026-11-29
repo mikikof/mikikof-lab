@@ -1277,6 +1277,18 @@ th.pg-cnt-lbl{white-space:normal;max-width:3.6em;line-height:1.25}   /* 「1 の
   .pager>.btn{width:100%;max-width:none;min-width:0;justify-content:center}
 }
 
+/* @@joho1-hub { 上の帯の左の、情報Ⅰの一覧へ戻るリンクの見た目（parts.js の同じ印の塊と対） */
+html body .brand>a.joho1-hub{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;
+  min-width:40px;min-height:40px;padding:0 10px 0 8px;margin-right:2px;border:1px solid var(--line);border-radius:9px;
+  background:var(--paper);color:var(--ink-2);font-size:var(--fs-body);font-weight:700;letter-spacing:0;line-height:1;
+  text-decoration:none;white-space:nowrap}
+html body .brand>a.joho1-hub:hover{border-color:var(--ink-3);color:var(--ink)}
+html body .brand>a.joho1-hub:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+html body .brand>a.joho1-hub>svg{width:20px;height:20px;flex:none}
+@media(max-width:430px),(min-width:561px) and (max-width:590px){html body .brand>a.joho1-hub .joho1-hub-pre{display:none}}
+@media(max-width:490px),(min-width:561px) and (max-width:670px){html.big body .brand>a.joho1-hub .joho1-hub-pre{display:none}}
+/* @@joho1-hub } */
+
 /* ═════ ch0.css ═════ */
 /* ═════ 表紙（ch0）═════════════════════════════════════
    ★ 色は役目の変数（--line・--ink-*・--paper・--role-color）だけ。名札は絵と別の HTML。テーマだけに効く規則は書かない。
@@ -5761,6 +5773,22 @@ onClick(function (d, el) {
   G.KART_EXPRS = EXPRS.slice();
 })(this);
 
+/* @@joho1-hub { 上の帯の左に、情報Ⅰの一覧へ戻るリンクを置く（http か https で開いたときだけ。ファイルで開いたときは何も足さない） */
+(function () {
+  var proto = typeof location !== "undefined" ? location.protocol : "";
+  if (typeof topbar !== "function" || topbar.joho1Hub || (proto !== "http:" && proto !== "https:")) return;
+  var base = topbar;
+  var link = '<a class="joho1-hub" href="../../../joho1/" aria-label="情報Ⅰの一覧へ">'
+    + '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"'
+    + ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+    + '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>'
+    + '<span><span class="joho1-hub-pre">情報Ⅰの</span>一覧</span></a>';
+  var wrapped = function () { return base().replace('<div class="brand">', '<div class="brand">' + link); };
+  wrapped.joho1Hub = true;
+  topbar = wrapped;
+})();
+/* @@joho1-hub } */
+
 
 /* ═════ ch0.js ═════ */
 /* ═════ 表紙（ch0）═══════════════════════════════════════════
@@ -7834,4 +7862,4 @@ function handleKey(ev) {
 bind();
 render();
 </script></body></html>
-<!-- ds-build sha1=736cc1d6f263793666a2631497a71e76c6c590cb -->
+<!-- ds-build sha1=864bb384c02752ce2721cb31efc0e86fe6a2ddf3 -->

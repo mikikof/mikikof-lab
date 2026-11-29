@@ -1062,6 +1062,11 @@ main.page h1, main.page h2{text-wrap:balance}
    body の見出しに文節境界の ZWSP を入れてあるので、keep-all でそこだけを折り位置にする。
    overflow-wrap:anywhere は最後の逃げ道（ZWSP が無い見出しでも版面から溢れない）。 */
 main.page h1{word-break:keep-all; overflow-wrap:anywhere}
+/* ★ リードも同じ扱いにする。ただし**文節の区切りを入れたリードだけ**。
+   区切りの無い文に keep-all を当てると既定の折り方には戻らず、行が詰まらないうえに
+   「探します／。」と句点が行頭へ来たり、「4／行」と数と単位が泣き別れたりする。
+   .bunsetsu は build_series.py が付ける（本文に ZWSP があるとき）。 */
+main.page .lead.bunsetsu{word-break:keep-all; overflow-wrap:anywhere}
 @media(min-width:1280px) and (max-width:1599px){
   main.page h1{font-size:34px}
 }
@@ -1504,7 +1509,16 @@ main.page p{font-weight:500}
   /* ★ 固定高と overflow:hidden にしていたため、「くわしく読む」を開いても
      伸びる先が無くスクロールできなかった。min-height にすれば、
      閉じているときは 1 画面ぴったり、開いたときはページが伸びて読める。 */
-  body:not(.present){overflow:auto}
+  /* ★ 横は**窓の右端**で切る。右上の飾りの円（main.page::after・right:-180px）がカードの
+     右へ出て、窓を横に送れるようにしていた（1280〜1540px で 179px、1600px で 139px）。
+     カードの側で切ると、カードが窓より狭い幅（1541px〜）で円がカードの右端でまっすぐ
+     途切れ、角丸も角ばって見える。body で切れば、円は窓の端まで丸いまま残る。
+     clip は送り先を作らないので、プログラムからも横へは動かない。 */
+  html{overflow-x:hidden}
+  body:not(.present){overflow-x:clip; overflow-y:visible}
+  /* 送りを止めるのは html の役。body の overflow はもう窓へ伝わらないので、
+     モーダルと説明モードが body に書く hidden を、ここで html へ引き継ぐ。 */
+  html:has(> body.present), html:has(> body[style*="overflow: hidden"]){overflow:hidden}
   body:not(.present) .page:has(> .figbox){
     display:flex !important; flex-direction:column;
     min-height:calc(100vh - 20px); margin:10px auto; max-width:1520px;
@@ -1521,7 +1535,13 @@ main.page p{font-weight:500}
 
   /* --- ② 図枠：名前付きの領域で置く（行番号に依存しない） --- */
   body:not(.present) .page > .figbox{
-    flex:1 1 auto; min-height:0; margin:0; position:relative;
+    /* ★ position は !important で戻す。上の `.page:has(> .figbox) > *` が static を
+       !important で当てているので、ここの relative が負けていた。図枠が基準に
+       ならないと、拡大の行（absolute）は頁の右上へ飛び、固定の「ダーク」「説明」の
+       下に隠れる（1280〜1600px で横 59〜84px・縦 25px 重なっていた）。
+       top は §15 の sticky 用の 18px が残っているので auto に戻す。戻さないと
+       relative のずらしとして効き、図枠だけ 18px 下がって指標が下の欄に隠れる。 */
+    flex:1 1 auto; min-height:0; margin:0; position:relative !important; top:auto;
     display:grid;
     grid-template-columns:minmax(0,1fr) 326px;
     grid-template-rows:auto auto minmax(0,1fr) auto;
@@ -1539,9 +1559,12 @@ main.page p{font-weight:500}
   body:not(.present) .figbox > .metrics   {grid-area:mets;  margin:0}
   body:not(.present) .figbox > .legend,
   body:not(.present) .figbox > .cap       {display:none}
+  /* 拡大の行は図枠の右上に置く。段階バーのある頁では、その右端（高さ 56px）に
+     上下 6px ずつ空けて収まる。押せる所は 44px。 */
   body:not(.present) .figbox > .zoomrow{
-    position:absolute; top:-2px; right:0; margin:0; z-index:3}
-  body:not(.present) .figbox > .stagebar{padding-right:100px}
+    position:absolute; top:6px; right:6px; margin:0; z-index:3}
+  body:not(.present) .figbox > .zoomrow .fig-zoom{min-height:44px}
+  body:not(.present) .figbox > .stagebar{padding-right:140px}
 
   /* 中身を画面に合わせて詰める */
   .figbox .stagebar{padding:7px 12px}
@@ -1599,6 +1622,13 @@ html[data-theme="dark"]{
   --navy:#7e8cdd; --navy-deep:#aab4ee; --navy-mid:#6a78cf;
   --navy-tint:#1e2540; --navy-tint-bd:#333c5e;
   --field:#171c26; --field-bd:#2a3140; --ghost:#1a2033;
+  /* ★ 上の :root で --accent と --ok 系を定義し直しているので、ダーク側にも
+     対を置く。片方だけだとライトの藍（#3a4db8）が暗い地の上に残り、
+     判定バナーが青地に青文字で読めなくなる。実際に 4 シリーズ全部でそうなっていた。
+     変数は正しくダークなのに描画された色はライト、という食い違いは
+     「書いた値」ではなく getComputedStyle で測って初めて分かる。 */
+  --accent:#7e8cdd;
+  --ok:#7e8cdd; --ok-bg:#1e2540; --ok-bd:#333c5e; --ok-tint:#171d30;
   --warn:#e0796c; --warn-bg:#2c1a17; --warn-bd:#54302a; --warn-tint:#211613;
   --amber:#d3a154; --amber-tint:#2a2318; --amber-bd:#4a3d23;
   --mk-y:#5d4d18; --mk-p:#5d2338; --mk-b:#20345e;
@@ -1616,9 +1646,11 @@ html[data-theme="dark"]{
   background:linear-gradient(160deg, var(--navy-mid), var(--navy)) !important;
   border-color:var(--navy) !important;
 }
-.banner.ok{background:linear-gradient(180deg, #f3f5fd, var(--ok-bg))}
-.banner.warn{background:linear-gradient(180deg, #fdf3f1, var(--warn-bg))}
-.canvas-box{background:linear-gradient(180deg, #faf8f4, var(--field))}
+/* ★ グラデの上端を直書きすると、下端だけダークに置き換わって
+   「明るい上端＋暗い下端」の帯になる。両端とも変数にする。 */
+.banner.ok{background:linear-gradient(180deg, var(--ok-tint), var(--ok-bg))}
+.banner.warn{background:linear-gradient(180deg, var(--warn-tint), var(--warn-bg))}
+.canvas-box{background:linear-gradient(180deg, var(--subtle), var(--field))}
 .metrics .mcard{box-shadow:0 1px 2px rgba(22,27,34,.04)}
 .figbox #ctlpanel{box-shadow:0 1px 2px rgba(22,27,34,.04), 0 12px 28px rgba(22,27,34,.07)}
 
@@ -1726,6 +1758,26 @@ main.page h2{font-size:28px !important}
 .qcap, .ctl-row label.sl{font-size:16px !important}
 .figbox .metrics .mcard .mlab{font-size:14px !important}
 .figbox .metrics .mcard .mval, .metrics .mcard .mval{font-size:34px !important}
+/* ★ 指標の値は折らない。カードは 1280px でも幅 145px ほどで、「A 0 ・ B 1」が
+   2 行に折れていた。等幅のままで収まらない段だけ、engine.js §8 が data-mfit を付ける。
+     row  … 器の幅を値の長さで分ける。それでも足りなければ、段の全部を同じ級数に詰める
+     list … 本文より小さくなるときは 1 枚 1 行（名前は左、値は右）に組み替える
+   1 枚ずつ詰めると、同じ段に 34・20・17px が並んで値の重みがばらつく。
+   説明モードは別の級数で組むので、ここでは触らない。
+   紙では幅に合わせた手当てが走らないので、画面のときだけ効かせる（紙では折り返す）。 */
+@media screen{
+  body:not(.present) .metrics .mcard .mval{white-space:nowrap}
+  body:not(.present) .metrics[data-mfit] .mcard .mval{font-size:var(--mfit) !important}
+  body:not(.present) .metrics[data-mfit="row"]{
+    grid-template-columns:repeat(var(--mcols),minmax(min-content,1fr))}
+  body:not(.present) .metrics[data-mfit] .mlab{white-space:nowrap}
+  body:not(.present) .metrics[data-mfit="list"]{grid-template-columns:minmax(0,1fr)}
+  body:not(.present) .metrics[data-mfit="list"] .mcard{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px}
+  body:not(.present) .metrics[data-mfit="list"] .mlab{margin:0; flex:none}
+  body:not(.present) .metrics[data-mfit="list"] .mval{flex:none}
+  body:not(.present) .metrics[data-mwrap] .mcard .mval{white-space:normal; flex:0 1 auto}
+}
 .figbox #ctlpanel .ctl-row .sl-out, .ctl-row .sl-out{font-size:26px !important}
 .badge{font-size:13.5px !important}
 
@@ -1786,7 +1838,7 @@ main.page h2{font-size:28px !important}
 
   <div class="figbox" id="fig-main">
     <div class="zoomrow">
-      <button class="fig-zoom" type="button" data-fig="fig-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>拡大</button>
+      <button class="fig-zoom" type="button" data-fig="fig-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>拡大して見る</button>
     </div>
 
     <div class="panel stagebar">
@@ -1824,7 +1876,7 @@ main.page h2{font-size:28px !important}
         <button class="qbtn" type="button" data-c="and">AND</button>
       </div>
       <div class="qrow" id="row-sw">
-        <span class="qcap"><svg class="lbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/></svg>スイッチ</span>
+        <span class="qcap"><svg class="lbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/></svg>押す（もう一度で戻す）</span>
         <button class="qbtn" type="button" data-in="a">A</button>
         <button class="qbtn" type="button" data-in="b">B</button>
         <button class="qbtn" type="button" data-in="c">C</button>
@@ -1842,9 +1894,9 @@ main.page h2{font-size:28px !important}
 
     <div class="metrics">
       <div class="mcard hl"><p class="mlab">いまの入力</p><p class="mval" id="ro-in">A 0 ・ B 1</p></div>
-      <div class="mcard"><p class="mlab">階段スイッチ</p><p class="mval" id="ro-goal">1</p></div>
-      <div class="mcard"><p class="mlab">選んだ回路</p><p class="mval" id="ro-now">1</p></div>
-      <div class="mcard"><p class="mlab">食い違う行</p><p class="mval" id="ro-diff">0</p></div>
+      <div class="mcard"><p class="mlab" id="lab-goal">階段スイッチ</p><p class="mval" id="ro-goal">1</p></div>
+      <div class="mcard"><p class="mlab" id="lab-now">選んだ回路</p><p class="mval" id="ro-now">1</p></div>
+      <div class="mcard"><p class="mlab" id="lab-diff">食い違う行</p><p class="mval" id="ro-diff">0</p></div>
     </div>
 
     <p class="cap" id="stage-cap"></p>
@@ -1878,7 +1930,7 @@ main.page h2{font-size:28px !important}
       </div>
 
       <dl class="gloss">
-        <dt>論理回路<span class="en">logic circuit</span></dt><dd>コンピュータで演算や制御を行う回路です。</dd>
+        <dt>論理回路<span class="en">logic circuit</span></dt><dd>コンピュータで演算や制御をする回路です。</dd>
         <dt>真理値表<span class="en">truth table</span></dt><dd>入力の 0 と 1 の組合せをすべて並べ、それぞれの出力を書いた表です。入力が 2 つなら 4 行、3 つなら 8 行になります。</dd>
         <dt>論理和回路（OR 回路）</dt><dd>二つの入力のいずれか一方が 1 であれば、出力が 1 になる回路。<b>両方 1 でも 1</b> です。</dd>
         <dt>論理積回路（AND 回路）</dt><dd>二つの入力がともに 1 のときだけ、出力が 1 になる回路です。</dd>
@@ -2511,6 +2563,99 @@ main.page h2{font-size:28px !important}
   });
 })();
 
+/* ===== 8. 指標の値を 1 行に収める ========================================
+   指標の値（.mval）は 34px。広い画面でも指標は図の下に 4〜5 枚並ぶので、
+   等幅だと 1 枚の幅は 145px ほどしかなく、「A 0 ・ B 1」「WRITE (13),A」が 2 行に
+   折れていた。CSS で折らないようにし、等幅で収まらない段だけ、段ごと手当てする。
+     ① row  … 器の幅を値の長さで分ける。足りなければ段の全部を同じ級数に詰める
+     ② list … ①で本文の級数を下回るなら、1 枚 1 行（名前は左、値は右）に組み替える
+     ③ ②でも収まらないときだけ折る（data-mwrap）
+
+   ★ 1 枚ずつ詰めない。同じ段に 34・20・17px が並び、いちばん大事な値が
+     いちばん小さくなることがある。大きさは段でそろえる。
+   ★ 手当ては .metrics の data-mfit（と --mfit・--mcols）に書き、CSS は画面で、かつ
+     body:not(.present) のときだけ読む。説明モードは指標を借りて別の級数で組む。
+   ★ 値は MATERIAL が update のたびに書き換え、カードごと作り直す頁もある。
+     図枠ごとに見張り、中身が変わったらその場で測る（描かれる前に手当てする）。 */
+(function(){
+  function px(v){ return parseFloat(v) || 0; }
+  function clear(m){
+    m.removeAttribute('data-mfit'); m.removeAttribute('data-mwrap');
+    m.style.removeProperty('--mfit'); m.style.removeProperty('--mcols');
+  }
+  function fitOne(m){
+    clear(m);
+    if(document.body.classList.contains('present')) return;
+    var vs = Array.prototype.slice.call(m.querySelectorAll('.mval'))
+      .filter(function(v){ return v.clientWidth > 0; });
+    if(!vs.length) return;
+    function over(v){ return v.scrollWidth > v.clientWidth; }
+    if(!vs.some(over)) return;                       /* 等幅で収まる段は触らない */
+
+    var base  = px(getComputedStyle(vs[0]).fontSize) || 34;
+    var floor = Math.min(base, px(getComputedStyle(document.body).fontSize) || 18);
+    /* いま見えている列の数。auto-fit が畳んだ列は 0px で返るので数えない */
+    var cols  = getComputedStyle(m).gridTemplateColumns.split(' ')
+      .filter(function(t){ return px(t) > 0; }).length || 1;
+    m.style.setProperty('--mcols', String(cols));
+
+    /* 収まるいちばん大きい級数を 0.5px 刻みの二分で探す（1 段ずつ下げると、
+       つまみを動かすたびに版面を 30 回近く測り直す）。 */
+    function tryMode(mode, fits){
+      function ok(f){ m.style.setProperty('--mfit', f + 'px'); return fits(); }
+      m.setAttribute('data-mfit', mode);
+      if(ok(base)) return true;
+      if(!ok(floor)) return false;
+      var lo = Math.ceil(floor * 2), hi = Math.floor(base * 2);   /* lo は収まる・hi は収まらない */
+      while(hi - lo > 1){
+        var mid = (lo + hi) >> 1;
+        if(ok(mid / 2)) lo = mid; else hi = mid;
+      }
+      return ok(lo / 2);
+    }
+    if(tryMode('row', function(){ return m.scrollWidth <= m.clientWidth && !vs.some(over); })) return;
+    if(tryMode('list', function(){
+      return !vs.some(function(v){
+        var c = v.closest('.mcard') || v.parentNode;
+        return over(v) || c.scrollWidth > c.clientWidth;
+      });
+    })) return;
+    m.setAttribute('data-mwrap', '');
+  }
+  function fitIn(root){
+    Array.prototype.forEach.call(root.querySelectorAll('.metrics'), fitOne);
+  }
+  function fitAll(){ fitIn(document); }
+  window.MVAL_FIT = fitAll;
+
+  Array.prototype.forEach.call(document.querySelectorAll('.figbox'), function(fb){
+    function touches(m){
+      var t = m.target, n = (t.nodeType === 1) ? t : t.parentNode;
+      if(n && n.closest && n.closest('.metrics')) return true;
+      for(var j = 0; j < m.addedNodes.length; j++){
+        var a = m.addedNodes[j];
+        if(a.nodeType === 1 && (a.matches('.metrics') || a.querySelector('.metrics'))) return true;
+      }
+      return false;
+    }
+    new MutationObserver(function(ms){
+      for(var i = 0; i < ms.length; i++){
+        if(touches(ms[i])){ fitIn(fb); return; }
+      }
+    }).observe(fb, {childList:true, characterData:true, subtree:true});
+  });
+  new MutationObserver(fitAll).observe(document.body,
+    {attributes:true, attributeFilter:['class']});
+  var raf = 0;
+  window.addEventListener('resize', function(){
+    if(raf) return;
+    raf = requestAnimationFrame(function(){ raf = 0; fitAll(); });
+  });
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fitAll);
+  else setTimeout(fitAll, 0);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+})();
+
 </script>
 <script>
 /* ===================== MATERIAL — 違うのは、両方押した 1 行だけ ==============
@@ -2519,13 +2664,14 @@ main.page h2{font-size:28px !important}
    数の正本 = specs/logic-gates.spec.md（非公開）。独立検算済み（python・総当たり）。
      階段スイッチ L ＝ 0・1・1・0（学習ノート 16 実習2）
      OR            ＝ 0・1・1・1   → 階段と食い違うのは A＝1・B＝1 の 1 行だけ
-     AND           ＝ 0・0・0・1   → 3 行food食い違う
+     AND           ＝ 0・0・0・1   → 3 行食い違う
      3 か所のスイッチ X ＝ 1・0・0・1・0・1・1・0（思考のステップ4 問2）
    原本 = 学習ノート POINT 16 実習2・実習4 ／ ベストフィット 思考のステップ4 問2。
 
    ★ 難所は「3 行まで合ってしまうので気づかない」ことそのもの。
      だから食い違いの数（ro-diff）を常に出し、OR を選んだときだけ 1 になるようにする。
      AND は 3 行食い違うのですぐ分かる、という対比を同じ指標で見せる。
+     段階 2（OR と並べる）だけは相手を OR に固定し、確かめた行までの食い違いを数える。
    ============================================================================ */
 (function(){
   "use strict";
@@ -2543,6 +2689,8 @@ main.page h2{font-size:28px !important}
     fill:document.getElementById('t-fill'),
     roIn:document.getElementById('ro-in'), roGoal:document.getElementById('ro-goal'),
     roNow:document.getElementById('ro-now'), roDiff:document.getElementById('ro-diff'),
+    labGoal:document.getElementById('lab-goal'), labNow:document.getElementById('lab-now'),
+    labDiff:document.getElementById('lab-diff'),
     rowPlay:document.getElementById('row-play'), rowStep:document.getElementById('row-step'),
     rowCirc:document.getElementById('row-circ'), rowSw:document.getElementById('row-sw'),
     swWrap:document.getElementById('sw-wrap')
@@ -2574,7 +2722,8 @@ main.page h2{font-size:28px !important}
     }
     if(cur) lines.push(cur);
     for(var q = 1; q < lines.length; q++){
-      while(lines[q] && '。、」）'.indexOf(lines[q].charAt(0)) >= 0){
+      while(lines[q] && '。、」）'.indexOf(lines[q].charAt(0)) >= 0
+            && ctx.measureText(lines[q - 1] + lines[q].charAt(0)).width <= maxW){
         lines[q - 1] += lines[q].charAt(0);
         lines[q] = lines[q].slice(1);
       }
@@ -2650,6 +2799,82 @@ main.page h2{font-size:28px !important}
     if(push) HIT.push({x:x, y:y - 20, w:w2, h:44, k:label});
   }
 
+  /* 選んだ回路の配線を描く。返り値はランプを置く座標。
+     ★ 「階段スイッチとして確かめます」と言いながらスイッチが線でつながっていないと、
+       絵が記号の羅列になる。3 つの回路で配線そのものを描き分ける。
+       階段は渡り線 2 本をたすきに渡してあるので、違う側のときだけ道がつながる。 */
+  function wiring(x0, cyw, lw2, a, b, o){
+    if(circ === 'and'){
+      var sw3 = Math.min(76, (lw2 - 96) / 2);
+      ctx.strokeStyle = K('--k-ok'); ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x0, cyw); ctx.lineTo(x0 + 8, cyw); ctx.stroke();
+      swAt(ctx, x0 + 8, cyw, sw3, a, 'A', true);
+      ctx.strokeStyle = a ? K('--k-ok') : K('--k-line2'); ctx.lineWidth = a ? 3 : 2;
+      ctx.beginPath(); ctx.moveTo(x0 + 8 + sw3, cyw); ctx.lineTo(x0 + 16 + sw3, cyw); ctx.stroke();
+      swAt(ctx, x0 + 16 + sw3, cyw, sw3, b, 'B', true);
+      ctx.strokeStyle = o ? K('--k-ok') : K('--k-line2'); ctx.lineWidth = o ? 3 : 2;
+      ctx.beginPath(); ctx.moveTo(x0 + 16 + sw3 * 2, cyw);
+      ctx.lineTo(x0 + 30 + sw3 * 2, cyw); ctx.stroke();
+      return {x:x0 + 48 + sw3 * 2, y:cyw};
+    }
+    if(circ === 'or'){
+      var sw4 = Math.min(76, lw2 - 120), yA = cyw - 24, yB = cyw + 24;
+      var x1 = x0 + 10, x2 = x1 + sw4;
+      ctx.strokeStyle = K('--k-ok'); ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x0, cyw); ctx.lineTo(x1, cyw); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x1, yA); ctx.lineTo(x1, yB); ctx.stroke();
+      swAt(ctx, x1, yA, sw4, a, 'A', true);
+      swAt(ctx, x1, yB, sw4, b, 'B', true);
+      [[yA, a], [yB, b]].forEach(function(p){
+        ctx.strokeStyle = p[1] ? K('--k-ok') : K('--k-line2');
+        ctx.lineWidth = p[1] ? 3 : 2;
+        ctx.beginPath(); ctx.moveTo(x2, p[0]); ctx.lineTo(x2 + 12, p[0]); ctx.stroke();
+      });
+      ctx.strokeStyle = o ? K('--k-ok') : K('--k-line2'); ctx.lineWidth = o ? 3 : 2;
+      ctx.beginPath(); ctx.moveTo(x2 + 12, yA); ctx.lineTo(x2 + 12, yB); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x2 + 12, cyw); ctx.lineTo(x2 + 26, cyw); ctx.stroke();
+      return {x:x2 + 44, y:cyw};
+    }
+    /* 階段スイッチ。渡り線 2 本をたすきに渡す。 */
+    var gp = 40, xA = x0 + 44, xB = Math.min(x0 + lw2 - 80, xA + 118);
+    var yU = cyw - gp / 2, yD = cyw + gp / 2;
+    var pA = a ? yD : yU, pB = b ? yD : yU;
+    ctx.strokeStyle = K('--k-line2'); ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(x0, yU); ctx.lineTo(x0, yD); ctx.stroke();
+    /* ★ 中央揃えのままだと、器の左端に 1px まで寄る（はみ出さないので検査は鳴らない）。
+       左寄せにして、ほかの文字と同じ内側の線に揃える。 */
+    ctx.fillStyle = K('--k-inkfaint');
+    drawFit('電源', 11, x0 - 2, yD + 17, 'left', 46, '700');
+    ctx.strokeStyle = K('--k-ok'); ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(x0, cyw); ctx.lineTo(xA - 12, cyw); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(xA - 12, cyw); ctx.lineTo(xA, pA); ctx.stroke();
+    [[yU, yD], [yD, yU]].forEach(function(p){
+      var used = (pA === p[0]);
+      ctx.strokeStyle = used ? K('--k-ok') : K('--k-line2');
+      ctx.lineWidth = used ? 3 : 2;
+      ctx.beginPath(); ctx.moveTo(xA, p[0]); ctx.lineTo(xB, p[1]); ctx.stroke();
+    });
+    var reach = (pA === yU) ? yD : yU;
+    var lit = (pB === reach);
+    ctx.strokeStyle = lit ? K('--k-ok') : K('--k-line2'); ctx.lineWidth = lit ? 3 : 2;
+    ctx.beginPath(); ctx.moveTo(xB, pB); ctx.lineTo(xB + 12, cyw); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(xB + 12, cyw); ctx.lineTo(xB + 28, cyw); ctx.stroke();
+    [[xA, pA, 'A', a], [xB, pB, 'B', b]].forEach(function(p){
+      [yU, yD].forEach(function(yy){
+        ctx.beginPath(); ctx.arc(p[0], yy, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = K('--k-inksoft'); ctx.fill();
+      });
+      ctx.strokeStyle = K('--k-main'); ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(p[0] + (p[2] === 'A' ? -12 : 12), cyw);
+      ctx.lineTo(p[0], p[1]); ctx.stroke();
+      ctx.fillStyle = K('--k-deep'); ctx.font = F(12, '800'); ctx.textAlign = 'center';
+      ctx.fillText(p[2] + ' ' + p[3], p[0], yD + 32);
+      HIT.push({x:p[0] - 22, y:yU - 14, w:44, h:gp + 44, k:p[2]});
+    });
+    return {x:xB + 52, y:cyw};
+  }
+
   /* 真理値表を 1 つ描く。goal を渡すと、食い違う行を赤くする。 */
   function tbl(c, x, y, w2, heads, rows, now, fillTo, goal, hit){
     var nc = heads.length, n = rows.length;
@@ -2710,15 +2935,14 @@ main.page h2{font-size:28px !important}
       if(window.__setHit) window.__setHit(HIT);
       return;
     }
-    var lw = Math.min(258, W * 0.45), lx = 16, sw2 = Math.min(84, lw - 96);
-    var cy = top + 52;
-    swAt(ctx, lx, cy, sw2, a, 'A', true);
-    swAt(ctx, lx + sw2 + 22, cy, sw2, b, 'B', true);
-    lampAt(ctx, lx + sw2 * 2 + 62, cy, 16, o);
+    var lw = Math.min(276, W * 0.47), lx = 16;
+    var cy = top + 74;
+    var lp = wiring(lx, cy, lw, a, b, o);
+    lampAt(ctx, lp.x, lp.y, 18, o);
     ctx.fillStyle = o === goal ? K('--k-inksoft') : K('--k-warn');
     drawFit(o === goal ? '階段スイッチと同じ動きです'
                        : '階段スイッチなら ' + goal + ' になる行です',
-      11.5, lx, cy + 56, 'left', lw + 50, '700');
+      11.5, lx, cy + 78, 'left', lw + 56, '700');
 
     var tx = lx + lw + 18, tw = W - tx - 16;
     tbl(ctx, tx, top + 4, Math.max(140, tw), ['A', 'B', 'ランプ'],
@@ -2792,7 +3016,7 @@ main.page h2{font-size:28px !important}
         11, x + tw / 2, b2 + 17, 'center', tw, '800', 13);
     });
     ctx.fillStyle = K('--k-deep');
-    drawFit('OR は 3 行まで合うので気づきません。AND は 1 行目から違います',
+    drawFit('OR は 3 行まで合うので気づきません。AND は 2 行目から違います',
       12, W / 2, bot + 38, 'center', W - 28, '800');
     if(window.__setHit) window.__setHit(HIT);
   }
@@ -2818,8 +3042,17 @@ main.page h2{font-size:28px !important}
 
   /* ===== 組み立て ===== */
   function draw(){
-    var base = stage === 4 ? 0.76 : 0.62;
-    var d = window.SETUP(cv, Math.max(272, Math.min(430, cv.clientWidth * base)));
+    /* ★ 高さは内容から見積もる。幅の比で決めると、表が 4 行しかない場面で
+       器の下半分が白のまま残る（1440px で 430px の器に 185px しか描いていなかった）。 */
+    var cw0 = cv.clientWidth || cv.parentNode.clientWidth || 600;
+    var narrow0 = cw0 < 560;
+    var hh0;
+    /* ★ 操作パネルが 4 行あり、版面は左右で高さを揃えるので、図の器だけ小さいと
+       引き伸ばされた分が白で残る。器そのものを操作パネルの丈に近づける。 */
+    if(stage === 4)      hh0 = narrow0 ? 372 : 350;
+    else if(stage === 3) hh0 = narrow0 ? 306 : 306;
+    else                 hh0 = narrow0 ? 292 : 300;
+    var d = window.SETUP(cv, hh0);
     W = d.w; H = d.h;
     ctx.clearRect(0, 0, W, H);
     ctx.textBaseline = 'alphabetic';
@@ -2849,10 +3082,25 @@ main.page h2{font-size:28px !important}
     var r = nowRow();
     var a = (stage === 4) ? ROWS3[r][0] : ROWS[r][0];
     var b = (stage === 4) ? ROWS3[r][1] : ROWS[r][1];
+    /* ★ 段階 2 は「階段スイッチと OR を並べる」場面で、回路を選ぶ行は隠れている。
+       比べる相手を段階 1 で選んだ回路のままにすると、AND を選んでから来たとき
+       図は OR と並べているのに、バナーと指標だけが AND の話をする
+       （図「食い違いは 1 行」・バナー「AND では 3 行」・指標「食い違う行 3」）。
+       段階 2 の相手は OR に固定し、数えるのも図と同じ「確かめた行まで」にする。 */
+    var cmp  = (stage === 2) ? 'or' : circ;
     var goal = (stage === 4) ? ROWS3[r][3] : CIRC.stair.f(a, b);
-    var now  = (stage === 4) ? ROWS3[r][3] : CIRC[circ].f(a, b);
-    var nd   = (stage === 4) ? 0 : diffRows(circ);
+    var now  = (stage === 4) ? ROWS3[r][3] : CIRC[cmp].f(a, b);
+    var nd   = (stage === 4) ? 0 : diffRows(cmp);
     var bad  = (stage !== 4) && (now !== goal);
+    var seen = 4;
+    if(stage === 2){
+      seen = fill() ? (r + 1) : 4;
+      nd = 0;
+      for(var i = 0; i < seen; i++){
+        if(CIRC.stair.f(ROWS[i][0], ROWS[i][1]) !== CIRC.or.f(ROWS[i][0], ROWS[i][1])) nd++;
+      }
+      bad = nd > 0;
+    }
 
     el.cbox.className = 'canvas-box ' + (bad ? 'warn' : 'ok');
     el.banner.className = 'banner ' + (bad ? 'warn' : 'ok');
@@ -2866,26 +3114,19 @@ main.page h2{font-size:28px !important}
       el.banner.innerHTML = '✓ 階段スイッチと食い違う行を数えます'
         + '<small>OR とは 1 行、AND とは 3 行です。'
         + '3 行も違えば途中で気づきますが、1 行だけだと最後まで埋めないと分かりません。</small>';
-    } else if(bad){
-      el.banner.innerHTML = '⚠ ' + CIRC[circ].lab + 'では、この行が食い違います'
-        + '<small>A が ' + a + '、B が ' + b + ' のとき、階段スイッチのランプは ' + goal
-        + ' ですが、' + CIRC[circ].lab + ' では ' + now + ' になります。'
-        + '4 行のうち食い違うのは ' + nd + ' 行です。</small>';
     } else if(stage === 2){
-      var seen = fill() ? (r + 1) : 4;
-      var d2 = 0;
-      for(var i = 0; i < seen; i++){
-        if(CIRC.stair.f(ROWS[i][0], ROWS[i][1]) !== CIRC.or.f(ROWS[i][0], ROWS[i][1])) d2++;
-      }
-      el.banner.innerHTML = d2
-        ? '⚠ ' + seen + ' 行目まで見て、食い違いが ' + d2 + ' 行出ました'
+      el.banner.innerHTML = nd
+        ? '⚠ ' + seen + ' 行目まで見て、食い違いが ' + nd + ' 行出ました'
           + '<small>両方押した行です。OR は両方 1 でも 1 になりますが、'
           + '階段スイッチは両方押すと消灯します。</small>'
         : '✓ ' + seen + ' 行目まで、2 つの表は同じです'
           + '<small>ここでやめると、OR と同じだと思ったまま先へ進みます。'
           + '最後の行まで送ってみてください。</small>';
-      el.banner.className = 'banner ' + (d2 ? 'warn' : 'ok');
-      el.cbox.className = 'canvas-box ' + (d2 ? 'warn' : 'ok');
+    } else if(bad){
+      el.banner.innerHTML = '⚠ ' + CIRC[circ].lab + 'では、この行が食い違います'
+        + '<small>A が ' + a + '、B が ' + b + ' のとき、階段スイッチのランプは ' + goal
+        + ' ですが、' + CIRC[circ].lab + ' では ' + now + ' になります。'
+        + '4 行のうち食い違うのは ' + nd + ' 行です。</small>';
     } else {
       el.banner.innerHTML = '✓ ' + (r + 1) + ' 行目、ランプは ' + now + ' です'
         + '<small>A が ' + a + '、B が ' + b + '。'
@@ -2894,12 +3135,32 @@ main.page h2{font-size:28px !important}
           : 'この行は階段スイッチと同じ値になります。') + '</small>';
     }
 
-    el.roIn.textContent = (stage === 4)
-      ? ('A ' + a + ' ・ B ' + b + ' ・ C ' + ROWS3[r][2])
-      : ('A ' + a + ' ・ B ' + b);
-    el.roGoal.textContent = String(goal);
-    el.roNow.textContent = String(now);
-    el.roDiff.textContent = (stage === 4) ? '—' : String(nd);
+    /* ★ 段階 4 は入力が 3 つで、階段／OR／AND を見比べる場面ではない。
+       値だけ入れ替えてラベルを据え置くと、名前と中身が食い違う
+       （「階段スイッチ 0」と「選んだ回路 0」が同じ数で並び、「食い違う行」は — のまま）。
+       指標は名前ごと持ち替える。 */
+    if(stage === 4){
+      var c3 = ROWS3[r][2], cnt = a + b + c3;
+      /* ★ 連続空白は HTML で 1 つに潰れる（「A0B0C1」と詰まって読めない）。 */
+      el.roIn.textContent = 'A ' + a + '・B ' + b + '・C ' + c3;
+      el.labGoal.textContent = '押されている数';
+      el.roGoal.textContent = String(cnt);
+      el.labNow.textContent = '電灯 X';
+      el.roNow.textContent = String(ROWS3[r][3]);
+      el.labDiff.textContent = 'X が 1 の行';
+      el.roDiff.textContent = '4';
+    } else {
+      /* 段階 2 は相手が OR に決まっていて、数えるのは確かめた行まで。名前ごと持ち替える。
+         「確かめた行だけ表に書く」を切ると 4 行すべてで数えるので、名前も替える。 */
+      el.roIn.textContent = 'A ' + a + ' ・ B ' + b;
+      el.labGoal.textContent = '階段スイッチ';
+      el.roGoal.textContent = String(goal);
+      el.labNow.textContent = (stage === 2) ? 'OR' : '選んだ回路';
+      el.roNow.textContent = String(now);
+      el.labDiff.textContent = (stage !== 2) ? '食い違う行'
+        : (fill() ? 'ここまでの食い違い' : '4 行の食い違い');
+      el.roDiff.textContent = String(nd);
+    }
 
     el.cap.innerHTML = ['',
       '回路を替えて、同じ 4 行を通してみてください。食い違う行が赤くなります。',
@@ -2921,9 +3182,9 @@ main.page h2{font-size:28px !important}
       var key = b2.dataset.in;
       var on = (key === 'c') ? (stage === 4 && ROWS3[r][2] === 1)
         : (key === 'a' ? a === 1 : b === 1);
+      /* ★ ラベルは動かさない（名前が動くと検査がボタンを同定できない）。 */
       b2.classList.toggle('active', on);
       b2.style.display = (key === 'c' && stage !== 4) ? 'none' : '';
-      b2.textContent = key.toUpperCase() + ' ' + (on ? 1 : 0);
     });
   }
 
@@ -3025,7 +3286,7 @@ main.page h2{font-size:28px !important}
         + '</div>'
         + window.FW('階段スイッチと OR の表を上下に並べ、確かめた行まで色をつけて、4 行目で初めて食い違うことを示した図')
         + '<div class="hk-num">3 行目まで見ると食い違いは 0 行。4 行目まで見ると 1 行です。'
-        + 'AND なら 1 行目から食い違うので、すぐに分かります。</div>'
+        + 'AND なら 2 行目から食い違うので、すぐに分かります。</div>'
         + '<div class="hk-key">' + window.BULB
         + '<div>途中まで合っていることは、<b>合っている証拠になりません</b>。最後の行まで埋めます。</div></div>',
       fig:function(cv2, B2){
@@ -3146,14 +3407,14 @@ main.page h2{font-size:28px !important}
       fig:function(cv2, B2){
         var root = cv2.closest('.hk-card'), upto = 1;
         function paint(){
-          var d = B2.setupMini(cv2, 0.62, 220), c = d.c, Wd = d.w, Hd = d.h;
+          var d = B2.setupMini(cv2, 0.80, 292), c = d.c, Wd = d.w, Hd = d.h;
           c.clearRect(0, 0, Wd, Hd);
           c.fillStyle = B2.DEEP; c.font = '800 ' + B2.fs(12.5) + 'px ' + B2.font;
           c.textAlign = 'center';
           c.fillText(['', 'A の列：4 行ずつ', 'B の列：2 行ずつ', 'C の列：1 行ずつ'][upto],
             Wd / 2, 20);
           var tw = Math.min(Wd - 40, 200), tx = (Wd - tw) / 2, ty = 32;
-          var hh = 18, rh = Math.min(20, (Hd - ty - 34) / 8), cw = tw / 3;
+          var hh = 20, rh = Math.min(27, (Hd - ty - 36) / 8), cw = tw / 3;
           c.fillStyle = B2.TINT; c.fillRect(tx, ty, tw, hh);
           c.fillStyle = B2.DEEP; c.font = '800 ' + B2.fs(11) + 'px ' + B2.font;
           ['A', 'B', 'C'].forEach(function(t, j){
@@ -3164,8 +3425,10 @@ main.page h2{font-size:28px !important}
             var yy = ty + hh + rh * i;
             for(var j = 0; j < 3; j++){
               var shown = (j < upto);
-              if(shown && j === upto - 1){
-                c.fillStyle = q[j] ? B2.TINT : B2.SUBTLE;
+              /* ★ 淡い色どうし（TINT と SUBTLE）では 0 と 1 の帯が見分けられず、
+                 「半分ずつに割る」という図の趣旨が出ない。1 の側だけ塗る。 */
+              if(shown && j === upto - 1 && q[j]){
+                c.fillStyle = B2.HIT;
                 c.fillRect(tx + cw * j + 2, yy + 1, cw - 4, rh - 2);
               }
               c.font = '800 ' + B2.fs(11) + 'px ' + B2.font;
@@ -3210,13 +3473,13 @@ main.page h2{font-size:28px !important}
         function paint(){
           var r = sl ? (+sl.value - 1) : 2;
           var q = ROWS3[r];
-          var d = B2.setupMini(cv2, 0.56, 206), c = d.c, Wd = d.w, Hd = d.h;
+          var d = B2.setupMini(cv2, 0.90, 344), c = d.c, Wd = d.w, Hd = d.h;
           c.clearRect(0, 0, Wd, Hd);
           var cnt = q[0] + q[1] + q[2];
           c.fillStyle = q[3] ? B2.OK : B2.INKSOFT;
           c.font = '800 ' + B2.fs(12.5) + 'px ' + B2.font; c.textAlign = 'center';
           c.fillText('押されているのは ' + cnt + ' 個　電灯は ' + q[3], Wd / 2, 20);
-          var sy = 46, sx = Math.max(28, Wd / 2 - 96);
+          var sy = 52, sx = Math.max(28, Wd / 2 - 108);
           ['A', 'B', 'C'].forEach(function(nm, j){
             var on = q[j], x = sx + j * 54;
             c.strokeStyle = on ? B2.OK : B2.INKSOFT; c.lineWidth = 3;
@@ -3235,8 +3498,11 @@ main.page h2{font-size:28px !important}
           c.font = '800 ' + B2.fs(11) + 'px ' + B2.font;
           c.fillText(String(q[3]), lx, sy + 4);
 
-          var tw = Math.min(Wd - 40, 208), tx = (Wd - tw) / 2, ty = 78;
-          var hh = 17, rh = Math.min(15, (Hd - ty - 28) / 8), cw = tw / 4;
+          /* ★ 絵と表を縦に分ける。前は表の開始が 78px で、スイッチの列とランプが
+             表の X 列へ食い込んでいた。 */
+          var tw = Math.min(Wd - 40, 220), tx = (Wd - tw) / 2, ty = 116;
+          /* ★ 下の注記のぶんを引かずに行の高さを出すと、8 行目が注記に重なる。 */
+          var hh = 20, rh = Math.min(24, (Hd - ty - 46) / 8), cw = tw / 4;
           c.fillStyle = B2.TINT; c.fillRect(tx, ty, tw, hh);
           c.fillStyle = B2.DEEP; c.font = '800 ' + B2.fs(11) + 'px ' + B2.font;
           ['A', 'B', 'C', 'X'].forEach(function(t, j){
@@ -3252,7 +3518,7 @@ main.page h2{font-size:28px !important}
             });
           });
           c.fillStyle = B2.INKSOFT; c.font = '700 ' + B2.fs(11) + 'px ' + B2.font;
-          c.fillText('押された数が 0 個か 2 個の行で点きます', Wd / 2, Hd - 9);
+          c.fillText('押された数が 0 個か 2 個の行で点きます', Wd / 2, Hd - 10);
         }
         if(sl) sl.addEventListener('input', paint);
         paint();

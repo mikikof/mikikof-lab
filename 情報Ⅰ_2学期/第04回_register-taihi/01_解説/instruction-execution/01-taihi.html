@@ -1062,6 +1062,11 @@ main.page h1, main.page h2{text-wrap:balance}
    body の見出しに文節境界の ZWSP を入れてあるので、keep-all でそこだけを折り位置にする。
    overflow-wrap:anywhere は最後の逃げ道（ZWSP が無い見出しでも版面から溢れない）。 */
 main.page h1{word-break:keep-all; overflow-wrap:anywhere}
+/* ★ リードも同じ扱いにする。ただし**文節の区切りを入れたリードだけ**。
+   区切りの無い文に keep-all を当てると既定の折り方には戻らず、行が詰まらないうえに
+   「探します／。」と句点が行頭へ来たり、「4／行」と数と単位が泣き別れたりする。
+   .bunsetsu は build_series.py が付ける（本文に ZWSP があるとき）。 */
+main.page .lead.bunsetsu{word-break:keep-all; overflow-wrap:anywhere}
 @media(min-width:1280px) and (max-width:1599px){
   main.page h1{font-size:34px}
 }
@@ -1504,7 +1509,16 @@ main.page p{font-weight:500}
   /* ★ 固定高と overflow:hidden にしていたため、「くわしく読む」を開いても
      伸びる先が無くスクロールできなかった。min-height にすれば、
      閉じているときは 1 画面ぴったり、開いたときはページが伸びて読める。 */
-  body:not(.present){overflow:auto}
+  /* ★ 横は**窓の右端**で切る。右上の飾りの円（main.page::after・right:-180px）がカードの
+     右へ出て、窓を横に送れるようにしていた（1280〜1540px で 179px、1600px で 139px）。
+     カードの側で切ると、カードが窓より狭い幅（1541px〜）で円がカードの右端でまっすぐ
+     途切れ、角丸も角ばって見える。body で切れば、円は窓の端まで丸いまま残る。
+     clip は送り先を作らないので、プログラムからも横へは動かない。 */
+  html{overflow-x:hidden}
+  body:not(.present){overflow-x:clip; overflow-y:visible}
+  /* 送りを止めるのは html の役。body の overflow はもう窓へ伝わらないので、
+     モーダルと説明モードが body に書く hidden を、ここで html へ引き継ぐ。 */
+  html:has(> body.present), html:has(> body[style*="overflow: hidden"]){overflow:hidden}
   body:not(.present) .page:has(> .figbox){
     display:flex !important; flex-direction:column;
     min-height:calc(100vh - 20px); margin:10px auto; max-width:1520px;
@@ -1521,7 +1535,13 @@ main.page p{font-weight:500}
 
   /* --- ② 図枠：名前付きの領域で置く（行番号に依存しない） --- */
   body:not(.present) .page > .figbox{
-    flex:1 1 auto; min-height:0; margin:0; position:relative;
+    /* ★ position は !important で戻す。上の `.page:has(> .figbox) > *` が static を
+       !important で当てているので、ここの relative が負けていた。図枠が基準に
+       ならないと、拡大の行（absolute）は頁の右上へ飛び、固定の「ダーク」「説明」の
+       下に隠れる（1280〜1600px で横 59〜84px・縦 25px 重なっていた）。
+       top は §15 の sticky 用の 18px が残っているので auto に戻す。戻さないと
+       relative のずらしとして効き、図枠だけ 18px 下がって指標が下の欄に隠れる。 */
+    flex:1 1 auto; min-height:0; margin:0; position:relative !important; top:auto;
     display:grid;
     grid-template-columns:minmax(0,1fr) 326px;
     grid-template-rows:auto auto minmax(0,1fr) auto;
@@ -1539,9 +1559,12 @@ main.page p{font-weight:500}
   body:not(.present) .figbox > .metrics   {grid-area:mets;  margin:0}
   body:not(.present) .figbox > .legend,
   body:not(.present) .figbox > .cap       {display:none}
+  /* 拡大の行は図枠の右上に置く。段階バーのある頁では、その右端（高さ 56px）に
+     上下 6px ずつ空けて収まる。押せる所は 44px。 */
   body:not(.present) .figbox > .zoomrow{
-    position:absolute; top:-2px; right:0; margin:0; z-index:3}
-  body:not(.present) .figbox > .stagebar{padding-right:100px}
+    position:absolute; top:6px; right:6px; margin:0; z-index:3}
+  body:not(.present) .figbox > .zoomrow .fig-zoom{min-height:44px}
+  body:not(.present) .figbox > .stagebar{padding-right:140px}
 
   /* 中身を画面に合わせて詰める */
   .figbox .stagebar{padding:7px 12px}
@@ -1599,6 +1622,13 @@ html[data-theme="dark"]{
   --navy:#7e8cdd; --navy-deep:#aab4ee; --navy-mid:#6a78cf;
   --navy-tint:#1e2540; --navy-tint-bd:#333c5e;
   --field:#171c26; --field-bd:#2a3140; --ghost:#1a2033;
+  /* ★ 上の :root で --accent と --ok 系を定義し直しているので、ダーク側にも
+     対を置く。片方だけだとライトの藍（#3a4db8）が暗い地の上に残り、
+     判定バナーが青地に青文字で読めなくなる。実際に 4 シリーズ全部でそうなっていた。
+     変数は正しくダークなのに描画された色はライト、という食い違いは
+     「書いた値」ではなく getComputedStyle で測って初めて分かる。 */
+  --accent:#7e8cdd;
+  --ok:#7e8cdd; --ok-bg:#1e2540; --ok-bd:#333c5e; --ok-tint:#171d30;
   --warn:#e0796c; --warn-bg:#2c1a17; --warn-bd:#54302a; --warn-tint:#211613;
   --amber:#d3a154; --amber-tint:#2a2318; --amber-bd:#4a3d23;
   --mk-y:#5d4d18; --mk-p:#5d2338; --mk-b:#20345e;
@@ -1616,9 +1646,11 @@ html[data-theme="dark"]{
   background:linear-gradient(160deg, var(--navy-mid), var(--navy)) !important;
   border-color:var(--navy) !important;
 }
-.banner.ok{background:linear-gradient(180deg, #f3f5fd, var(--ok-bg))}
-.banner.warn{background:linear-gradient(180deg, #fdf3f1, var(--warn-bg))}
-.canvas-box{background:linear-gradient(180deg, #faf8f4, var(--field))}
+/* ★ グラデの上端を直書きすると、下端だけダークに置き換わって
+   「明るい上端＋暗い下端」の帯になる。両端とも変数にする。 */
+.banner.ok{background:linear-gradient(180deg, var(--ok-tint), var(--ok-bg))}
+.banner.warn{background:linear-gradient(180deg, var(--warn-tint), var(--warn-bg))}
+.canvas-box{background:linear-gradient(180deg, var(--subtle), var(--field))}
 .metrics .mcard{box-shadow:0 1px 2px rgba(22,27,34,.04)}
 .figbox #ctlpanel{box-shadow:0 1px 2px rgba(22,27,34,.04), 0 12px 28px rgba(22,27,34,.07)}
 
@@ -1726,6 +1758,26 @@ main.page h2{font-size:28px !important}
 .qcap, .ctl-row label.sl{font-size:16px !important}
 .figbox .metrics .mcard .mlab{font-size:14px !important}
 .figbox .metrics .mcard .mval, .metrics .mcard .mval{font-size:34px !important}
+/* ★ 指標の値は折らない。カードは 1280px でも幅 145px ほどで、「A 0 ・ B 1」が
+   2 行に折れていた。等幅のままで収まらない段だけ、engine.js §8 が data-mfit を付ける。
+     row  … 器の幅を値の長さで分ける。それでも足りなければ、段の全部を同じ級数に詰める
+     list … 本文より小さくなるときは 1 枚 1 行（名前は左、値は右）に組み替える
+   1 枚ずつ詰めると、同じ段に 34・20・17px が並んで値の重みがばらつく。
+   説明モードは別の級数で組むので、ここでは触らない。
+   紙では幅に合わせた手当てが走らないので、画面のときだけ効かせる（紙では折り返す）。 */
+@media screen{
+  body:not(.present) .metrics .mcard .mval{white-space:nowrap}
+  body:not(.present) .metrics[data-mfit] .mcard .mval{font-size:var(--mfit) !important}
+  body:not(.present) .metrics[data-mfit="row"]{
+    grid-template-columns:repeat(var(--mcols),minmax(min-content,1fr))}
+  body:not(.present) .metrics[data-mfit] .mlab{white-space:nowrap}
+  body:not(.present) .metrics[data-mfit="list"]{grid-template-columns:minmax(0,1fr)}
+  body:not(.present) .metrics[data-mfit="list"] .mcard{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px}
+  body:not(.present) .metrics[data-mfit="list"] .mlab{margin:0; flex:none}
+  body:not(.present) .metrics[data-mfit="list"] .mval{flex:none}
+  body:not(.present) .metrics[data-mwrap] .mcard .mval{white-space:normal; flex:0 1 auto}
+}
 .figbox #ctlpanel .ctl-row .sl-out, .ctl-row .sl-out{font-size:26px !important}
 .badge{font-size:13.5px !important}
 
@@ -2499,6 +2551,99 @@ main.page h2{font-size:28px !important}
   });
 })();
 
+/* ===== 8. 指標の値を 1 行に収める ========================================
+   指標の値（.mval）は 34px。広い画面でも指標は図の下に 4〜5 枚並ぶので、
+   等幅だと 1 枚の幅は 145px ほどしかなく、「A 0 ・ B 1」「WRITE (13),A」が 2 行に
+   折れていた。CSS で折らないようにし、等幅で収まらない段だけ、段ごと手当てする。
+     ① row  … 器の幅を値の長さで分ける。足りなければ段の全部を同じ級数に詰める
+     ② list … ①で本文の級数を下回るなら、1 枚 1 行（名前は左、値は右）に組み替える
+     ③ ②でも収まらないときだけ折る（data-mwrap）
+
+   ★ 1 枚ずつ詰めない。同じ段に 34・20・17px が並び、いちばん大事な値が
+     いちばん小さくなることがある。大きさは段でそろえる。
+   ★ 手当ては .metrics の data-mfit（と --mfit・--mcols）に書き、CSS は画面で、かつ
+     body:not(.present) のときだけ読む。説明モードは指標を借りて別の級数で組む。
+   ★ 値は MATERIAL が update のたびに書き換え、カードごと作り直す頁もある。
+     図枠ごとに見張り、中身が変わったらその場で測る（描かれる前に手当てする）。 */
+(function(){
+  function px(v){ return parseFloat(v) || 0; }
+  function clear(m){
+    m.removeAttribute('data-mfit'); m.removeAttribute('data-mwrap');
+    m.style.removeProperty('--mfit'); m.style.removeProperty('--mcols');
+  }
+  function fitOne(m){
+    clear(m);
+    if(document.body.classList.contains('present')) return;
+    var vs = Array.prototype.slice.call(m.querySelectorAll('.mval'))
+      .filter(function(v){ return v.clientWidth > 0; });
+    if(!vs.length) return;
+    function over(v){ return v.scrollWidth > v.clientWidth; }
+    if(!vs.some(over)) return;                       /* 等幅で収まる段は触らない */
+
+    var base  = px(getComputedStyle(vs[0]).fontSize) || 34;
+    var floor = Math.min(base, px(getComputedStyle(document.body).fontSize) || 18);
+    /* いま見えている列の数。auto-fit が畳んだ列は 0px で返るので数えない */
+    var cols  = getComputedStyle(m).gridTemplateColumns.split(' ')
+      .filter(function(t){ return px(t) > 0; }).length || 1;
+    m.style.setProperty('--mcols', String(cols));
+
+    /* 収まるいちばん大きい級数を 0.5px 刻みの二分で探す（1 段ずつ下げると、
+       つまみを動かすたびに版面を 30 回近く測り直す）。 */
+    function tryMode(mode, fits){
+      function ok(f){ m.style.setProperty('--mfit', f + 'px'); return fits(); }
+      m.setAttribute('data-mfit', mode);
+      if(ok(base)) return true;
+      if(!ok(floor)) return false;
+      var lo = Math.ceil(floor * 2), hi = Math.floor(base * 2);   /* lo は収まる・hi は収まらない */
+      while(hi - lo > 1){
+        var mid = (lo + hi) >> 1;
+        if(ok(mid / 2)) lo = mid; else hi = mid;
+      }
+      return ok(lo / 2);
+    }
+    if(tryMode('row', function(){ return m.scrollWidth <= m.clientWidth && !vs.some(over); })) return;
+    if(tryMode('list', function(){
+      return !vs.some(function(v){
+        var c = v.closest('.mcard') || v.parentNode;
+        return over(v) || c.scrollWidth > c.clientWidth;
+      });
+    })) return;
+    m.setAttribute('data-mwrap', '');
+  }
+  function fitIn(root){
+    Array.prototype.forEach.call(root.querySelectorAll('.metrics'), fitOne);
+  }
+  function fitAll(){ fitIn(document); }
+  window.MVAL_FIT = fitAll;
+
+  Array.prototype.forEach.call(document.querySelectorAll('.figbox'), function(fb){
+    function touches(m){
+      var t = m.target, n = (t.nodeType === 1) ? t : t.parentNode;
+      if(n && n.closest && n.closest('.metrics')) return true;
+      for(var j = 0; j < m.addedNodes.length; j++){
+        var a = m.addedNodes[j];
+        if(a.nodeType === 1 && (a.matches('.metrics') || a.querySelector('.metrics'))) return true;
+      }
+      return false;
+    }
+    new MutationObserver(function(ms){
+      for(var i = 0; i < ms.length; i++){
+        if(touches(ms[i])){ fitIn(fb); return; }
+      }
+    }).observe(fb, {childList:true, characterData:true, subtree:true});
+  });
+  new MutationObserver(fitAll).observe(document.body,
+    {attributes:true, attributeFilter:['class']});
+  var raf = 0;
+  window.addEventListener('resize', function(){
+    if(raf) return;
+    raf = requestAnimationFrame(function(){ raf = 0; fitAll(); });
+  });
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fitAll);
+  else setTimeout(fitAll, 0);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+})();
+
 </script>
 <script>
 /* ===================== MATERIAL — 同じレジスタに読み込めば、途中結果は消える ==
@@ -2568,7 +2713,8 @@ main.page h2{font-size:28px !important}
     }
     if(cur) lines.push(cur);
     for(var q = 1; q < lines.length; q++){
-      while(lines[q] && '。、」）'.indexOf(lines[q].charAt(0)) >= 0){
+      while(lines[q] && '。、」）'.indexOf(lines[q].charAt(0)) >= 0
+            && ctx.measureText(lines[q - 1] + lines[q].charAt(0)).width <= maxW){
         lines[q - 1] += lines[q].charAt(0);
         lines[q] = lines[q].slice(1);
       }

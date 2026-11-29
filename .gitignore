@@ -33,3 +33,6 @@ lectures/_source/**/本文PDF*/
 **/学習ノート*/
 **/高校情*
 *.pdf
+
+# Python のキャッシュ
+**/__pycache__/

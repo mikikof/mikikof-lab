@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>mikikof-lab — 受験生のための学習ツール集</title>
-<meta name="description" content="受験生のための学習ツール集。ビジュアル・エッセイ、一問一答、各種教材を横断的に公開しています。">
+<title>mikikof.lab｜コラムと情報Ⅰの教材</title>
+<meta name="description" content="法・経済・情報と数学のコラム、情報Ⅰの解説スライド・演習・単語帳を置いています。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -33,6 +33,10 @@
   --tool-quiz: #1f6148;
   --tool-flashcards: #4338ca;
   --tool-python: #1f6db0;
+  --tool-turtle: #5f7a1a;
+  --tool-joho1: #17675c;       /* 情報Ⅰの一覧（joho1/） */
+  --tool-joho1-pale: #e8f1ee;
+  --tool-joho1-line: #c3dbd3;
   --tool-coming: #8594ae;
 
   --f-jp-display: 'Zen Old Mincho', 'Noto Serif JP', serif;
@@ -132,6 +136,50 @@ a { color: inherit; text-decoration: none; }
   border-bottom: 2px solid var(--accent-pale);
 }
 
+/* 情報Ⅰの一覧への入口（スマホで最初の画面に入るよう、リードの直下に置く） */
+.hero-entry {
+  margin-top: 2.25rem;
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 1.25rem;
+  padding: 0.85rem 1.25rem 0.85rem 1.4rem;
+  min-height: 48px;
+  background: var(--tool-joho1-pale);
+  border: 1px solid var(--tool-joho1-line);
+  border-radius: 10px;
+  text-align: left;
+  color: var(--ink);
+  transition: border-color 0.3s var(--ease);
+}
+.hero-entry:hover,
+.hero-entry:focus-visible { border-color: var(--tool-joho1); }
+.hero-entry:focus-visible { outline: 2px solid var(--tool-joho1); outline-offset: 3px; }
+.hero-entry-label {
+  grid-column: 1;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  color: var(--tool-joho1);
+}
+.hero-entry-sub {
+  grid-column: 1;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: #34433f;
+}
+.hero-entry-arrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-family: var(--f-la-body);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--tool-joho1);
+}
+
 /* ============ TOOLS SECTION ============ */
 .tools {
   max-width: 1180px;
@@ -205,7 +253,47 @@ a { color: inherit; text-decoration: none; }
 .tool-card.quiz         { --tool-accent: var(--tool-quiz); }
 .tool-card.flashcards   { --tool-accent: var(--tool-flashcards); }
 .tool-card.python       { --tool-accent: var(--tool-python); }
+.tool-card.turtle       { --tool-accent: var(--tool-turtle); }
+.tool-card.joho1        { --tool-accent: var(--tool-joho1); }
 .tool-card.coming    { --tool-accent: var(--tool-coming); }
+
+/* 一覧のカード（00）: 格子の幅いっぱいに置き、ツールのカードより先に読ませる */
+.tool-card.wide {
+  grid-column: 1 / -1;
+  min-height: auto;
+  background: var(--tool-joho1-pale);
+  border-color: var(--tool-joho1-line);
+}
+.tool-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  column-gap: 3rem;
+  align-items: start;
+}
+.tool-card.wide .tool-en { margin-bottom: 0; }
+.tool-card.wide .tool-desc { margin-bottom: 1.25rem; color: #23302d; }
+.tool-kinds {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.tool-kinds li {
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.6;
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid var(--tool-joho1-line);
+  color: #34433f;
+}
+.tool-kinds li span {
+  font-weight: 700;
+  color: var(--tool-joho1);
+  margin-right: 0.6rem;
+}
 
 .tool-card:hover {
   transform: translateY(-6px);
@@ -340,6 +428,10 @@ a { color: inherit; text-decoration: none; }
   .tools-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .tool-card { padding: 2rem 1.75rem 2.25rem; min-height: auto; }
   .tool-name { font-size: 1.5rem; }
+  .hero-lede { text-wrap: balance; word-break: auto-phrase; }
+  .tool-wide { grid-template-columns: 1fr; }
+  .tool-card.wide .tool-en { margin-bottom: 1.25rem; }
+  .hero-entry { margin-top: 1.75rem; }
 }
 </style>
 </head>
@@ -353,6 +445,11 @@ a { color: inherit; text-decoration: none; }
   <p class="hero-lede">
     コラム、講義用資料などをまとめています。
   </p>
+  <a class="hero-entry" href="joho1/">
+    <span class="hero-entry-label">情報Ⅰの一覧</span>
+    <span class="hero-entry-sub">学習ノート・ベストフィット・Web資料</span>
+    <span class="hero-entry-arrow" aria-hidden="true">→</span>
+  </a>
 </section>
 
 <!-- ==================== TOOLS ==================== -->
@@ -364,6 +461,31 @@ a { color: inherit; text-decoration: none; }
 
   <div class="tools-grid">
 
+    <!-- Tool 0: 情報Ⅰの一覧（joho1/ は joho1/_ops/hub.toml から build_hub.py が組む。番号 01〜07 はそのまま） -->
+    <a href="joho1/" class="tool-card joho1 wide">
+      <div class="tool-meta">
+        <span class="tool-num">00</span>
+        <span class="tool-status live">live</span>
+      </div>
+      <div class="tool-wide">
+        <div>
+          <div class="tool-name">情報Ⅰ</div>
+          <div class="tool-en">Notes, exercises and slides in chapter order</div>
+        </div>
+        <div>
+          <p class="tool-desc">
+            次の三種類の教材を、章と POINT の順にまとめた一覧です。
+          </p>
+          <ul class="tool-kinds">
+            <li><span>学習ノート</span>単元ごとの解説スライド</li>
+            <li><span>ベストフィット</span>採点つきの演習</li>
+            <li><span>Web資料</span>授業で使うスライド</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tool-cta">enter the lab →</div>
+    </a>
+
     <!-- Tool 1: Visual Column -->
     <a href="column/" class="tool-card column">
       <div class="tool-meta">
@@ -371,10 +493,9 @@ a { color: inherit; text-decoration: none; }
         <span class="tool-status live">live</span>
       </div>
       <div class="tool-name">Visual Column</div>
-      <div class="tool-en">Visual column for thinking students</div>
+      <div class="tool-en">Illustrated essays on law, economics and information</div>
       <p class="tool-desc">
-        教科書で分断されている知識を、ひとつの物語として読み解くビジュアル・エッセイ集。
-        世界史・情報・経済・時事まで、横断的に扱います。
+        法・経済・情報・AI などの題材を、図を添えて解説するエッセイ集。
       </p>
       <div class="tool-cta">enter the lab →</div>
     </a>
@@ -388,8 +509,7 @@ a { color: inherit; text-decoration: none; }
       <div class="tool-name">Daisu Column</div>
       <div class="tool-en">Bridging high school and university mathematics</div>
       <p class="tool-desc">
-        受験で出会った題材を、線形代数・解析・微分方程式・微分幾何の道具で読み返す硬派な数学読み物。
-        受験↔大学の橋渡しを五つの章で運びます。
+        受験数学の題材を、線形代数・解析・微分方程式・微分幾何の道具で見直す数学のコラム。
       </p>
       <div class="tool-cta">enter the lab →</div>
     </a>
@@ -403,8 +523,7 @@ a { color: inherit; text-decoration: none; }
       <div class="tool-name">Interactive Lecture Lab</div>
       <div class="tool-en">Interactive HTML slides for the classroom</div>
       <p class="tool-desc">
-        情報Ⅰ等の単元解説を、授業投影と自習復習の両方で使えるスライドサイトに。
-        手を動かしながら理解を深めるインタラクティブ教材です。
+        情報Ⅰの単元ごとの解説スライド。学習ノートの POINT の順に並び、操作して確かめる図を含みます。
       </p>
       <div class="tool-cta">enter the lab →</div>
     </a>
@@ -445,10 +564,10 @@ a { color: inherit; text-decoration: none; }
         <span class="tool-status live">live</span>
       </div>
       <div class="tool-name">Flashcards</div>
-      <div class="tool-en">One-question, one-answer · self-review</div>
+      <div class="tool-en">Term cards · spaced review</div>
       <p class="tool-desc">
-        単語と用語を、一問一答と単語帳の二つの形式で確認できる自習用 Web 教材。
-        進捗は端末に保存されます。
+        情報Ⅰ の POINT 1〜31 の用語を、カード・赤シート・4択・辞書の四つの形で覚える単語帳。
+        覚え具合は端末に保存し、覚えた語は間隔を空けて出し直します。
       </p>
       <div class="tool-cta">enter the lab →</div>
     </a>
@@ -468,9 +587,24 @@ a { color: inherit; text-decoration: none; }
       <div class="tool-cta">enter the lab →</div>
     </a>
 
+    <!-- Tool 8: Turtle Lab（turtle-lab/ は本人の 1 本の写し） -->
+    <a href="turtle-lab/" class="tool-card turtle">
+      <div class="tool-meta">
+        <span class="tool-num">08</span>
+        <span class="tool-status live">live</span>
+      </div>
+      <div class="tool-name">Turtle Lab</div>
+      <div class="tool-en">Run Python turtle programs one line at a time</div>
+      <p class="tool-desc">
+        Python のタートルグラフィックスを 1 行ずつ動かし、引数を変えながらカメの位置・向き・軌跡を確かめる教材。
+      </p>
+      <div class="tool-cta">enter the lab →</div>
+    </a>
+
     <!--
       新しいツールを追加する場合、上記の tool-card をコピーして調整してください。
-      カテゴリクラス: column / daisu-column / lectures / practices / quiz / flashcards / python / coming
+      カテゴリクラス: column / daisu-column / lectures / practices / quiz / flashcards / python / turtle / joho1 / coming
+      幅いっぱいのカード: wide（情報Ⅰの一覧だけ）
       ステータスクラス: live / coming
     -->
 

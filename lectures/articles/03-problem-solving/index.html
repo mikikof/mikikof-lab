@@ -608,6 +608,25 @@ html, body {
   .slide-subtitle { margin-bottom: 14px; }
   .slide { padding: 3vh 5vw; }
 }
+/* joho1-hub:start */
+.j1hub-top { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-left: 10px; flex-shrink: 0; color: #FFFFFF; text-decoration: none; border-radius: 50%; }
+.j1hub-top-c { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22); transition: background-color 0.2s, border-color 0.2s; }
+.j1hub-top svg, .j1hub-menu-ic svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.j1hub-top svg { width: 16px; height: 16px; }
+.j1hub-top:hover .j1hub-top-c { background: rgba(201,169,97,0.25); border-color: #C9A961; }
+.j1hub-top:focus-visible { outline: 2px solid #C9A961; outline-offset: -2px; }
+.j1hub-menu { display: flex; align-items: center; gap: 12px; margin: 14px 22px 0; padding: 10px 14px; min-height: 54px; flex-shrink: 0; background: #EDF2F8; border: 1px solid #D4E1EF; border-radius: 8px; color: #1A2332; text-decoration: none; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; -webkit-font-smoothing: auto; transition: background-color 0.2s, border-color 0.2s; }
+.j1hub-menu:hover { background: #E3EBF5; border-color: #2C5F8D; }
+.j1hub-menu:focus-visible { outline: 2px solid #2C5F8D; outline-offset: 2px; }
+.j1hub-menu-ic { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 8px; background: #FFFFFF; color: #2C5F8D; display: flex; align-items: center; justify-content: center; }
+.j1hub-menu-ic svg { width: 18px; height: 18px; }
+.j1hub-menu-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.4; }
+.j1hub-menu-t { font-size: 14.5px; font-weight: 700; color: #0F2847; }
+.j1hub-menu-s { font-size: 12px; font-weight: 500; color: #3F4A5C; }
+.j1hub-menu-s > span { white-space: nowrap; }
+.j1hub-menu-ar { flex-shrink: 0; font-size: 15px; font-weight: 700; color: #2C5F8D; }
+@media (max-width: 720px) { .j1hub-top { display: none; } }
+/* joho1-hub:end */
 </style>
 </head>
 <body>
@@ -616,6 +635,9 @@ html, body {
   <span class="topbar-title">問題の発見と解決</span>
   <span class="topbar-subtitle">情報Ⅰ | 学習ノート p.6-7 (1章 03)</span>
   <span class="topbar-chapter">CHAPTER · 03</span>
+  <!-- joho1-hub:start -->
+  <a class="j1hub-top" href="../../../joho1/" aria-label="情報Ⅰの一覧へ" title="情報Ⅰの一覧へ"><span class="j1hub-top-c"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></span></a>
+  <!-- joho1-hub:end -->
   <button class="menu-toggle" onclick="openMenu()" title="スライド目次(M)">
     <span class="menu-toggle-icon"><span></span><span></span><span></span></span>
     MENU
@@ -632,6 +654,13 @@ html, body {
     </div>
     <button class="menu-close" onclick="closeMenu()" title="閉じる">✕</button>
   </div>
+  <!-- joho1-hub:start -->
+  <a class="j1hub-menu" href="../../../joho1/">
+    <span class="j1hub-menu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></span>
+    <span class="j1hub-menu-tx"><span class="j1hub-menu-t">情報Ⅰの一覧へ</span><span class="j1hub-menu-s"><span>学習ノート・</span><span>ベストフィット・</span><span>Web資料</span></span></span>
+    <span class="j1hub-menu-ar" aria-hidden="true">→</span>
+  </a>
+  <!-- joho1-hub:end -->
   <button class="menu-reset-btn" onclick="resetAllInteractions()">
     <span class="menu-reset-icon">⟲</span>
     インタラクションを全リセット

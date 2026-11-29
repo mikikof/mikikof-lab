@@ -1,0 +1,506 @@
+# 情報Ⅰ ハブ（joho1/index.html）のデータの正本
+#
+# index.html は build_hub.py がこのファイルから組む生成物。手で直さない。
+#   python-sci _ops/build_hub.py     組む（python-sci は my-company の 3.13 の Python。tomllib が要る）
+#   python-sci _ops/check_hub.py     出荷の門
+#
+# 新しい教材（学習ノート・Web資料・ベストフィット）を出したら [[items]] に 1 行足して組み直す。
+# build_hub.py は lectures/articles/*/・practices/articles/*/・情報Ⅰ_2学期/web資料/*/ を実際に見て、
+# ここに 1 回ずつ載っていなければ止まる（載せ忘れと、消えた教材の行の両方を止める）。
+#
+# 画面に出る文は、ルートの CLAUDE.md「文章トーン」に従う（です・ます体で短く。誇張・標語・対象の冠なし）。
+# 学校名・学年・クラス・人の名前を書かない。原本（学習ノート・ベストフィット）の文を写さない（章名・節名・POINT 名だけ）。
+
+updated = "2026-11-29"
+title   = "情報Ⅰ"
+page_title = "情報Ⅰの一覧｜mikikof.lab"
+lead    = "学習ノート、ベストフィット、Web資料を、章と POINT の順に並べています。"
+
+# --- 種類 ---------------------------------------------------------------------
+# 切り替えのボタンとリードの並びは「学習ノート・ベストフィット・Web資料」（build_hub.py の SEG_ORDER）。
+# 同じ POINT の中のカードの並びは別で、学習ノート → Web資料 → ベストフィット（build_hub.py の KIND_ORDER）。
+[[kinds]]
+key   = "note"
+label = "学習ノート"
+hash  = "note"
+
+[[kinds]]
+key   = "web"
+label = "Web資料"
+hash  = "web"
+
+[[kinds]]
+key   = "bf"
+label = "ベストフィット"
+hash  = "bf"
+
+# --- 章と POINT -----------------------------------------------------------------
+# 章名・POINT の番号と題は、学習ノートの問題 Word の各章の見出しと突き合わせて確かめた。
+# 3〜6章は 情報Ⅰ_2学期/_ops/manifest.toml の anchor_map とも一致する。ベストフィットの章名も同じ名前。
+
+[[chapters]]
+no   = 1
+name = "情報社会と問題解決"
+points = [
+  { no = 1,  title = "情報とメディア" },
+  { no = 2,  title = "情報技術による社会の変化" },
+  { no = 3,  title = "問題の発見と解決" },
+  { no = 4,  title = "知的財産権" },
+  { no = 5,  title = "個人情報" },
+  { no = 6,  title = "情報に関する法規" },
+  { no = 7,  title = "情報セキュリティ" },
+]
+
+[[chapters]]
+no   = 2
+name = "コミュニケーションと情報デザイン"
+points = [
+  { no = 8,  title = "コミュニケーションとメディア" },
+  { no = 9,  title = "情報デザイン" },
+  { no = 10, title = "Webサイトの設計" },
+  { no = 11, title = "アナログとデジタル" },
+  { no = 12, title = "情報のデジタル化" },
+  { no = 13, title = "データの圧縮" },
+]
+
+[[chapters]]
+no   = 3
+name = "コンピュータの仕組み"
+points = [
+  { no = 14, title = "ハードウェアとソフトウェア" },
+  { no = 15, title = "2進数の計算" },
+  { no = 16, title = "論理回路と論理演算" },
+  { no = 17, title = "コンピュータの構成と動作" },
+  { no = 18, title = "コンピュータの性能" },
+]
+
+[[chapters]]
+no   = 4
+name = "プログラミングとシミュレーション"
+points = [
+  { no = 19, title = "アルゴリズムとプログラミング" },
+  { no = 20, title = "プログラミングの基本" },
+  { no = 21, title = "関数" },
+  { no = 22, title = "探索のアルゴリズム" },
+  { no = 23, title = "整列のアルゴリズム" },
+  { no = 24, title = "モデル化とシミュレーション" },
+  { no = 25, title = "確定的モデルのシミュレーション" },
+  { no = 26, title = "確率的モデルのシミュレーション" },
+]
+
+[[chapters]]
+no   = 5
+name = "ネットワークと情報システム"
+points = [
+  { no = 27, title = "ネットワークとプロトコル" },
+  { no = 28, title = "インターネットの仕組み" },
+  { no = 29, title = "Webページの閲覧と電子メールの送受信" },
+  { no = 30, title = "ネットワークセキュリティ" },
+  { no = 31, title = "安全のための情報技術" },
+  { no = 32, title = "情報システム" },
+  { no = 33, title = "情報システムを支えるサービスや技術" },
+  { no = 34, title = "データベース" },
+]
+
+[[chapters]]
+no   = 6
+name = "データの活用"
+points = [
+  { no = 35, title = "データの種類と扱い" },
+  { no = 36, title = "データの収集と整理" },
+  { no = 37, title = "データの分析" },
+]
+
+# --- 教材 -----------------------------------------------------------------------
+# path    … mikikof-lab/ からの道（フォルダ。末尾は /。中に index.html があること）
+# points  … 対応する学習ノートの POINT。章に属すだけの物（思考のステップ）は [] にする
+# label   … ベストフィットの節の札（「3章 09」「3章 思考のステップ4」）
+# title   … 画面に出す題。各頁の題（学習ノートは .topbar-title、ベストフィットは <title> から「| Practice Lab」を除く、
+#            Web資料は <title> の「情報Ⅰ｜」の後ろ）と食い違えば build_hub.py が警告する
+# desc    … 一行の説明（360px 幅のカードで 2 行に収まる長さ。和字 1・英数字 0.55 で数えて 38 以下。素材は lectures/index.html・practices/index.html のカードと、Web資料の meta description）
+# rank    … Web資料だけ。上の棚の並び（1 が最新）
+# parent  … Web資料だけ。まとめた版の下に小さく置く旧い版（parent の道）と、その札 sub_label
+#
+# 学習ノート（lectures）: lec 番号 = POINT 番号（学習ノートの問題 Word の各章の見出しと題で突き合わせた）
+
+[[items]]
+kind = "note"
+path = "lectures/articles/01-information-and-media/"
+chapter = 1
+points = [1]
+title = "情報とメディア"
+desc = "情報の3つの特性と分類、メディアの種類とメディアリテラシーを扱います。"
+
+[[items]]
+kind = "note"
+path = "lectures/articles/02-society-and-it/"
+chapter = 1
+points = [2]
+title = "情報技術による社会の変化"
+desc = "SNS や IoT による社会の変化、AI の3度のブームと生成AI を扱います。"
+
+[[items]]
+kind = "note"
+path = "lectures/articles/03-problem-solving/"
+chapter = 1
+points = [3]
+title = "問題の発見と解決"
+desc = "問題と課題の区別、トレードオフ、PPDAC サイクルを順に扱います。"
+
+[[items]]
+kind = "note"
+path = "lectures/articles/04-intellectual-property/"
+chapter = 1
+points = [4]
+title = "知的財産権"
+desc = "産業財産権の4種、著作権の権利と例外規定、CC ライセンスを扱います。"
+
+[[items]]
+kind = "note"
+path = "lectures/articles/05-personal-information/"
+chapter = 1
+points = [5]
+title = "個人情報"
+desc = "個人情報と要配慮個人情報の区別、匿名加工と仮名加工、肖像権を扱います。"
+
+[[items]]
+kind = "note"
+path = "lectures/articles/06-information-law/"
+chapter = 1
+points = [6]
+title = "情報に関する法規"
+desc = "不正アクセス禁止法や特定商取引法など、10 の法律を事例で確かめます。"
+
+[[items]]
+kind = "note"
+path = "lectures/articles/07-information-security/"
+chapter = 1
+points = [7]
+title = "情報セキュリティ"
+desc = "機密性・完全性・可用性の3要素、パスワードの管理、マルウェア対策を扱います。"
+
+[[items]]
+kind = "note"
+path = "lectures/articles/08-communication-and-media/"
+chapter = 2
+points = [8]
+title = "コミュニケーションとメディア"
+desc = "コミュニケーションの形態の分類と、To・CC・BCC の使い分けを扱います。"
+
+[[items]]
+kind = "note"
+path = "lectures/articles/09-information-design/"
+chapter = 2
+points = [9]
+title = "情報デザイン"
+desc = "可視化・整理・抽象化と、ユニバーサルデザイン、アクセシビリティを扱います。"
+
+[[items]]
+kind = "note"
+path = "lectures/articles/10-web-pages/"
+chapter = 2
+points = [10]
+title = "Web ページ"
+desc = "HTML と CSS の役割の違い、alt の役割、レスポンシブデザインを扱います。"
+
+[[items]]
+kind = "note"
+path = "lectures/articles/11-analog-and-digital/"
+chapter = 2
+points = [11]
+title = "アナログとデジタル"
+desc = "2進法と16進法、ビットとバイト、進法の変換を扱います。"
+
+[[items]]
+kind = "note"
+path = "lectures/articles/12-digitization/"
+chapter = 2
+points = [12]
+title = "情報のデジタル化"
+desc = "文字は文字コード、音と画像は標本化・量子化・符号化で数の列に置きかえます。"
+
+[[items]]
+kind = "note"
+path = "lectures/articles/13-data-compression/"
+chapter = 2
+points = [13]
+title = "データの圧縮"
+desc = "可逆圧縮と非可逆圧縮、圧縮率、ランレングス圧縮とハフマン符号を扱います。"
+
+[[items]]
+kind = "note"
+path = "lectures/articles/14-hardware-and-software/"
+chapter = 3
+points = [14]
+title = "ハードウェアとソフトウェア"
+desc = "装置の構成とインタフェース、OS とデバイスドライバの役割を扱います。"
+
+[[items]]
+kind = "note"
+path = "lectures/articles/15-binary-arithmetic/"
+chapter = 3
+points = [15]
+title = "2進数の計算"
+desc = "補数を使う引き算、浮動小数点数、丸め誤差と桁あふれ誤差を扱います。"
+
+[[items]]
+kind = "note"
+path = "lectures/articles/16-logic-circuits/"
+chapter = 3
+points = [16]
+title = "論理回路と論理演算"
+desc = "AND・OR・NOT と真理値表、階段スイッチ、半加算回路を扱います。"
+
+[[items]]
+kind = "note"
+path = "lectures/articles/17-computer-architecture/"
+chapter = 3
+points = [17]
+title = "コンピュータの構成と動作"
+desc = "命令の取り出し・解読・実行を1拍ずつ進め、レジスタの値を追います。"
+
+[[items]]
+kind = "note"
+path = "lectures/articles/20-programming-basics/"
+chapter = 4
+points = [20]
+title = "プログラミングの基本"
+desc = "3つの基本構造、range が取る値の範囲、配列と添字を扱います。"
+
+# Web資料（2学期の授業で使った解説。情報Ⅰ_2学期/web資料/。ソース/ と 絵/ は教材ではない）
+# 単体の 17・18 は 17-18 の版より前に作った物。17-18 の版を主に出し、単体は下に小さく置く。
+
+[[items]]
+kind = "web"
+path = "情報Ⅰ_2学期/web資料/27-31-network-review-cryptography/"
+chapter = 5
+points = [27, 28, 29, 30, 31]
+rank = 1
+title = "ネットワークとプロトコルの総復習／暗号と鍵"
+desc = "Web ページが届く経路と各層の役割を確かめ、暗号と署名の鍵を比べます。"
+
+[[items]]
+kind = "web"
+path = "情報Ⅰ_2学期/web資料/30-31-security-encryption/"
+chapter = 5
+points = [30, 31]
+rank = 2
+title = "ネットワークセキュリティと暗号"
+desc = "ネットワークを守る仕組み、誤りの検出、暗号とデジタル署名を扱います。"
+
+[[items]]
+kind = "web"
+path = "情報Ⅰ_2学期/web資料/28-29-dns-packet-web-mail/"
+chapter = 5
+points = [28, 29]
+rank = 3
+title = "Webページとメールが届く仕組み"
+desc = "DNS とパケット交換、Web ページの表示とメールの送受信を扱います。"
+
+[[items]]
+kind = "web"
+path = "情報Ⅰ_2学期/web資料/27-28-network-ip-address/"
+chapter = 5
+points = [27, 28]
+rank = 4
+title = "ネットワークとIPアドレス"
+desc = "ヘッダの付く順と外れる順、IP アドレスのネットワーク部とホスト部を扱います。"
+
+[[items]]
+kind = "web"
+path = "情報Ⅰ_2学期/web資料/17-18-computer-architecture-performance/"
+chapter = 3
+points = [17, 18]
+rank = 5
+title = "コンピュータの構成と性能"
+desc = "命令が動く流れを見たあと、クロック・記憶・キャッシュから性能を考えます。"
+
+[[items]]
+kind = "web"
+path = "情報Ⅰ_2学期/web資料/17-computer-architecture/"
+chapter = 3
+points = [17]
+parent = "情報Ⅰ_2学期/web資料/17-18-computer-architecture-performance/"
+sub_label = "POINT 17 だけの版"
+title = "コンピュータの構成と動作"
+desc = "5つの装置と、取り出し・解読・実行の流れを模型で1命令ずつ確かめます。"
+
+[[items]]
+kind = "web"
+path = "情報Ⅰ_2学期/web資料/18-computer-performance/"
+chapter = 3
+points = [18]
+parent = "情報Ⅰ_2学期/web資料/17-18-computer-architecture-performance/"
+sub_label = "POINT 18 だけの版"
+title = "コンピュータの性能"
+desc = "同じ仕事が終わるまでの時間を、クロック・記憶・キャッシュから考えます。"
+
+# ベストフィット（practices）: 番号は「章-節」。複数の POINT にまたがる節は最初の POINT の所に 1 回だけ置く。
+# 節と POINT の対応は、ベストフィットの各節の見出しと、学習ノートの問題 Word の各章の見出しを突き合わせて確かめた
+# （3〜6章は 情報Ⅰ_2学期/_ops/manifest.toml の anchor_map とも一致する）。
+# 思考のステップは章に属す（POINT の札を付けない）。
+
+[[items]]
+kind = "bf"
+path = "practices/articles/01-01-information-and-media/"
+chapter = 1
+points = [1]
+label = "1章 01"
+title = "情報とメディア"
+desc = "情報の特性とメディアの分類、メディアリテラシーと SNS の影響の問題です。"
+
+[[items]]
+kind = "bf"
+path = "practices/articles/01-02-problem-solving/"
+chapter = 1
+points = [2, 3]
+label = "1章 02"
+title = "情報社会と問題解決"
+desc = "AI と IoT、情報社会の課題、問題解決の手順とトレードオフの問題です。"
+
+[[items]]
+kind = "bf"
+path = "practices/articles/01-03-intellectual-property/"
+chapter = 1
+points = [4]
+label = "1章 03"
+title = "知的財産権の扱い"
+desc = "産業財産権の4種、著作権の中身と例外規定、CC ライセンスの問題です。"
+
+[[items]]
+kind = "bf"
+path = "practices/articles/01-04-security-and-law/"
+chapter = 1
+points = [5, 6, 7]
+label = "1章 04"
+title = "情報セキュリティと法規"
+desc = "個人情報、情報セキュリティの3要素、不正アクセス禁止法などの問題です。"
+
+[[items]]
+kind = "bf"
+path = "practices/articles/01-thinking-step-1/"
+chapter = 1
+points = []
+label = "1章 思考のステップ1"
+title = "パターンロックと経路問題"
+desc = "パターンロックやチェーンメールを題材に、場合の数を数え上げます。"
+
+[[items]]
+kind = "bf"
+path = "practices/articles/02-05-information-design-basics/"
+chapter = 2
+points = [8, 9]
+label = "2章 05"
+title = "情報デザインの基礎"
+desc = "コミュニケーションの分類、可視化と構造化、色の三要素などの問題です。"
+
+[[items]]
+kind = "bf"
+path = "practices/articles/02-06-information-design-applications/"
+chapter = 2
+points = [10]
+label = "2章 06"
+title = "情報デザインの応用"
+desc = "HTML と CSS の役割、主なタグとプロパティ、Web サイトの構造の問題です。"
+
+[[items]]
+kind = "bf"
+path = "practices/articles/02-07-digital-info-representation/"
+chapter = 2
+points = [11, 12, 13]
+label = "2章 07"
+title = "デジタル化された情報とその表し方"
+desc = "進数の変換、音と画像のデジタル化、データ量と圧縮率の計算の問題です。"
+
+[[items]]
+kind = "bf"
+path = "practices/articles/02-thinking-step-2/"
+chapter = 2
+points = []
+label = "2章 思考のステップ2"
+title = "加法混色と減法混色"
+desc = "光の三原色と色の三原色の違いを、目が色を感じる仕組みから推論します。"
+
+[[items]]
+kind = "bf"
+path = "practices/articles/03-08-hardware-and-software/"
+chapter = 3
+points = [14]
+label = "3章 08"
+title = "ハードウェアとソフトウェア"
+desc = "5つの装置とデータの流れ、OS とデバイスドライバ、インタフェースの問題です。"
+
+[[items]]
+kind = "bf"
+path = "practices/articles/03-09-binary-and-logic/"
+chapter = 3
+points = [15, 16]
+label = "3章 09"
+title = "2進数と論理演算"
+desc = "補数を使う減算、浮動小数点数、演算誤差、論理回路と真理値表の問題です。"
+
+[[items]]
+kind = "bf"
+path = "practices/articles/03-10-computer-architecture/"
+chapter = 3
+points = [17, 18]
+label = "3章 10"
+title = "コンピュータの構成と動作"
+desc = "命令を実行する流れと、クロック周波数から処理能力を求める計算の問題です。"
+
+[[items]]
+kind = "bf"
+path = "practices/articles/03-thinking-step-4/"
+chapter = 3
+points = []
+label = "3章 思考のステップ4"
+title = "真理値表"
+desc = "3路スイッチを題材に、0 と 1 の組合せを漏れなく並べて真理値表を作ります。"
+
+[[items]]
+kind = "bf"
+path = "practices/articles/04-12-programming/"
+chapter = 4
+points = [20, 21]
+label = "4章 12"
+title = "プログラミング"
+desc = "3つの基本構造、range の範囲、配列の添字、関数の引数と戻り値の問題です。"
+
+# --- 2学期の授業の回 ------------------------------------------------------------
+# 回の台帳（情報Ⅰ_2学期/_ops/kai/NN-<slug>.toml）をそのまま読む。ここには写さない。
+# 画面の題は theme の「―」の後ろ、説明は前。POINT は anchor（kind = "lec"）の id。
+# リンク先は 情報Ⅰ_2学期/第NN回_<slug>/（無ければ build_hub.py が止まる）。
+[kai]
+dir = "情報Ⅰ_2学期/_ops/kai"
+hub = "情報Ⅰ_2学期/"
+
+# --- 単語帳 -------------------------------------------------------------------
+# 上の「続きから」の下に置く入口と、「ほかの道具」の先頭の 1 行。どちらも build_hub.py が組む。
+# 語の数と POINT の範囲は terms（単語帳の語の正本）から数える。ここに数を書かない。
+[tango]
+path  = "flashcards/"
+terms = "flashcards/_ops/terms.json"
+title = "単語帳"
+desc  = "用語をカード・赤シート・4択・辞書で覚えます。"
+
+# --- ほかの道具 -----------------------------------------------------------------
+# プログラミング実験室は別の公開リポ（mikikof/programming-lab）。中の各回の頁に解答 PDF へのリンクがある。
+[[tools]]
+title = "解説ツール"
+url   = "https://mikikof.github.io/joho-explainer/"
+desc  = "授業の解説で動かした図を、単元ごとに開けます。"
+
+[[tools]]
+title = "スピードテスト"
+url   = "https://mikikof.github.io/joho-quiz/"
+desc  = "速さと正答率で、授業の内容を復習します。"
+
+[[tools]]
+title = "プログラミング実験室"
+url   = "https://mikikof.github.io/programming-lab/"
+desc  = "擬似言語のプログラムを、予想してから 1 行ずつ動かします。"
+
+[[tools]]
+title = "Turtle Lab"
+url   = "turtle-lab/"
+desc  = "Python のタートルを 1 行ずつ動かし、位置と向きを確かめます。"

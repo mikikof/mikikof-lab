@@ -1,0 +1,1376 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f3">
+<title>Turtle Lab｜タートルの実験室</title>
+<meta name="description" content="Pythonのタートルグラフィックスを1行ずつ実行。引数を変えながら、カメの位置・向き・軌跡を観察する実験室です。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgY29sb3I9IiNkZGYyYWQiPjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSIjMTczZDJmIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCA0KSByb3RhdGUoLTI1IDE2IDE2KSI+PGcgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBmaWxsPSJjdXJyZW50Q29sb3IiIGQ9Im01LjUgMTYtMyAxIDMgLjhNOC44IDEwIDcuMyA2LjhsMi0xLjIgMy4xIDNNOC44IDIybC0xLjUgMy4yIDIgMS4yIDMuMS0zTTE4LjkgOWwyLTMuMSAyIDEuMS0xLjQgNE0xOC45IDIzbDIgMy4xIDItMS4xLTEuNC00TTIxLjUgMTMuMWM0LjMtMy40IDguOC0xLjggOC44IDIuOXMtNC41IDYuMy04LjggMi45Ii8+PHBhdGggZmlsbD0ibm9uZSIgZD0iTTI0IDE2YzAgNS4xLTQuMiA4LjItOS41IDguMlM1IDIxLjEgNSAxNnM0LjItOC4yIDkuNS04LjJTMjQgMTAuOSAyNCAxNloiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMiIgZD0ibTExIDEyLjUgNS41LTEuMSAzLjQgNC40LTMuMiA0LjUtNS44LS44TDguOSAxNlptNS41LTEuMSAxLTMuMW0yLjQgNy41IDQuMS4ybS03LjMgNC4zIDEuNCAzLjNtLTcuMi00LjEtMi41IDIuM20yLjYtOS4zLTIuNy0yLjIiLz48L2c+PC9nPjwvc3ZnPg==">
+<style>
+:root{color-scheme:light;--bg:#f7f8f3;--card:#fffefa;--ink:#192c25;--muted:#58685e;--rule:#d4dbd1;--forest:#155d42;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--ui:Inter,"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;font:16px/1.55 var(--ui);color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body{margin:0;min-width:290px}button,input,select{font:inherit}button,a,select,input{touch-action:manipulation}button{cursor:pointer;color:inherit}button{border:0;background:transparent}button:disabled{cursor:default;opacity:.38}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #aa8220;outline-offset:3px}a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}.icon{width:19px;height:19px;display:inline-block;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.symbols{position:absolute;height:0;width:0;overflow:hidden;pointer-events:none}.shell{max-width:1488px;width:calc(100% - clamp(48px,8vw,124px));margin-inline:auto}.masthead{border-bottom:1px solid var(--rule);background:#fdfef9}.mast-inner{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:inline-flex;align-items:center;gap:10px;font-size:1.39rem;font-weight:760;letter-spacing:-1.4px;white-space:nowrap}.brand-icon{width:35px;height:35px;display:grid;place-items:center;color:#dcf3a8;background:#173d2f;border-radius:10px}.brand-icon svg{width:27px;height:27px;transform:rotate(-28deg)}nav{display:flex;align-items:center;gap:8px}nav button,nav a{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:.88rem;font-weight:600;color:var(--muted);padding:7px 12px;border-radius:7px;white-space:nowrap}nav .nav-active{color:#20503a;background:#e7eee2}nav button:hover,nav a:hover{background:#edf1e9}.intro{display:flex;align-items:center;justify-content:space-between;position:relative;padding:29px 0 24px;overflow:hidden}.subject{display:flex;align-items:center;gap:9px;font:700 .73rem/1.2 var(--mono);letter-spacing:.11em;color:#3f654f}.subject span{height:2px;width:24px;background:#4e8061}.intro h1{font-size:clamp(2.05rem,3.05vw,3.1rem);line-height:1.35;letter-spacing:-.065em;font-weight:800;margin:6px 0 5px}.title-dot{color:#559164;letter-spacing:0;margin-left:.055em}.intro p{font-size:.98rem;color:var(--muted);letter-spacing:.015em}.intro #plot-emblem{height:108px;width:clamp(180px,27vw,354px);margin:0 1.1% 0 10px;flex:none;overflow:visible}
+.preset-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}.preset{display:flex;gap:13px;align-items:center;text-align:left;padding:11px 13px;border-radius:10px;background:var(--card);border:1px solid var(--rule);min-width:0;position:relative;transition:background .15s,border-color .15s,transform .15s}.preset:hover{border-color:#819786;transform:translateY(-1px)}.preset.selected{border-color:#42785a;background:#edf4e7;box-shadow:inset 0 0 0 .5px #42785a}.preset-thumb{width:46px;height:46px;display:grid;place-items:center;border-radius:8px;flex:none}.preset-thumb svg{width:37px;height:37px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.preset.flower .preset-thumb{color:#347456;background:#d9ead8}.preset.star .preset-thumb{color:#975a25;background:#f4e7c9}.preset.rings .preset-thumb{color:#716094;background:#eee8f6}.preset.walk .preset-thumb{color:#497187;background:#e1ebed}.preset-copy{display:grid;gap:1px;min-width:0}.preset-type{font-size:.75rem;color:#657368;font-weight:550;letter-spacing:.025em}.preset-name{font-weight:730;font-size:1rem;letter-spacing:.015em}.chosen{margin-left:auto;flex:none;width:17px;height:17px;background:#326a4a;color:white;border-radius:50%;display:none;align-items:center;justify-content:center}.chosen svg{width:12px;height:12px;stroke-width:2.3}.selected .chosen{display:inline-flex}
+.workspace-grid{display:grid;grid-template-columns:minmax(0,1.57fr) minmax(0,1fr);align-items:start;gap:18px;margin-top:18px}.primary-column,.inspector-column{min-width:0;display:grid;align-content:start;gap:14px}.studio{border:1px solid var(--rule);background:var(--card);border-radius:12px;overflow:hidden;min-width:0;box-shadow:0 3px 12px #18312204}.studio-head{display:flex;align-items:center;justify-content:space-between;padding:12px 17px;gap:10px;min-height:52px}.section-heading{display:flex;align-items:center;gap:9px}.section-heading h2{font-weight:720;font-size:1.04rem;letter-spacing:.012em}.heading-icon{color:#386249;display:grid;place-items:center}.stage-tools{display:flex;gap:5px}.tool-icon{width:33px;height:33px;display:inline-grid;place-items:center;border:1px solid var(--rule);border-radius:7px;background:var(--card);color:#536458}.tool-icon:hover:not(:disabled),.step-btn:hover{background:#f0f3eb}.tool-icon[aria-pressed=true]{background:#eaf1e4;color:#295b40;border-color:#bbcdb8}.drawing{position:relative;height:clamp(292px,26.8vw,418px);background:#102523;isolation:isolate;overflow:hidden}.drawing>svg{display:block;width:100%;height:100%}.plot-badge,.preview-switch,.zoom-box{position:absolute;z-index:1;color:#d7e7dd;background:rgba(13,32,29,.93);border:1px solid #52675e;border-radius:5px}.plot-badge{display:inline-flex;align-items:center;gap:7px;left:14px;top:13px;padding:3px 8px;font-size:.76rem;pointer-events:none}.plot-badge b{font-weight:560;letter-spacing:.035em}.plot-badge span{border-radius:50%;width:6px;height:6px;background:#c1dbad}.plot-badge[data-mode=run] span{background:#a4f78c}.preview-switch{right:13px;top:13px;padding:4px 8px;display:flex;align-items:center;gap:6px;font-size:.75rem;line-height:1.3}.preview-switch .icon{width:15px;height:15px}.preview-switch[aria-pressed=true]{background:#284438;color:#e8f6d8;border-color:#57755c}.zoom-box{bottom:12px;right:13px;display:flex;align-items:center;height:27px;padding:0 1px}.zoom-box button{display:grid;place-items:center;padding:0 4px;height:23px;color:#dce9de;font:500 .74rem var(--mono);min-width:22px}.zoom-box .icon{width:14px;height:14px}.zoom-box button:disabled{opacity:.4}
+.telemetry{display:grid;grid-template-columns:repeat(4,1fr);background:#eef2e9;border-bottom:1px solid var(--rule);padding:10px 0}.telemetry>div{padding:0 14px;display:flex;align-items:baseline;justify-content:center;gap:8px}.telemetry>div+div{border-left:1px solid #d0dacd}.telemetry span{font-size:.75rem;color:#5d6b5f;white-space:nowrap}.telemetry span .icon{vertical-align:-2px;width:13px;height:13px}.coord{font:600 .83rem var(--mono);color:#4d6654}.telemetry b{font:600 .96rem/1.4 var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums}.transport{padding:15px 17px 10px}.transport-top{display:flex;align-items:center;gap:7px}.primary-btn,.step-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:7px;font-size:.9rem;font-weight:680;height:38px;white-space:nowrap}.primary-btn{background:#1d593e;color:white;padding:0 18px;min-width:92px}.primary-btn:hover{background:#12472f}.primary-btn .icon{width:15px;height:15px}.step-btn{border:1px solid #c6d0c4;background:#fffefa;padding:0 12px}.step-btn .icon{width:15px;height:15px}.transport .tool-icon{height:37px;width:36px}.transport .tool-icon .icon{width:16px;height:16px}.speed{margin-left:auto;display:flex;align-items:center;position:relative;gap:7px;font-size:.8rem;color:#536558}.speed select{appearance:none;color:var(--ink);border:1px solid #cbd3c6;background:#f8faf4;border-radius:6px;font:600 .85rem var(--mono);padding:8px 22px 8px 10px;cursor:pointer}.speed .icon{position:absolute;width:14px;height:14px;right:6px;pointer-events:none}.progress-row{display:flex;align-items:center;gap:10px;margin-top:10px;color:#607063;font-size:.75rem}.progress-row output{font:.75rem var(--mono);white-space:nowrap}.progress-row input{accent-color:#35714d;flex:1;min-width:0;height:20px;margin:0;appearance:none;background:transparent}.progress-row input::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,#49845c 0 var(--fill,0%),#d8ded2 var(--fill,0%) 100%);border-radius:3px}.progress-row input::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:#3c744d;margin-top:-4px}.progress-row input::-moz-range-track{height:3px;background:#d8ded2}.progress-row input::-moz-range-progress{background:#49845c;height:3px}.progress-row input::-moz-range-thumb{background:#3c744d;border:0;width:11px;height:11px}
+.operation{display:flex;align-items:center;gap:12px;background:#edf2e7;border:1px solid #d5dfce;border-radius:10px;padding:12px 16px}.observation-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#466b4b;background:#dce8d6;flex:none}.operation h3{font-size:.86rem;color:#37573d;font-weight:740}.operation p{font-size:.87rem;color:#4d6050;line-height:1.6}.footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);margin:28px auto 0;padding:16px 0 22px;color:#667568;font-size:.78rem}.footer-brand{display:flex;align-items:center;gap:7px;font-size:.88rem;font-weight:650;letter-spacing:-.025em}.footer-brand svg{width:23px;height:23px;transform:rotate(-20deg)}body.zoomed{overflow:hidden}.studio.enlarged{position:fixed;z-index:20;inset:12px;display:flex;flex-direction:column;box-shadow:0 0 0 60px #182a23bb}.studio.enlarged .drawing{flex:1;min-height:0}.studio.enlarged .transport,.studio.enlarged .telemetry,.studio.enlarged .studio-head{flex:none}main{scroll-margin-top:5px}
+@media(min-width:1550px){.drawing{height:405px}.intro{padding-block:32px}}
+@media(max-width:1110px){.shell{width:calc(100% - 48px)}.workspace-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}.telemetry>div{padding:0 7px;gap:5px}.telemetry span{font-size:.72rem}.preset{gap:8px;padding:9px}.preset-thumb{width:40px;height:40px}}
+@media(max-width:840px){.workspace-grid{grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:10px}.shell{width:calc(100% - 30px)}.preset{gap:7px}.preset-copy{gap:0}.preset-name{font-size:.88rem}.chosen{width:13px;height:13px}.telemetry>div{flex-direction:column;gap:1px;align-items:center}.transport{padding-inline:10px}.transport-top{gap:4px}.speed>span{display:none}.primary-btn{min-width:74px;padding:0 10px}.step-btn{padding-inline:7px}.transport .tool-icon{width:30px}}
+@media(max-width:700px){.mast-inner{min-height:54px}.brand{font-size:1.22rem;gap:7px}.brand-icon{width:31px;height:31px}nav{gap:2px}nav .nav-active{display:none}nav button{padding:6px 7px;font-size:.78rem;gap:4px}nav .icon{width:16px;height:16px}.intro{padding:21px 0 16px}.intro h1{font-size:2.05rem}.subject{font-size:.65rem}.intro p{font-size:.88rem}.intro #plot-emblem{display:none}.preset-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.preset{padding:7px 9px}.preset-thumb{width:35px;height:35px;border-radius:6px}.preset-thumb svg{width:28px;height:28px}.preset-type{font-size:.7rem}.preset-name{font-size:.9rem}.workspace-grid{display:flex;flex-direction:column;margin-top:12px;gap:12px}.primary-column,.inspector-column{width:100%;gap:10px}.drawing{height:clamp(260px,63vw,355px)}.studio-head{padding:8px 12px;min-height:44px}.telemetry>div{flex-direction:row;gap:4px}.telemetry{padding:8px 0}.transport{padding:10px 12px 6px}.transport-top{gap:5px}.speed>span{display:inline}.primary-btn{min-width:76px}.progress-row{margin-top:4px}.operation{padding:10px 12px}.footer{margin-top:18px}.studio.enlarged{inset:5px}.zoom-box{right:8px;bottom:7px}}
+@media(max-width:390px){.shell{width:calc(100% - 20px)}.telemetry>div{flex-direction:column}.speed>span{display:none}.step-btn{font-size:.84rem}.intro p{font-size:.8rem}.chosen{margin-left:0}.studio.enlarged .studio-head{padding-block:5px}}
+@media(min-width:840px) and (max-height:740px){.mast-inner{min-height:49px}.intro{padding:13px 0}.intro #plot-emblem{height:83px}.intro h1{font-size:2.2rem;line-height:1.2}.preset{padding-block:6px}.preset-thumb{width:37px;height:37px}.preset-thumb svg{width:31px;height:31px}.workspace-grid{margin-top:12px}.studio-head{min-height:44px;padding-block:6px}.drawing{height:clamp(205px,calc(100dvh - 397px),315px)}.transport{padding-block:9px 5px}.telemetry{padding-block:7px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.pen-legend{position:absolute;left:13px;bottom:12px;display:flex;align-items:center;gap:7px;padding:3px 7px;background:rgba(13,32,29,.92);border-radius:4px;color:#d4e3d7;font-size:.72rem;line-height:1.5}.pen-legend i{width:7px;height:7px;display:inline-block;border-radius:50%;background:var(--swatch)}.swatches{display:flex;align-items:center;gap:4px}.operation h3{overflow-wrap:anywhere}
+
+#badge-code{border-left:1px solid #627c6a;padding-left:7px;font:500 .76rem/1.5 var(--mono);white-space:nowrap;max-width:clamp(80px,24vw,260px);overflow:hidden;text-overflow:ellipsis}#badge-code[hidden]{display:none}
+@media(max-width:700px){#badge-code{max-width:39vw}}
+@media(max-width:340px){.transport-top{gap:3px}.primary-btn{min-width:62px;padding-inline:6px}.step-btn{padding-inline:5px}.transport .tool-icon{width:26px}.transport{padding-inline:6px}}
+
+.mobile-jump{display:none}
+@media(max-width:700px){
+  .preset{display:grid;grid-template-columns:29px minmax(0,1fr);column-gap:7px;padding:8px;min-height:54px}
+  .preset-thumb{width:29px;height:32px}.preset-thumb svg{width:26px;height:26px}
+  .preset-name{font-size:.875rem;line-height:1.55}.chosen{position:absolute;right:5px;top:7px;width:11px;height:11px}.chosen svg{width:9px;height:9px}
+  .mobile-jump{display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:630;padding:3px 9px;color:#305a41;border:1px solid #cbd8c7;border-radius:6px;background:#f4f7ef}
+  .jump-back{justify-self:end;min-height:36px}#params,#studio{scroll-margin-top:7px}.enlarged .mobile-jump{display:none}
+}
+
+</style><style>
+.ti-card {
+  --ti-line: #d6dcd3;
+  --ti-muted: #51685b;
+  --ti-green: #176445;
+  --ti-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  min-width: 0;
+  border: 1px solid var(--ti-line);
+  border-radius: 12px;
+  background: #fffefa;
+  color: #172d25;
+  overflow: hidden;
+}
+.ti-card *, .ti-card *::before, .ti-card *::after { box-sizing: border-box; }
+.ti-header {
+  min-height: 53px;
+  padding: 10px 16px 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ti-heading {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: inherit;
+  font-size: 1.02rem;
+  font-weight: 750;
+  letter-spacing: .015em;
+  line-height: 1.35;
+}
+.ti-mark { display: inline-grid; place-items: center; color: #1e694a; }
+.ti-mark svg { width: 19px; height: 19px; }
+.ti-source .ti-heading { flex-wrap: wrap; gap: 6px 8px; }
+.ti-provenance {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #eef1e9;
+  color: #4b604e;
+  font-size: .73rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.ti-provenance.ti-modified { background: #e0eddd; color: #205e3c; }
+.ti-icon-button, .ti-reset, .ti-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--ti-muted);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .13s ease, color .13s ease;
+}
+.ti-icon-button { width: 32px; height: 32px; border-radius: 6px; }
+.ti-icon-button svg { width: 17px; height: 17px; }
+.ti-copy-group { display: flex; align-items: center; gap: 3px; }
+.ti-copy-status { font-size: .75rem; color: var(--ti-green); }
+.ti-reset {
+  min-height: 32px;
+  padding: 0 3px;
+  border-radius: 4px;
+  gap: 5px;
+  font-size: .8rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.ti-reset svg { width: 14px; height: 14px; }
+.ti-icon-button:focus-visible, .ti-reset:focus-visible, .ti-step:focus-visible, .ti-input:focus-visible {
+  position: relative; z-index: 1; outline: 2px solid #20774f; outline-offset: -2px;
+}
+.ti-lines {
+  list-style: none;
+  margin: 0;
+  padding: 11px 0 13px;
+  background: #f2f5ee;
+  border-top: 1px solid var(--ti-line);
+}
+.ti-line {
+  display: grid;
+  grid-template-columns: 37px minmax(0,1fr);
+  position: relative;
+  padding: 1px 14px 1px 0;
+  color: #283c32;
+  line-height: 1.65;
+  min-width: 0;
+}
+.ti-line-number, .ti-source-text {
+  display: block;
+  font: 500 .85rem/1.65 var(--ti-mono);
+  font-variant-ligatures: none;
+  font-variant-numeric: tabular-nums;
+}
+.ti-line-number {
+  color: #6a796b;
+  text-align: right;
+  padding-right: 10px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.ti-source-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  padding-left: 1ch;
+  text-indent: -1ch;
+  tab-size: 4;
+}
+.ti-source-text span { font-family: inherit; }
+.ti-line.ti-active { background: #d8ead7; }
+.ti-line.ti-active::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #197047;
+  content: "";
+}
+.ti-line.ti-active .ti-line-number { color: #145e3f; font-weight: 750; }
+.ti-keyword { color: #6b408e; font-weight: 650; }
+.ti-string { color: #256641; }
+.ti-fn { color: #215c77; }
+.ti-number { color: #a34e21; }
+.ti-clipboard-fallback { position: fixed; left: -10000px; top: 0; }
+.ti-fields { border-top: 1px solid var(--ti-line); padding: 0 17px; }
+.ti-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  min-height: 55px;
+}
+.ti-row + .ti-row { border-top: 1px solid #e4e8df; }
+.ti-descriptors { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.ti-label { color: #24382d; font-size: .92rem; font-weight: 620; line-height: 1.4; }
+.ti-function {
+  color: var(--ti-muted);
+  font: 500 .75rem/1.25 var(--ti-mono);
+}
+.ti-stepper {
+  display: grid;
+  grid-template-columns: 29px minmax(40px, 1fr) 29px;
+  width: 112px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid #cbd4c9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fcfdf9;
+}
+.ti-step { height: 100%; width: 100%; color: #315a41; }
+.ti-step svg { width: 13px; height: 13px; stroke-width: 2; }
+.ti-step:disabled { color: #9ca99b; cursor: default; background: #f2f4ee; }
+.ti-input {
+  background: #fffefa;
+  border: 0;
+  border-left: 1px solid #e0e5dc;
+  border-right: 1px solid #e0e5dc;
+  border-radius: 0;
+  font: 650 .91rem/1 var(--ti-mono);
+  color: #273a2e;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  min-width: 0;
+  padding: 0 1px;
+  outline-offset: -2px;
+}
+.ti-limit-note {
+  margin: 0;
+  padding: 0 17px 12px;
+  font-size: .79rem;
+  color: var(--ti-muted);
+  line-height: 1.5;
+}
+.ti-limit-note[hidden] { display: none; }
+.ti-trials {
+  margin: 0 17px;
+  padding: 9px 0 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-top: 1px solid #e4e8df;
+}
+.ti-trials[hidden] { display: none; }
+.ti-trials-label { margin-right: 3px; font-size: .8rem; color: var(--ti-muted); font-weight: 600; }
+.ti-trial {
+  border: 1px solid #c9d6c9;
+  border-radius: 20px;
+  color: #335c42;
+  background: #f6f8f2;
+  padding: 4px 9px;
+  cursor: pointer;
+  font-weight: 550;
+  font-family: inherit;
+  font-size: .8rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.ti-trial[aria-pressed="true"] { border-color: #518562; background: #e2efdf; color: #215e37; }
+.ti-trial:focus-visible { outline: 2px solid #20774f; outline-offset: 2px; }
+@media (hover: hover) {
+  .ti-icon-button:hover, .ti-reset:hover, .ti-step:hover:not(:disabled), .ti-trial:hover { color: #185c3e; background: #eaf0e5; }
+}
+@media(max-width:620px) {
+  .ti-stepper { grid-template-columns: 36px minmax(47px, 1fr) 36px; width: 128px; height: 40px; }
+  .ti-input { font-size: 1rem; }
+  .ti-row { min-height: 59px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .ti-card button { transition: none; }
+}
+
+</style>
+<!-- joho1-hub:start -->
+<style>
+.j1hub-bar { box-sizing: border-box; background: #1F3648; border-bottom: 3px double #C9A54E; }
+.j1hub-bar-in { box-sizing: border-box; display: flex; width: calc(100% - clamp(48px, 8vw, 124px)); max-width: 1488px; margin: 0 auto; }
+.j1hub-home { box-sizing: border-box; display: flex; align-items: center; gap: 9px; min-height: 44px; margin-left: -10px; padding: 0 10px; color: #E3C77D; font-family: 'Hiragino Mincho ProN', 'Hiragino Mincho Pro', 'Yu Mincho', YuMincho, 'Noto Serif JP', serif; font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: 0.1em; white-space: nowrap; text-decoration: none; }
+.j1hub-home svg { flex: none; width: 17px; height: 17px; fill: none; stroke: #C9A54E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.j1hub-home:hover { background: #34506A; }
+.j1hub-home:focus-visible { outline: 2px solid #E3C77D; outline-offset: -3px; }
+body.zoomed .j1hub-bar { visibility: hidden; }
+@media (max-width: 1110px) { .j1hub-bar-in { width: calc(100% - 48px); } }
+@media (max-width: 840px) { .j1hub-bar-in { width: calc(100% - 30px); } }
+@media (max-width: 390px) { .j1hub-bar-in { width: calc(100% - 20px); } }
+@media (max-width: 330px) { .j1hub-bar ~ .masthead .mast-inner { gap: 16px; } }
+@media (min-width: 840px) and (max-height: 740px) { .j1hub-bar ~ main .drawing { height: clamp(205px, calc(100dvh - 444px), 315px); } }
+@media print { .j1hub-bar { display: none; } }
+</style>
+<!-- joho1-hub:end -->
+</head>
+<body>
+<!-- joho1-hub:start -->
+<div class="j1hub-bar" role="navigation" aria-label="情報Ⅰの教材"><div class="j1hub-bar-in">
+<a class="j1hub-home" href="../joho1/" aria-label="情報Ⅰの一覧へ"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg><span>情報Ⅰ</span></a>
+</div></div>
+<!-- joho1-hub:end -->
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="turtle" viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path fill="currentColor" d="m5.5 16-3 1 3 .8M8.8 10 7.3 6.8l2-1.2 3.1 3M8.8 22l-1.5 3.2 2 1.2 3.1-3M18.9 9l2-3.1 2 1.1-1.4 4M18.9 23l2 3.1 2-1.1-1.4-4M21.5 13.1c4.3-3.4 8.8-1.8 8.8 2.9s-4.5 6.3-8.8 2.9"/><path fill="none" d="M24 16c0 5.1-4.2 8.2-9.5 8.2S5 21.1 5 16s4.2-8.2 9.5-8.2S24 10.9 24 16Z"/><path fill="none" stroke-width="1.2" d="m11 12.5 5.5-1.1 3.4 4.4-3.2 4.5-5.8-.8L8.9 16Zm5.5-1.1 1-3.1m2.4 7.5 4.1.2m-7.3 4.3 1.4 3.3m-7.2-4.1-2.5 2.3m2.6-9.3-2.7-2.2"/></g></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v14M3 4.5c3.5-1 6.2-.5 9 1.1 2.8-1.6 5.5-2.1 9-1.1V18c-3.5-1-6.2-.5-9 1-2.8-1.5-5.5-2-9-1Z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.5 2.2c-1.2.9-1.8 1.3-1.8 3M12 17h.01"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9 4v16m6-16v16M4 9h16M4 15h16"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></symbol>
+<symbol id="i-minimize" viewBox="0 0 24 24"><path d="M4 8h4V4m8 0v4h4M8 20v-4H4m16 0h-4v4"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><path d="M5 3v17h16M8.5 15l4-5 3 2 4-6"/><circle cx="19.5" cy="6" r="1.2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12s3.1-6 9.2-6 9.2 6 9.2 6-3.1 6-9.2 6-9.2-6-9.2-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor" stroke-linejoin="round"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4.2"/></symbol>
+<symbol id="i-step" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7Zm13 0v14"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m19 5-10 7 10 7ZM6 5v14"/></symbol>
+<symbol id="i-rewind" viewBox="0 0 24 24"><path d="M4 4v5h5M4.8 9a8 8 0 1 1-.4 5"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6Z"/></symbol>
+</defs></svg>
+<header class="masthead"><div class="shell mast-inner"><a class="brand" href="#" aria-label="Turtle Lab ホーム"><span class="brand-icon"><svg aria-hidden="true"><use href="#turtle"/></svg></span><span>Turtle Lab</span></a>
+<nav aria-label="教材ナビゲーション"><a class="nav-active" href="#workspace">シミュレーター</a><button type="button" class="nav-command" data-guide="commands"><svg class="icon"><use href="#i-book"/></svg><span>命令ガイド</span></button><button type="button" data-guide="help"><svg class="icon"><use href="#i-help"/></svg><span>使い方</span></button></nav></div></header>
+<main class="shell" id="workspace">
+<section class="intro"><div><div class="subject"><span></span>PYTHON TURTLE GRAPHICS</div>
+<h1>タートルの実験室<span class="title-dot" aria-hidden="true">.</span></h1><p>コードを1行ずつ動かして、カメが描く軌跡を確かめよう。</p></div><svg id="plot-emblem" viewBox="0 0 330 116" aria-hidden="true"></svg></section>
+<section aria-label="プログラムを選ぶ"><div class="preset-list" id="preset-list"></div></section>
+<div class="workspace-grid"><div class="primary-column">
+<section class="studio" id="studio" aria-labelledby="canvas-title"><div class="studio-head"><div class="section-heading"><span class="heading-icon"><svg class="icon"><use href="#i-board"/></svg></span><h2 id="canvas-title">描画キャンバス</h2></div>
+<div class="stage-tools"><a href="#params" class="mobile-jump">引数へ</a><button id="grid" class="tool-icon" aria-label="グリッド" aria-pressed="true" title="グリッド"><svg class="icon"><use href="#i-grid"/></svg></button><button id="expand" class="tool-icon" aria-label="キャンバスを拡大表示" aria-pressed="false" title="拡大表示"><svg class="icon"><use href="#i-expand"/></svg></button></div></div>
+<div class="drawing"><svg id="stage" aria-label="カメが平面上で描く軌跡" role="img" preserveAspectRatio="xMidYMid meet"></svg>
+<div class="plot-badge" id="plot-badge"><span></span><b id="state-label">プレビュー</b><code id="badge-code" hidden></code></div><button type="button" class="preview-switch" id="preview" aria-pressed="true"><svg class="icon"><use href="#i-eye"/></svg>完成図</button>
+<div class="zoom-box" aria-label="表示倍率"><button type="button" id="minus" aria-label="縮小"><svg class="icon"><use href="#i-minus"/></svg></button><button type="button" id="zoom" title="標準倍率に戻す" aria-label="標準倍率に戻す">100%</button><button type="button" id="plus" aria-label="拡大"><svg class="icon"><use href="#i-plus"/></svg></button></div></div>
+<div class="telemetry"><div><span><i class="coord">X</i> 座標</span><b id="pos-x">0</b></div><div><span><i class="coord">Y</i> 座標</span><b id="pos-y">0</b></div><div><span><svg class="icon"><use href="#i-compass"/></svg> 向き</span><b id="heading">0°</b></div><div><span><i class="coord">i</i> ループ変数</span><b id="iteration">—</b></div></div>
+<div class="transport"><div class="transport-top"><button class="primary-btn" id="play"><svg class="icon"><use href="#i-play"/></svg><span>再生</span></button><button class="step-btn" id="step"><svg class="icon"><use href="#i-step"/></svg>1行進む</button><button class="tool-icon transport-back" id="prev" aria-label="1行戻る" title="1行戻る"><svg class="icon"><use href="#i-prev"/></svg></button><button class="tool-icon" id="restart" aria-label="最初の位置に戻す" title="最初の位置に戻す"><svg class="icon"><use href="#i-rewind"/></svg></button><label class="speed"><span>速度</span><select aria-label="再生速度" id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><svg class="icon"><use href="#i-chevron"/></svg></label></div>
+<div class="progress-row"><label for="progress">実行位置</label><input type="range" id="progress" min="0" max="1" value="0" step="1"><output for="progress" id="progress-text">0 / 0</output></div></div></section>
+<div class="operation" role="status" aria-live="polite"><span class="observation-icon"><svg class="icon"><use href="#i-compass"/></svg></span><div><h3 id="op-title">動きの見どころ</h3><p id="op-desc"></p></div></div>
+</div><aside class="inspector-column" aria-label="コードと引数"><section id="source"></section><section id="params"></section><a href="#studio" class="mobile-jump jump-back">描画キャンバスに戻る</a></aside></div>
+</main>
+<footer class="shell footer"><span class="footer-brand"><svg><use href="#turtle"/></svg>Turtle Lab</span><span>Python タートルグラフィックス</span></footer>
+<script>
+/* The supported programs use Python turtle's standard coordinate system:
+   +x points right, +y points up, and positive turns are counterclockwise. */
+(function () {
+  "use strict";
+
+  const colors = ["orange", "limegreen", "gold", "plum", "tomato"];
+  const presets = [
+    {id: "flower", title: "サークル", kind: "circle", colored: true, defaults: {count: 5, size: 100, angle: 35}},
+    {id: "star", title: "スターかめ", kind: "forward", colored: true, defaults: {count: 5, size: 200, angle: 144}},
+    {id: "rings", title: "円を描く", kind: "circle", colored: false, defaults: {count: 6, size: 80, angle: 60}},
+    {id: "walk", title: "直線を描く", kind: "forward", colored: false, defaults: {count: 5, size: 80, angle: 72}}
+  ];
+
+  const radians = degrees => degrees * Math.PI / 180;
+  const clean = value => Math.abs(value) < 1e-10 ? 0 : value;
+  const heading = value => clean(((value % 360) + 360) % 360);
+
+  function build(selection, parameters) {
+    const preset = typeof selection === "string" ? presets.find(item => item.id === selection) : selection;
+    if (!preset) throw new TypeError("Unknown turtle program");
+    const {count, size, angle} = {...preset.defaults, ...parameters};
+    const maxCount = preset.colored ? colors.length : 36;
+    if (!Number.isInteger(count) || count < 0 || count > maxCount ||
+        !Number.isFinite(size) || size <= 0 || !Number.isFinite(angle) || Math.abs(angle) > 360) {
+      throw new RangeError("Invalid turtle parameters");
+    }
+
+    const lines = [];
+    const lineNumber = {};
+    function addLine(kind, source) {
+      lineNumber[kind] = lines.push(source);
+    }
+
+    addLine("import", "from turtle import *");
+    addLine("shape", 'shape("turtle")');
+    if (preset.colored) addLine("palette", "col = [" + colors.map(name => JSON.stringify(name)).join(", ") + "]");
+    addLine("loop", "for i in range(" + count + "):");
+    if (preset.colored) addLine("color", "    color(col[i])");
+    addLine(preset.kind, "    " + preset.kind + "(" + size + ")");
+    addLine("left", "    left(" + angle + ")");
+    addLine("done", "done()");
+
+    const ops = [];
+    const bounds = {minX: 0, maxX: 0, minY: 0, maxY: 0};
+    let pose = {x: 0, y: 0, h: 0, color: "ink"};
+
+    function append(kind, iteration, duration, end = pose, detail = {}) {
+      ops.push({line: lineNumber[kind], kind, start: pose, end, iteration, duration, ...detail});
+      pose = end;
+    }
+    function include(x, y) {
+      bounds.minX = Math.min(bounds.minX, x);
+      bounds.maxX = Math.max(bounds.maxX, x);
+      bounds.minY = Math.min(bounds.minY, y);
+      bounds.maxY = Math.max(bounds.maxY, y);
+    }
+
+    append("import", null, 220);
+    append("shape", null, 240);
+    if (preset.colored) append("palette", null, 250);
+    for (let i = 0; i < count; i++) {
+      append("loop", i, 230);
+      if (preset.colored) append("color", i, 230, {...pose, color: colors[i]}, {value: colors[i]});
+
+      const direction = radians(pose.h);
+      if (preset.kind === "circle") {
+        // The turtle starts at the circumference, with the center on its left.
+        const center = {x: clean(pose.x - size * Math.sin(direction)), y: clean(pose.y + size * Math.cos(direction))};
+        include(center.x - size, center.y - size);
+        include(center.x + size, center.y + size);
+        append("circle", i, 1600, pose, {value: size, center, radius: size});
+      } else {
+        const end = {...pose, x: clean(pose.x + size * Math.cos(direction)), y: clean(pose.y + size * Math.sin(direction))};
+        include(end.x, end.y);
+        append("forward", i, 760, end, {value: size});
+      }
+      append("left", i, Math.max(200, 270 + Math.abs(angle) * 1.7), {...pose, h: heading(pose.h + angle)}, {value: angle});
+    }
+    // A for-loop visits its header once more to find that range is exhausted.
+    append("loop", null, 230, pose, {loopFinished: true});
+    append("done", null, 180);
+    return {lines, ops, bounds};
+  }
+
+  function sample(op, fraction) {
+    if (fraction <= 0) return {...op.start};
+    if (fraction >= 1) return {...op.end};
+
+    const {start, end} = op;
+    if (op.kind === "circle") {
+      const h = heading(start.h + fraction * 360);
+      const tangent = radians(h);
+      return {
+        x: clean(op.center.x + op.radius * Math.sin(tangent)),
+        y: clean(op.center.y - op.radius * Math.cos(tangent)),
+        h, color: start.color
+      };
+    }
+    if (op.kind === "forward") {
+      return {...start, x: start.x + (end.x - start.x) * fraction, y: start.y + (end.y - start.y) * fraction};
+    }
+    if (op.kind === "left") return {...start, h: heading(start.h + op.value * fraction)};
+    return {...end};
+  }
+
+  const api = {presets, colors, build, sample};
+  globalThis.TurtleEngine = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})();
+
+</script><script>
+/* The drawing layer uses turtle coordinates, with y rising upwards. Rulers,
+   the turtle and the turn indicator stay a constant size in screen pixels. */
+(function () {
+  "use strict";
+
+  const svgNS = "http://www.w3.org/2000/svg";
+  const initialPose = {x: 0, y: 0, h: 0, color: "ink"};
+  const penColor = value => value === "ink" ? "#86e3ab" : value;
+  const rounded = value => Math.round(value * 1000) / 1000;
+  const radians = angle => angle * Math.PI / 180;
+  let nextStageId = 0;
+
+  function node(tag, attributes = {}, parent) {
+    const element = document.createElementNS(svgNS, tag);
+    set(element, attributes);
+    if (parent) parent.append(element);
+    return element;
+  }
+
+  function set(element, attributes) {
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  }
+
+  function label(parent, text, attributes) {
+    const element = node("text", attributes, parent);
+    element.textContent = text;
+    return element;
+  }
+
+  function polyline(parent, d, attributes = {}) {
+    return node("path", {d, fill: "none", ...attributes}, parent);
+  }
+
+  function scaleStep(minimum) {
+    const magnitude = 10 ** Math.floor(Math.log10(minimum));
+    return magnitude * [1, 2, 2.5, 5, 10].find(n => magnitude * n >= minimum);
+  }
+
+  function axisValues(low, high, step) {
+    const values = [];
+    for (let i = Math.ceil(low / step); i <= Math.floor(high / step); i++) values.push(rounded(i * step));
+    return values;
+  }
+
+  function createTurtle(parent) {
+    const group = node("g", {}, parent);
+    // Shadow is offset out of the shell's silhouette, so its contour remains
+    // recognizable over both bright ink and a dark grid.
+    node("ellipse", {cx: -1, cy: 2, rx: 14, ry: 8.6, fill: "#071914", opacity: ".42"}, group);
+    const figure = node("g", {"stroke-linecap": "round", "stroke-linejoin": "round", stroke: "#192f27", "stroke-width": 1.15}, group);
+    node("path", {d: "M-8-4 C-10-6-13-8-15-7 C-15-4-12-2-8-1 M-8 4 C-10 6-13 8-15 7 C-15 4-12 2-8 1", fill: "#9bcf8c"}, figure);
+    node("path", {d: "M2-5 C4-8 6-11 10-11 C11-8 9-3 5-2 M2 5 C4 8 6 11 10 11 C11 8 9 3 5 2", fill: "#b7e99e"}, figure);
+    node("path", {d: "M-9-1 L-15 0 L-9 2 Z", fill: "#a6d392"}, figure);
+    node("path", {d: "M5-3 C9-3 9-5.2 12.7-4.7 C16-4.4 17.5-2.6 18.6-.2 C17.5 2.7 15 4.5 12.2 4.7 C9.8 5 9 3.1 5 3 Z", fill: "#c5eea8"}, figure);
+    node("ellipse", {cx: 14.3, cy: -2.6, rx: .8, ry: .9, fill: "#172821", stroke: "none"}, figure);
+    node("ellipse", {cx: 14.3, cy: 2.6, rx: .8, ry: .9, fill: "#172821", stroke: "none"}, figure);
+    const shell = node("path", {d: "M8.2-.3 C8.2-5.8 3.8-8.6-2.3-8.5 C-8.8-8.5-12.5-4.6-12.3-.2 C-12.3 4.7-8.3 8.4-2.1 8.5 C4 8.5 8.1 5.3 8.2-.3 Z", fill: "#94d38e", stroke: "#192f27", "stroke-width": 1.5}, figure);
+    node("path", {d: "M-7.4-3.0 L-.9-5.7 4.3-2.7 4.5 2.6-.9 5.9-7.2 3 Z", fill: "#569974", stroke: "#315f4b", "stroke-width": .8}, figure);
+    polyline(figure, "M-2-8.1 L-.9-5.7 M7-5.1 L4.3-2.7 M7.2 5.2 L4.5 2.6 M-1.9 8.1 L-.9 5.9 M-10.6 4.9 L-7.2 3 M-10.9-4.6 L-7.4-3 M-7.4-3 L-3.8 0-7.2 3 M-3.8 0 L2.3 0", {stroke: "#3d7458", "stroke-width": .85});
+    return {group, shell};
+  }
+
+  function fullStroke(op) {
+    const start = op.start;
+    if (op.kind === "forward") return 'M' + start.x + ' ' + start.y + 'L' + op.end.x + ' ' + op.end.y;
+    const opposite = {x: 2 * op.center.x - start.x, y: 2 * op.center.y - start.y};
+    const semicircle = 'A' + op.radius + ' ' + op.radius + ' 0 0 1 ';
+    return 'M' + start.x + ' ' + start.y + semicircle + opposite.x + ' ' + opposite.y + semicircle + start.x + ' ' + start.y;
+  }
+
+  function partialStroke(op, fraction, pose) {
+    const move = 'M' + op.start.x + ' ' + op.start.y;
+    const point = pose.x + ' ' + pose.y;
+    if (op.kind === "forward") return move + 'L' + point;
+    return move + 'A' + op.radius + ' ' + op.radius + ' 0 ' + (fraction > .5 ? 1 : 0) + ' 1 ' + point;
+  }
+
+  function mount(svg) {
+    const id = ++nextStageId;
+    const patternId = 'turtle-stage-grid-' + id;
+    svg.replaceChildren();
+    set(svg, {role: "img", "aria-label": "カメの軌跡と現在の向き", preserveAspectRatio: "xMidYMid meet"});
+    svg.style.backgroundColor = "#102523";
+    const defs = node("defs", {}, svg);
+    const dots = node("pattern", {id: patternId, patternUnits: "userSpaceOnUse"}, defs);
+    const dot = node("circle", {r: .8, fill: "#8eb5a3", opacity: .29}, dots);
+    const backdrop = node("rect", {width: "100%", height: "100%", fill: "#102523"}, svg);
+    const gridPattern = node("rect", {width: "100%", height: "100%", fill: 'url(#' + patternId + ')'}, svg);
+    const gridLines = polyline(svg, "", {stroke: "#577e71", "stroke-width": .8, opacity: .33});
+    const axes = node("g", {}, svg);
+    const strokes = node("g", {fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round"}, svg);
+    const origin = node("g", {fill: "none", stroke: "#c0dccb", "stroke-width": 1, opacity: .86}, svg);
+    node("circle", {r: 3.6, fill: "#16332c"}, origin);
+    polyline(origin, "M-6 0H-3.5M3.5 0H6M0-6V-3.5M0 3.5V6");
+    const turn = polyline(svg, "", {stroke: "#dfebb5", "stroke-width": 1.3, "stroke-dasharray": "2 3", "stroke-linecap": "round"});
+    const turtle = createTurtle(svg);
+    const calibration = node("g", {fill: "#aec6b9", "font-family": "ui-monospace,SFMono-Regular,Consolas,monospace", "font-size": 11}, svg);
+
+    let width = Math.max(1, svg.clientWidth || 700);
+    let height = Math.max(1, svg.clientHeight || 350);
+    let model;
+    let currentCount = 0;
+    let currentFraction = 0;
+    let settings = {};
+    let geometry = [];
+    let camera;
+    let lastGrid;
+    let lastZoom;
+
+    function prepareGeometry() {
+      strokes.replaceChildren();
+      geometry = [];
+      model.ops.forEach((op, index) => {
+        if (op.kind !== "circle" && op.kind !== "forward") return;
+        const group = node("g", {stroke: penColor(op.start.color), display: "none"}, strokes);
+        const full = fullStroke(op);
+        const under = polyline(group, full, {"stroke-width": 5.8, opacity: .11, "vector-effect": "non-scaling-stroke"});
+        const ink = polyline(group, full, {"stroke-width": 2.45, "vector-effect": "non-scaling-stroke"});
+        geometry.push({index, op, group, ink, under, full, progress: -1});
+      });
+    }
+
+    function updateCamera() {
+      const bounds = model.bounds;
+      const marginX = width < 420 ? 26 : 39;
+      const marginY = height < 220 ? 22 : 30;
+      const safeWidth = Math.max(1, width - marginX * 2);
+      const safeHeight = Math.max(1, height - marginY * 2);
+      const circular = model.lines.some(line => /^\s*circle\(/.test(line));
+      const baseline = circular ? 400 : 175;
+      const scale = Math.min(safeWidth / baseline, safeHeight / baseline,
+        safeWidth / Math.max(1, bounds.maxX - bounds.minX), safeHeight / Math.max(1, bounds.maxY - bounds.minY)) * (settings.zoom || 1);
+      const x = width / 2 - (bounds.minX + bounds.maxX) / 2 * scale;
+      const y = height / 2 + (bounds.minY + bounds.maxY) / 2 * scale;
+      camera = {scale, x, y};
+      set(svg, {viewBox: '0 0 ' + width + ' ' + height});
+      set(strokes, {transform: 'translate(' + x + ' ' + y + ') scale(' + scale + ' ' + -scale + ')'});
+      set(origin, {transform: 'translate(' + x + ' ' + y + ')'});
+      lastZoom = settings.zoom;
+      lastGrid = settings.grid;
+      drawRulers();
+    }
+
+    function drawRulers() {
+      const {scale, x, y} = camera;
+      const major = scaleStep(43 / scale);
+      const spacing = major * scale / 4;
+      set(dots, {x: x - spacing / 2, y: y - spacing / 2, width: spacing, height: spacing});
+      set(dot, {cx: spacing / 2, cy: spacing / 2});
+      gridPattern.style.display = settings.grid === false ? "none" : "";
+      gridLines.style.display = settings.grid === false ? "none" : "";
+      const xs = axisValues(-x / scale, (width - x) / scale, major);
+      const ys = axisValues((y - height) / scale, y / scale, major);
+      const gx = n => rounded(x + n * scale);
+      const gy = n => rounded(y - n * scale);
+      const grid = xs.map(n => 'M' + gx(n) + ' 0V' + height).concat(ys.map(n => 'M0 ' + gy(n) + 'H' + width));
+      gridLines.setAttribute("d", grid.join(""));
+      axes.replaceChildren();
+      calibration.replaceChildren();
+      const axisInk = {stroke: "#84ad99", "stroke-width": 1, opacity: .69};
+      polyline(axes, 'M0 ' + y + 'H' + width + 'M' + x + ' 0V' + height, axisInk);
+      polyline(axes, xs.map(n => 'M' + gx(n) + ' ' + (y - 2.6) + 'v5.2').concat(ys.map(n => 'M' + (x - 2.6) + ' ' + gy(n) + 'h5.2')).join(""), axisInk);
+      // Numeric coordinates occupy the periphery to leave the ink unobstructed.
+      for (const value of xs) {
+        const px = gx(value);
+        if (px < 34 || px > width - 25) continue;
+        label(calibration, String(value), {x: px, y: height - 8, "text-anchor": "middle", opacity: .77});
+      }
+      for (const value of ys) {
+        const py = gy(value);
+        if (py < 21 || py > height - 27) continue;
+        label(calibration, String(value), {x: 8, y: py - 5, opacity: .77});
+      }
+      if (y > 11 && y < height - 15) label(calibration, "X", {x: width - 12, y: y - 7, "text-anchor": "middle", "font-weight": 700});
+      if (x > 18 && x < width - 20) label(calibration, "Y", {x: x + 8, y: 16, "font-weight": 700});
+      const right = width - 9;
+      const bottom = height - 9;
+      polyline(calibration, 'M9 17V9H17M' + (right - 8) + ' 9H' + right + 'v8M9 ' + (bottom - 8) + 'v8h8M' + (right - 8) + ' ' + bottom + 'h8v-8', {stroke: "#98b8a9", "stroke-width": 1, opacity: .53});
+      // Keep the base fill behind all marks when a separate theme styles the host.
+      backdrop.setAttribute("fill", "#102523");
+    }
+
+    function drawTurn(op, fraction, px, py) {
+      turn.setAttribute("d", "");
+      if (!op || op.kind !== "left" || fraction <= .008 || Math.abs(op.value * fraction) < 1) return;
+      const radius = 23;
+      const point = a => [rounded(px + radius * Math.cos(radians(a))), rounded(py - radius * Math.sin(radians(a)))].join(" ");
+      const swept = op.value * fraction;
+      const start = op.start.h;
+      const sweep = swept > 0 ? 0 : 1;
+      const arc = 'A23 23 0 0 ' + sweep + ' ';
+      turn.setAttribute("d", 'M' + point(start) + arc + point(start + swept / 2) + arc + point(start + swept));
+    }
+
+    function render() {
+      if (!model) return;
+      if (!camera || lastGrid !== settings.grid || lastZoom !== settings.zoom) updateCamera();
+      const op = model.ops[currentCount];
+      const pose = op ? TurtleEngine.sample(op, currentFraction) : model.ops.at(-1)?.end || initialPose;
+      for (const entry of geometry) {
+        const progress = entry.index < currentCount ? 1 : entry.index === currentCount ? currentFraction : 0;
+        if (entry.progress === progress) continue;
+        entry.progress = progress;
+        entry.group.setAttribute("display", progress > 0 ? "inline" : "none");
+        if (progress > 0) {
+          const path = progress >= 1 ? entry.full : partialStroke(entry.op, progress, pose);
+          entry.ink.setAttribute("d", path);
+          entry.under.setAttribute("d", path);
+        }
+      }
+      const px = rounded(camera.x + pose.x * camera.scale);
+      const py = rounded(camera.y - pose.y * camera.scale);
+      set(turtle.group, {transform: 'translate(' + px + ' ' + py + ') rotate(' + rounded(-pose.h) + ')'});
+      // The shell stays recognizable as its rim picks up the current pen color.
+      turtle.shell.setAttribute("stroke", pose.color === "ink" ? "#c1e1a6" : penColor(pose.color));
+      drawTurn(op, currentFraction, px, py);
+    }
+
+    function draw(nextModel, completedCount = 0, fraction = 0, options = {}) {
+      if (model !== nextModel) {
+        model = nextModel;
+        camera = undefined;
+        prepareGeometry();
+      }
+      currentCount = Math.max(0, Math.min(model.ops.length, Math.floor(completedCount)));
+      currentFraction = Math.max(0, Math.min(1, fraction));
+      settings = options;
+      render();
+    }
+
+    function resize() {
+      const w = svg.clientWidth;
+      const h = svg.clientHeight;
+      if (w && h && (w !== width || h !== height)) {
+        width = w;
+        height = h;
+        camera = undefined;
+        render();
+      }
+    }
+
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(resize) : null;
+    if (observer) observer.observe(svg);
+    else window.addEventListener("resize", resize);
+    return {draw, destroy() {
+      if (observer) observer.disconnect();
+      else window.removeEventListener("resize", resize);
+    }};
+  }
+
+  globalThis.TurtleStage = {mount};
+})();
+
+</script><script>
+(function () {
+  "use strict";
+
+  const ns = "http://www.w3.org/2000/svg";
+  const icons = {
+    code: ["m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"],
+    sliders: ["M3 7h5m4 0h9M3 17h11m4 0h3", "M8 4v6m4-6v6m2 4v6m4-6v6"],
+    copy: ["M8 8h11v13H8z", "M16 5V3H4v14h1"],
+    check: ["m4 12 5 5L20 6"],
+    reset: ["M4 10a8 8 0 1 1 .8 7", "M4 4v6h6"],
+    plus: ["M5 12h14m-7-7v14"],
+    minus: ["M5 12h14"]
+  };
+
+  function icon(name) {
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.75");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    for (const d of icons[name]) {
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", d);
+      svg.append(path);
+    }
+    return svg;
+  }
+
+  function el(tag, name, text) {
+    const node = document.createElement(tag);
+    if (name) node.className = name;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function button(label, className, iconName, withText) {
+    const node = el("button", className);
+    node.type = "button";
+    node.title = label;
+    node.setAttribute("aria-label", label);
+    node.append(icon(iconName));
+    if (withText) node.append(document.createTextNode(label));
+    return node;
+  }
+
+  function makeHeader(label, iconName, action) {
+    const header = el("div", "ti-header");
+    const title = el("h2", "ti-heading");
+    const mark = el("span", "ti-mark");
+    mark.append(icon(iconName));
+    title.append(mark, document.createTextNode(label));
+    header.append(title, action);
+    return header;
+  }
+
+  function highlight(line) {
+    const fragment = document.createDocumentFragment();
+    const tokens = /("(?:[^"\\]|\\.)*"|\b(?:from|import|for|in)\b|\b(?:shape|range|circle|forward|left|color|done)\b|-?\b\d+(?:\.\d+)?\b)/g;
+    let last = 0;
+    for (const match of line.matchAll(tokens)) {
+      fragment.append(document.createTextNode(line.slice(last, match.index)));
+      const token = match[0];
+      let category = "fn";
+      if (token.startsWith('"')) category = "string";
+      else if (/^-?\d/.test(token)) category = "number";
+      else if (/^(from|import|for|in)$/.test(token)) category = "keyword";
+      fragment.append(el("span", "ti-" + category, token));
+      last = match.index + token.length;
+    }
+    fragment.append(document.createTextNode(line.slice(last)));
+    return fragment;
+  }
+
+  function mount(sourceContainer, paramsContainer, actions) {
+    sourceContainer.classList.add("ti-card", "ti-source");
+    paramsContainer.classList.add("ti-card", "ti-params");
+    const copy = button("コードをコピー", "ti-icon-button", "copy", false);
+    const copyStatus = el("span", "ti-copy-status");
+    copyStatus.setAttribute("role", "status");
+    const copyGroup = el("div", "ti-copy-group");
+    copyGroup.append(copyStatus, copy);
+    const code = el("ol", "ti-lines");
+    code.setAttribute("aria-label", "Pythonのプログラム");
+    const sourceHeader = makeHeader("Pythonコード", "code", copyGroup);
+    const provenance = el("span", "ti-provenance");
+    sourceHeader.firstElementChild.append(provenance);
+    sourceContainer.replaceChildren(sourceHeader, code);
+
+    let model = null;
+    let preset = null;
+    let values = {};
+    let textKey = "";
+    let activeLine = null;
+    let activeIteration = null;
+    let copyTimer;
+    let nextFieldId = 0;
+
+    copy.addEventListener("click", async () => {
+      if (!model) return;
+      const source = model.lines.join("\n");
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(source);
+        copied = true;
+      } catch {
+        const previous = document.activeElement;
+        const field = el("textarea", "ti-clipboard-fallback");
+        field.value = source;
+        sourceContainer.append(field);
+        field.select();
+        try { copied = document.execCommand("copy"); } catch { /* Selectable code remains available. */ }
+        field.remove();
+        previous?.focus({preventScroll: true});
+      }
+      clearTimeout(copyTimer);
+      copyStatus.textContent = copied ? "コピーしました" : "コードを選択してコピー";
+      copy.replaceChildren(icon(copied ? "check" : "copy"));
+      copyTimer = setTimeout(() => {
+        copyStatus.textContent = "";
+        copy.replaceChildren(icon("copy"));
+      }, 2200);
+    });
+
+    const reset = button("元の値に戻す", "ti-reset", "reset", true);
+    reset.addEventListener("click", () => actions.onReset());
+    const body = el("div", "ti-fields");
+    const countNote = el("p", "ti-limit-note");
+    const trials = el("div", "ti-trials");
+    trials.setAttribute("role", "group");
+    trials.setAttribute("aria-label", "回数と角度を変えて試す");
+    const trialSets = {
+      walk: [{count: 3, angle: 120}, {count: 5, angle: 144}],
+      rings: [{count: 3, angle: 120}, {count: 8, angle: 45}]
+    };
+    paramsContainer.replaceChildren(makeHeader("引数を変える", "sliders", reset), body, countNote, trials);
+    const fields = {};
+
+    for (const key of ["count", "size", "angle"]) {
+      const row = el("div", "ti-row");
+      const label = el("label", "ti-label");
+      const func = el("code", "ti-function");
+      const descriptors = el("div", "ti-descriptors");
+      descriptors.append(label, func);
+      const group = el("div", "ti-stepper");
+      const field = el("input", "ti-input");
+      field.type = "text";
+      field.inputMode = key === "angle" ? "text" : "numeric";
+      field.setAttribute("role", "spinbutton");
+      field.autocomplete = "off";
+      field.spellcheck = false;
+      field.id = "turtle-parameter-" + (++nextFieldId) + "-" + key;
+      label.htmlFor = field.id;
+      const minus = button("", "ti-step", "minus", false);
+      const plus = button("", "ti-step", "plus", false);
+      group.append(minus, field, plus);
+
+      row.append(descriptors, group);
+      body.append(row);
+      fields[key] = {field, label, func, plus, minus, min: 0, max: 0};
+
+      function normalise(value) {
+        const {min, max} = fields[key];
+        return Math.min(max, Math.max(min, value));
+      }
+      function publish(value) {
+        if (value !== values[key]) {
+          values = {...values, [key]: value};
+          actions.onChange({...values});
+        }
+      }
+      function changeBy(delta) {
+        const next = normalise(values[key] + delta);
+        field.value = String(next);
+        publish(next);
+      }
+      minus.addEventListener("click", () => changeBy(-1));
+      plus.addEventListener("click", () => changeBy(1));
+
+      function readValue() {
+        const raw = field.value.normalize("NFKC").trim().replace(/^−/, "-");
+        return /^-?\d+$/.test(raw) ? Number(raw) : NaN;
+      }
+      field.addEventListener("input", event => {
+        if (event.isComposing) return;
+        const next = readValue();
+        if (Number.isSafeInteger(next) && normalise(next) === next) publish(next);
+      });
+      field.addEventListener("blur", () => {
+        const entered = readValue();
+        const next = Number.isFinite(entered) ? normalise(entered) : values[key];
+        field.value = String(next);
+        publish(next);
+      });
+      field.addEventListener("keydown", event => {
+        if (event.isComposing) return;
+        if (event.key === "Enter") {
+          event.preventDefault();
+          field.blur();
+        } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+          event.preventDefault();
+          changeBy(event.key === "ArrowUp" ? 1 : -1);
+        } else if (event.key === "Home" || event.key === "End") {
+          // Normal text cursor movement remains available while editing.
+          if (!event.ctrlKey && !event.metaKey) return;
+          event.preventDefault();
+          const next = event.key === "Home" ? fields[key].min : fields[key].max;
+          field.value = String(next);
+          publish(next);
+        }
+      });
+    }
+
+    function syncField(key, name, func, min, max, unit, changedPreset) {
+      const control = fields[key];
+      const value = values[key];
+      control.min = min;
+      control.max = max;
+      control.label.textContent = name;
+      control.func.textContent = func;
+      control.field.setAttribute("aria-valuemin", min);
+      control.field.setAttribute("aria-valuemax", max);
+      control.field.setAttribute("aria-valuenow", value);
+      control.field.setAttribute("aria-valuetext", value + unit);
+      control.field.title = name + "（" + min + " ～ " + max + unit + "）";
+      const hasFocus = document.activeElement === control.field;
+      if (!hasFocus || changedPreset || Number(control.field.value.normalize("NFKC")) !== value) {
+        control.field.value = String(value);
+      }
+      for (const [node, delta, word] of [[control.minus, -1, "減らす"], [control.plus, 1, "増やす"]]) {
+        const accessible = name + "を1" + unit + word;
+        node.setAttribute("aria-label", accessible);
+        node.title = accessible;
+        node.disabled = value + delta < min || value + delta > max;
+      }
+    }
+
+    function setModel(nextPreset, params, nextModel) {
+      const changedPreset = preset?.id !== nextPreset.id;
+      preset = nextPreset;
+      model = nextModel;
+      values = {...params};
+      const original = ["count", "size", "angle"].every(key => values[key] === preset.defaults[key]);
+      provenance.textContent = original ? "元の値" : "練習値";
+      provenance.classList.toggle("ti-modified", !original);
+      const samples = trialSets[preset.id] || [];
+      if (changedPreset) {
+        trials.hidden = !samples.length;
+        trials.replaceChildren();
+        if (samples.length) {
+          trials.append(el("span", "ti-trials-label", "試す"));
+          for (const sample of samples) {
+            const chip = el("button", "ti-trial", sample.count + "回・" + sample.angle + "°");
+            chip.type = "button";
+            chip.title = "繰り返し" + sample.count + "回、左に" + sample.angle + "度";
+            chip.addEventListener("click", () => actions.onChange({...values, ...sample}));
+            trials.append(chip);
+          }
+        }
+      }
+      samples.forEach((sample, i) => {
+        trials.children[i + 1].setAttribute("aria-pressed", values.count === sample.count && values.angle === sample.angle);
+      });
+      const nextKey = model.lines.join("\n");
+      if (nextKey !== textKey) {
+        textKey = nextKey;
+        const lines = model.lines.map((line, i) => {
+          const li = el("li", "ti-line");
+          const index = el("span", "ti-line-number", String(i + 1));
+          index.setAttribute("aria-hidden", "true");
+          const content = el("code", "ti-source-text");
+          content.append(highlight(line));
+          li.append(index, content);
+          return li;
+        });
+        code.replaceChildren(...lines);
+        activeLine = null;
+        activeIteration = null;
+      }
+      syncField("count", "繰り返し回数", "range()", 0, preset.colored ? 5 : 36, "回", changedPreset);
+      syncField("size", preset.kind === "circle" ? "円の半径" : "進む距離", preset.kind + "()", 1, 250, "", changedPreset);
+      syncField("angle", "左に回る角度", "left() · °", -360, 360, "度", changedPreset);
+      countNote.textContent = preset.colored ? "色が5つなので、繰り返しは5回まで。" : "";
+      countNote.hidden = !preset.colored;
+    }
+
+    function setStep(line, iteration) {
+      if (line === activeLine && iteration === activeIteration) return;
+      const previous = activeLine == null ? null : code.children[activeLine - 1];
+      if (previous && activeLine !== line) {
+        previous.classList.remove("ti-active");
+        previous.removeAttribute("aria-current");
+      }
+      activeLine = line;
+      activeIteration = iteration;
+      const current = line == null ? null : code.children[line - 1];
+      if (current) {
+        current.classList.add("ti-active");
+        current.setAttribute("aria-current", "step");
+      }
+    }
+    return {setModel, setStep};
+  }
+  window.TurtleInspector = {mount};
+})();
+
+</script><script>
+(() => {
+  'use strict';
+
+  const guides = {
+    help: {
+      title: '使い方',
+      body: `
+        <ol class="guide-steps">
+          <li><strong>プログラムを選ぶ</strong><p>4 つのプログラムを切り替えられます。まず、コードからカメの通る道を予想してみましょう。</p></li>
+          <li><strong>再生して、1行ずつ確かめる</strong><p>再生すると、実行中の行とカメの動きが連動します。一時停止したら、1行ずつ進めて、位置と向きの変化を見比べましょう。</p></li>
+          <li><strong>引数をひとつ変えてみる</strong><p>繰り返す回数、進む距離や円の半径、回転角を変えられます。たとえば角度だけを変え、同じ回数でどんな線を描くか試してみましょう。</p></li>
+        </ol>
+        <p class="guide-note">「元の値に戻す」を押すと、選んだプログラムの引数が元に戻ります。</p>`
+    },
+    commands: {
+      title: '命令ガイド',
+      body: `
+        <p class="guide-intro">カメは原点 (0, 0) から右（東）を向いて出発します。右向きが 0°、上向きが 90° です。</p>
+        <dl class="guide-list">
+          <div><dt><code>forward(d)</code></dt><dd>今向いている方向に <var>d</var> だけ進んで、直線を引きます。向きはそのままです。</dd></div>
+          <div><dt><code>left(a)</code></dt><dd>その場で左（反時計回り）に <var>a</var> 度回ります。回転中は線を引きません。負の角度を指定すると右に回ります。</dd></div>
+          <div><dt><code>circle(r)</code></dt><dd>半径 <var>r</var> が正のとき、カメの左側に中心をとり、反時計回りに円を描きます。1周すると、位置も向きも描く前と同じになります。</dd></div>
+          <div><dt><code>for i in range(n):</code></dt><dd>字下げされた命令を <var>n</var> 回繰り返します。<code>i</code> は 0 から始まり、1ずつ増えます。</dd></div>
+          <div><dt><code>color(col[i])</code></dt><dd>リスト <code>col</code> の添字 <code>i</code> にある色に切り替えます。実習例の最初の線は <code>col[0]</code> の <code>orange</code> です。</dd></div>
+          <div><dt><code>from turtle import *</code></dt><dd>タートルの命令を、<code>forward()</code> のように名前だけで呼び出せるようにします。</dd></div>
+          <div><dt><code>shape("turtle")</code></dt><dd>画面上のカーソルをカメの姿にします。</dd></div>
+          <div><dt><code>done()</code></dt><dd>Pythonの描画ウィンドウを開いたまま、操作を待ちます。最後の図とカメの向きを確認できます。</dd></div>
+        </dl>`
+    }
+  };
+
+  const css = `
+    .guide-dialog {
+      box-sizing: border-box; color: #172b26; background: #fbfaf5; border: 1px solid #b9c9bf;
+      border-radius: 19px; padding: 0; width: min(550px, calc(100vw - 28px));
+      max-height: min(85vh, 730px); max-height: min(85dvh, 730px); margin: auto;
+      overflow: auto; overscroll-behavior: contain; text-align: left;
+      box-shadow: 0 18px 80px #061b1b4a;
+      font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    }
+    .guide-dialog::backdrop { background: rgba(11, 29, 24, .55); }
+    .guide-dialog .guide-head {
+      position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between;
+      align-items: center; gap: 16px; min-height: 70px; padding: 12px 26px;
+      background: #fbfaf5; border-bottom: 1px solid #d6ded4; box-sizing: border-box;
+    }
+    .guide-dialog .guide-title { color: #152d24; font-size: 1.37rem; line-height: 1.4; letter-spacing: .015em; margin: 0; }
+    .guide-dialog .guide-close {
+      display: grid; place-items: center; box-sizing: border-box; width: 40px; height: 40px; padding: 0;
+      flex: 0 0 auto; background: #eff3eb; color: #294336; border: 1px solid #d2dccf; border-radius: 50%; cursor: pointer;
+    }
+    .guide-dialog .guide-close:hover { background: #e1ecdc; }
+    .guide-dialog .guide-close:focus-visible { outline: 3px solid #21805b; outline-offset: 2px; }
+    .guide-dialog .guide-body { padding: 22px 26px 26px; font-size: 1rem; line-height: 1.7; }
+    .guide-dialog .guide-intro { margin: 0 0 14px; }
+    .guide-dialog .guide-steps { list-style: decimal; padding-left: 1.55em; margin: 0; }
+    .guide-dialog .guide-steps li { margin: 0 0 18px; padding-left: .22em; }
+    .guide-dialog .guide-steps li::marker { font-weight: 700; color: #29734b; }
+    .guide-dialog .guide-steps strong { color: #172b26; font-weight: 700; }
+    .guide-dialog .guide-steps p { color: #344b40; margin: .2em 0 0; }
+    .guide-dialog .guide-note { margin: 18px 0 0; padding: 12px 15px; background: #eaf2e6; border-radius: 9px; color: #294634; }
+    .guide-dialog .guide-list { margin: 0; }
+    .guide-dialog .guide-list > div { padding: 12px 0; border-top: 1px solid #d9e0d5; }
+    .guide-dialog .guide-list > div:last-child { padding-bottom: 0; }
+    .guide-dialog .guide-list dt, .guide-dialog .guide-list dd { margin: 0; }
+    .guide-dialog .guide-list dd { color: #344b40; margin-top: 4px; }
+    .guide-dialog .guide-list code, .guide-dialog .guide-list var {
+      color: #20573d; font: .91em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere;
+    }
+    .guide-dialog .guide-list dt code { display: inline-block; padding: 3px 7px; background: #e9f0e5; border-radius: 4px; font-weight: 600; }
+    @media (max-width: 440px) {
+      .guide-dialog .guide-head { padding: 9px 17px; min-height: 58px; }
+      .guide-dialog .guide-body { padding: 17px; }
+    }`;
+
+  let dialog;
+  let previousFocus;
+
+  function buildDialog() {
+    const style = document.createElement('style');
+    style.textContent = css;
+    document.head.append(style);
+
+    dialog = document.createElement('dialog');
+    dialog.className = 'guide-dialog';
+    dialog.setAttribute('aria-labelledby', 'turtle-guide-title');
+    dialog.innerHTML = `
+      <header class="guide-head">
+        <h2 class="guide-title" id="turtle-guide-title"></h2>
+        <button class="guide-close" type="button" aria-label="閉じる" autofocus>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="guide-body"></div>`;
+    document.body.append(dialog);
+
+    dialog.querySelector('.guide-close').addEventListener('click', () => dialog.close());
+    function outside(event) {
+      const box = dialog.getBoundingClientRect();
+      return event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom;
+    }
+    let pointerStartedOutside = false;
+    dialog.addEventListener('pointerdown', event => {
+      pointerStartedOutside = event.target === dialog && outside(event);
+    });
+    dialog.addEventListener('click', event => {
+      if (pointerStartedOutside && event.target === dialog && outside(event)) dialog.close();
+      pointerStartedOutside = false;
+    });
+    dialog.addEventListener('close', () => {
+      if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+      previousFocus = null;
+    });
+  }
+
+  window.TurtleGuide = {
+    open(name, triggerElement) {
+      if (!Object.hasOwn(guides, name)) return;
+      if (!dialog) buildDialog();
+      if (!dialog.open) previousFocus = triggerElement || document.activeElement;
+      dialog.querySelector('.guide-title').textContent = guides[name].title;
+      dialog.querySelector('.guide-body').innerHTML = guides[name].body;
+      if (!dialog.open) dialog.showModal();
+      dialog.scrollTop = 0;
+      dialog.querySelector('.guide-close').focus({ preventScroll: true });
+    }
+  };
+})();
+
+</script><script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const engine = window.TurtleEngine;
+  const presets = engine.presets;
+  const meta = {
+    flower: {title: "カラーサークル", label: "実習 · 応用3", hint: "円を1周したあと、次の円を描き始めるときのカメの向きに注目しよう。"},
+    star: {title: "スターかめ", label: "実習 · 応用2", hint: "色が変わるたびに、次の線はどの向きに伸びるだろう。"},
+    rings: {title: "円と回転", label: "練習 · 円", hint: "円を1周すると、カメはどの位置に、どの向きで戻ってくるだろう。"},
+    walk: {title: "前進と回転", label: "練習 · 直進", hint: "最後の left() まで実行したときの、カメの位置と向きを予想しよう。"}
+  };
+  const icons = {
+    flower: Array.from({length:5},(_,i)=>'<circle cx="20" cy="13" r="7" transform="rotate('+-35*i+' 20 20)"/>').join(""),
+    star: '<path d="m20 4.5 9.1 28.2L5.3 15.3h29.4L10.8 32.7Z"/>',
+    rings: '<path d="M19.7 24.5c-4 0-9-3-9-9a9 9 0 1 1 9 9Z"/><path stroke-dasharray="2 2.4" d="M20 24.5c0-5.2 3.4-9.2 8.5-9.2a8.5 8.5 0 0 1 .4 17c-5.2 0-8.9-3.5-8.9-7.8Z"/>',
+    walk: '<path d="m6 29 15-.1 0-17"/><path d="m17.7 16 3.4-4.6 3.4 4.6"/><circle cx="6" cy="29" r="2"/><path opacity=".6" stroke-dasharray="2 2.4" d="M26 29h7M25 25a6 6 0 0 0-3.9-3.9"/>'
+  };
+  function makeCards() {
+    for (const preset of presets) {
+      const entry = meta[preset.id];
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "preset " + preset.id;
+      button.dataset.id = preset.id;
+      button.setAttribute("aria-pressed", "false");
+      button.innerHTML = '<span class="preset-thumb"><svg viewBox="0 0 40 40" aria-hidden="true">'+icons[preset.id]+'</svg></span><span class="preset-copy"><span class="preset-type">'+entry.label+'</span><span class="preset-name">'+entry.title+'</span></span><span class="chosen" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>';
+      button.addEventListener("click", () => {if (selected.id !== preset.id) select(preset);});
+      $("preset-list").append(button);
+    }
+  }
+  // A pen-plotter study. The ink follows one continuous hypotrochoid.
+  function makeEmblem() {
+    const point = t => [198+56*Math.cos(t)+29*Math.cos(2.75*t),59+31*Math.sin(t)-25*Math.sin(2.75*t)];
+    const pts = Array.from({length:900},(_,i)=>point(8*Math.PI*i/899).map(n=>n.toFixed(2)).join(" "));
+    const end = point(8*Math.PI);
+    $("plot-emblem").innerHTML = '<defs><pattern id="plate-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#b4c4ae"/></pattern><linearGradient id="plate-ink"><stop stop-color="#317450"/><stop offset=".68" stop-color="#609559"/><stop offset="1" stop-color="#99ac70"/></linearGradient></defs><rect x="36" y="9" width="281" height="98" fill="url(#plate-dots)" opacity=".65"/><g fill="none" stroke="#a3b39e" stroke-width=".8"><path d="M43 58h264M196 4v108" stroke-dasharray="3 4"/><path d="M45 12h8m-4-4v8m258 86h8m-4-4v8"/></g><path d="M'+pts.join("L")+'" fill="none" stroke="url(#plate-ink)" stroke-width="1.65"/><g transform="translate('+end[0]+' '+end[1]+') rotate(-18)"><rect x="-11" y="-10" width="22" height="20" rx="8" fill="#f7f8f3"/><svg x="-15" y="-15" width="30" height="30" color="#3f6748"><use href="#turtle"/></svg></g>';
+  }
+  const settings = new Map(presets.map(p => [p.id, {...p.defaults}]));
+  let selected = presets[0], model, mode = "idle";
+  let cursor = 0, part = 0, speed = 1, frame = 0, lastTime = null;
+  let grid = true, zoomIndex = 2, expanded = false, restoreMode = "idle";
+  const zooms = [0.5,0.75,1,1.25,1.5,2,3];
+  let feedbackKey = "", cardButtons, inertBefore = [];
+  const pen = document.createElement("div");
+  pen.className = "pen-legend";
+  document.querySelector(".drawing").append(pen);
+  const stage = TurtleStage.mount($("stage"));
+  const inspector = TurtleInspector.mount($("source"),$("params"),{
+    onChange: applyParameters,
+    onReset: () => applyParameters({...selected.defaults})
+  });
+  function stopClock() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0; lastTime = null;
+  }
+  function select(preset) {
+    stopClock();
+    selected = preset;
+    model = engine.build(selected, settings.get(selected.id));
+    cursor = 0; part = 0; zoomIndex = 2;
+    mode = preset.colored ? "preview" : "idle"; restoreMode = "idle"; feedbackKey = "";
+    for (const button of cardButtons) {
+      const chosen = button.dataset.id === selected.id;
+      button.classList.toggle("selected",chosen);
+      button.setAttribute("aria-pressed",chosen);
+    }
+    inspector.setModel(selected, settings.get(selected.id), model);
+    render();
+  }
+  function applyParameters(params) {
+    stopClock();
+    settings.set(selected.id,{...params});
+    model = engine.build(selected, params);
+    mode = mode === "preview" || mode === "done" ? "preview" : "idle";
+    restoreMode = "idle";
+    cursor = 0; part = 0; feedbackKey = "";
+    inspector.setModel(selected,params,model);
+    render();
+  }
+  function togglePreview() {
+    stopClock();
+    if (mode === "preview") mode = restoreMode;
+    else {
+      restoreMode = mode === "run" || mode === "step" ? "paused" : mode;
+      mode = "preview";
+    }
+    render();
+  }
+  function restart() {
+    stopClock(); cursor = 0; part = 0; mode = "idle"; restoreMode = "idle"; render();
+  }
+  function startClock(nextMode) {
+    stopClock(); mode = nextMode; render();
+    frame = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (mode === "run" || mode === "step") {stopClock(); mode = "paused"; render(); return;}
+    if (mode === "preview" || mode === "done") {cursor = 0; part = 0;}
+    startClock("run");
+  }
+  function nextStep() {
+    if (mode === "preview" || mode === "done") {cursor = 0; part = 0;}
+    if (mode === "step") {cursor++; part = 0;}
+    if (cursor >= model.ops.length) {stopClock();mode = "done";render();return;}
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      stopClock();cursor++;part=0;mode=cursor===model.ops.length?"done":"paused";render();return;
+    }
+    startClock("step");
+  }
+  function previousStep() {
+    stopClock();
+    if (mode === "preview") cursor = model.ops.length;
+    cursor = part > 0 && mode !== "preview" ? cursor : Math.max(0,cursor-1);
+    part = 0;mode = cursor ? "paused" : "idle";render();
+  }
+  function tick(now) {
+    if (mode !== "run" && mode !== "step") return;
+    if (lastTime === null) lastTime = now;
+    let dt = Math.min(120,now-lastTime)*speed;
+    lastTime = now;
+    while (dt > 0 && cursor < model.ops.length) {
+      const duration = model.ops[cursor].duration;
+      const remaining = duration*(1-part);
+      if (dt < remaining) {part += dt/duration; break;}
+      dt -= remaining; cursor++; part = 0;
+      if (cursor === model.ops.length) {mode = "done";break;}
+      if (mode === "step") {mode = "paused";break;}
+    }
+    render();
+    if (mode === "run" || mode === "step") frame=requestAnimationFrame(tick);
+    else stopClock();
+  }
+  function seek(index) {
+    stopClock();
+    cursor=Math.max(0,Math.min(model.ops.length,index));part=0;
+    mode=cursor===model.ops.length?"done":cursor===0?"idle":"paused";
+    render();
+  }
+  function describe(op,active) {
+    const params=settings.get(selected.id);
+    switch(op.kind) {
+      case "import": return "turtle モジュールから、描画に使う命令を読み込みます。";
+      case "shape": return "カーソルの形をカメにします。出発点は原点 (0, 0)、向きは右（0°）です。";
+      case "palette": return "5つの色をリスト col に用意します。最初の色の添字は 0 です。";
+      case "loop": return op.loopFinished ? (params.count ? "指定した "+params.count+" 回の繰り返しが終わり、ループを抜けます。" : "range(0) は空なので、字下げされた行を飛ばします。") : (op.iteration+1)+" 回目の繰り返しです。i に "+op.iteration+" を入れて、字下げされた行へ進みます。";
+      case "color": return "col["+op.iteration+"] の "+op.value+" を次の線の色にします。";
+      case "forward": return "今向いている方向へ "+op.value+" 進み、線を引きます。カメの向きは "+format(op.start.h)+"° のままです。";
+      case "circle": return active ? "カメの左側に中心をとり、半径 "+op.value+" の円周に沿って進みます。" : "半径 "+op.value+" の円を1周し、描き始めの位置と向きに戻りました。";
+      case "left": return op.value===0 ? "回転角は 0°。位置も向きも変わりません。" : "その場で"+(op.value>0?"左":"右")+"に "+Math.abs(op.value)+"° 回り、向きを "+format(op.start.h)+"° から "+format(op.end.h)+"° に変えます。";
+      case "done": return "すべての描画が終わりました。カメが最後にいる位置と向きを確かめよう。";
+    }
+  }
+  function format(n) {const rounded=Math.round(n*10)/10;return String(Object.is(rounded,-0)?0:rounded);}
+  function changeText(node,value) {if(node.textContent!==value)node.textContent=value;}
+  function render() {
+    const total=model.ops.length;
+    const isPreview=mode==="preview", active=mode==="run"||mode==="step", moving=part>0||active;
+    const shown=isPreview?total:cursor;
+    const fraction=isPreview?0:part;
+    const opIndex=active||part>0?cursor:cursor-1;
+    const op=isPreview?null:model.ops[opIndex];
+    stage.draw(model,shown,fraction,{grid,zoom:zooms[zoomIndex]});
+    const pose=shown===total?model.ops[total-1].end:engine.sample(model.ops[shown],fraction);
+    let i = null;
+    for(let k=isPreview?total-1:Math.min(opIndex,total-1);k>=0;k--) {
+      if(model.ops[k].iteration!==null){i=model.ops[k].iteration;break;}
+    }
+    changeText($("pos-x"),format(pose.x));changeText($("pos-y"),format(pose.y));
+    changeText($("heading"),String(Math.round(pose.h * 10) / 10 % 360) +"°");changeText($("iteration"),i===null?"—":String(i));
+    const key=[selected.id,mode,opIndex,pose.color].join("/");
+    if (key!==feedbackKey) {
+      feedbackKey=key;
+      inspector.setStep(op?.line??null,op?.iteration??null);
+      const title= isPreview||!op ? "観察のヒント" : op.line+" 行目　"+model.lines[op.line-1].trim();
+      changeText($("op-title"),title);
+      changeText($("op-desc"),isPreview||!op ? meta[selected.id].hint : describe(op,moving));
+      const label={idle:"実行前",preview:"プレビュー",run:"再生中",step:"ステップ実行",paused:"一時停止",done:"実行完了"}[mode];
+      
+      changeText($("state-label"),label);$("plot-badge").dataset.mode=mode;
+      const shortCode=op?.kind==="palette" ? "col = […]" : op ? model.lines[op.line-1].trim() : "";
+      changeText($("badge-code"),op ? op.line+"行目 · "+shortCode : "");
+      $("badge-code").hidden=!op;
+      $("preview").setAttribute("aria-pressed",isPreview);
+      $("preview").title=isPreview?"完成図を閉じて実行位置に戻る":"完成図を表示";
+      $("play").querySelector("use").setAttribute("href",active?"#i-pause":"#i-play");
+      changeText($("play").querySelector("span"),active?"一時停止":mode==="paused"?"再開":mode==="done"?"もう一度":"再生");
+      $("prev").disabled=!isPreview&&cursor===0&&part===0;
+      $("restart").disabled=mode==="idle";
+      const ink=pose.color==="ink"?"標準色":pose.color;
+      const colors=engine.colors.slice(0,settings.get(selected.id).count);
+      if (isPreview && selected.colored && colors.length) {
+        pen.innerHTML='<span>描画色</span><span class="swatches">'+colors.map(c=>'<i style="--swatch:'+c+'" title="'+c+'"></i>').join("")+'</span>';
+        pen.setAttribute("aria-label","描画色 "+colors.join(", "));
+      } else {
+        pen.innerHTML='<span>ペン</span><i style="--swatch:'+(pose.color==="ink"?"#86e3ab":pose.color)+'"></i><span>'+ink+'</span>';pen.setAttribute("aria-label","ペンの色 "+ink);
+      }
+    }
+    const progress=$("progress");
+    progress.max=total;progress.value=shown;
+    progress.style.setProperty("--fill",100*(shown+fraction)/total+"%");
+    progress.setAttribute("aria-valuetext",shown+" / "+total+" ステップ");
+    changeText($("progress-text"),shown+" / "+total);
+    changeText($("zoom"),Math.round(zooms[zoomIndex]*100)+"%");
+    $("minus").disabled=zoomIndex===0;$("plus").disabled=zoomIndex===zooms.length-1;
+  }
+  function setExpanded(value) {
+    expanded=value;
+    const studio=$("studio"), button=$("expand");
+    studio.classList.toggle("enlarged",value);document.body.classList.toggle("zoomed",value);
+    button.setAttribute("aria-pressed",value);
+    button.setAttribute("aria-label",value?"拡大表示を閉じる":"キャンバスを拡大表示");
+    button.title=value?"拡大表示を閉じる":"拡大表示";
+    button.querySelector("use").setAttribute("href",value?"#i-minimize":"#i-expand");
+    if (value) {
+      inertBefore=[...document.querySelectorAll(".masthead,.intro,.preset-list,.inspector-column,.operation,.footer")].map(el=>[el,el.inert]);
+      inertBefore.forEach(([el])=>el.inert=true);
+    } else {inertBefore.forEach(([el,prev])=>el.inert=prev);inertBefore=[];}
+    button.focus({preventScroll:true});
+  }
+  makeCards();makeEmblem();cardButtons=[...$("preset-list").children];
+  $("play").addEventListener("click",play);
+  $("step").addEventListener("click",nextStep);
+  $("prev").addEventListener("click",previousStep);
+  $("restart").addEventListener("click",restart);
+  $("progress").addEventListener("input",ev=>seek(Number(ev.target.value)));
+  $("speed").addEventListener("change",ev=>{speed=Number(ev.target.value);});
+  $("preview").addEventListener("click",togglePreview);
+  $("grid").addEventListener("click",()=>{grid=!grid;$("grid").setAttribute("aria-pressed",grid);render();});
+  $("minus").addEventListener("click",()=>{zoomIndex=Math.max(0,zoomIndex-1);render();});
+  $("plus").addEventListener("click",()=>{zoomIndex=Math.min(zooms.length-1,zoomIndex+1);render();});
+  $("zoom").addEventListener("click",()=>{zoomIndex=2;render();});
+  $("expand").addEventListener("click",()=>setExpanded(!expanded));
+  document.addEventListener("keydown",ev=>{if(expanded&&ev.key==="Escape"){ev.preventDefault();setExpanded(false);}});
+  document.querySelectorAll("[data-guide]").forEach(button=>button.addEventListener("click",()=>{
+    if(mode==="run"||mode==="step"){stopClock();mode="paused";render();}
+    TurtleGuide.open(button.dataset.guide,button);
+  }));
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden&&(mode==="run"||mode==="step")){stopClock();mode="paused";render();}
+  });
+  select(presets[0]);
+})();
+
+</script>
+</body></html>

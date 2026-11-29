@@ -36,6 +36,11 @@ python3 _ops/check_public.py       # 公開安全ゲート（push 前に必ず�
 `_ops/manifest.toml` が唯一の正本。回の一覧・POINT と節の対応・配信先はここだけで持つ。
 回フォルダと `index.html` は生成物なので手で書かない。
 
+## 情報Ⅰの一覧（joho1）
+
+回の一覧（`index.html`）の先頭に、`../joho1/`（学習ノート・ベストフィット・Web資料を章と POINT の順に並べた一覧）への案内のカードを置いている。
+Web 資料を新しく公開したら `../joho1/_ops/hub.toml` に 1 行足し、`build_hub.py` で組み直す。詳細は `CLAUDE.md` §5。
+
 ## 注意
 
 このリポジトリは **public**。`_teacher/` と `02_プリント/`（解答を含む）は `.gitignore` で外してある。
