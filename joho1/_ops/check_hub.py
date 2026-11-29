@@ -15,7 +15,7 @@
   S  ファイルが 120KB 以下
   F  joho1/ の下のファイル名が ASCII で、「学習ノート」「ベストフィット」「_source」を含まない
   J  <script> の中身が node --check を通る（node は PATH から探す。無ければ飛ばしてそう書く）
-  P  強調（対策しにくい箇所）の見出し・札の字・data-until・4 つまでのリンクの行き先と並びが hub.toml の [pickup] と一致する
+  P  強調（授業で多く扱えなかった箇所）の見出し・札の字・data-until・4 つまでのリンクの行き先と並びが hub.toml の [pickup] と一致する
      （[pickup] が無ければ頁にも無い）。until が YYYY-MM-DD。期限で消す書き方（Asia/Tokyo・?today）が頁にある
   D  期限の日付（「12/6」「12月6日」の形。全角も）が、画面に出る字と alt・aria-label・title の中に無い
   I  <img> の src が img/ の webp で実物があり、width・height が実物の大きさと同じで、alt が書いてある。joho1/img/ の合計が 300KB 以下。

@@ -41,11 +41,11 @@ python-sci _ops/check_hub.py      # 出荷の門。exit 0 でなければ出さ�
 説明は 360px 幅で 2 行に収まる長さにする（build が超えたら警告する）。
 Web資料に `art`（下の「絵」）を付けると、「2学期のWeb資料」の行の脇に立つ。付けなくても崩れない。
 
-## 強調（`[pickup]`。いちばん上の「対策しにくい箇所」）
+## 強調（`[pickup]`。いちばん上の「授業で多く扱えなかった箇所」）
 
 ```toml
 [pickup]
-heading = "対策しにくい箇所"     # 2 行・1 行 7 字まで（超えると build が止まる）
+heading = "授業で多く扱えなかった箇所"     # 2 行・1 行 8 字まで（超えると build が止まる）。切れ目は build_hub.py の CUTS
 sign    = "期末テスト応援してます！"          # 荷物が掲げる札の字。2 行・1 行 7 字まで（同じ）
 until   = "2026-12-06"               # この日まで出す（引用符つきの YYYY-MM-DD）
 urls    = ["turtle-lab/", "subnet-mask/", "情報Ⅰ_2学期/python特講/", "https://mikikof.github.io/programming-lab/"]   # [[tools]] の url を 1〜4 つ。書いた順に並ぶ

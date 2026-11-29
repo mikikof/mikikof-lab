@@ -314,7 +314,7 @@ def load_tango(cfg: dict) -> dict:
 
 
 def check_pickup(cfg: dict) -> None:
-    """「対策しにくい箇所」の期限と行き先を確かめる。"""
+    """「授業で多く扱えなかった箇所」の期限と行き先を確かめる。"""
     pk = cfg.get("pickup")
     if not pk:
         return
@@ -449,7 +449,7 @@ svg.a{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-widt
 .op::after{content:"";position:absolute;inset:2px;border:1px solid #f7c6bf;border-radius:3px}
 .card:active{background:var(--sky1)}.card:active .op{background:#bb251e}
 .many .hd{--sg:clamp(92px,24.6vw,104px)}
-.many .hd h2{font-size:clamp(28px,9.2vw,40px);padding-bottom:12px}
+.many .hd h2{font-size:clamp(19px,calc((100vw - 148px)/8),36px);padding-bottom:14px}
 .fr.q{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tile{grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:1fr auto!important;align-items:center;gap:6px 8px;min-height:0;padding:7px}
 .tile .sc{width:60px;height:60px;min-height:0;border:2px solid var(--navy);border-radius:4px;overflow:hidden;background:#fff}
@@ -679,7 +679,7 @@ footer p{padding:12px var(--gut) 0;font-size:15px;color:var(--ink2)}
  .card{grid-template-columns:minmax(0,1fr);grid-template-rows:200px auto}
  .sc{min-height:0;border-right:0;border-bottom:2px solid var(--navy)}
  .tx{padding:10px 14px 14px}.tx .t{font-size:20px}.tx .d{margin-bottom:12px}
- .many .hd{--sg:100px}.many .hd h2{font-size:40px;padding-bottom:14px}
+ .many .hd{--sg:100px}.many .hd h2{font-size:clamp(31px,calc((100vw - 230px)/13),40px);padding-bottom:14px}
 .fr.q{gap:10px}.tile{padding:10px;column-gap:14px}.tile .sc{width:72px;height:72px;border:2px solid var(--navy)}.tile .tx{padding:0}.tile .tx .t{font-size:20px}.tile .u{font-size:15px}.tile .op{height:38px;font-size:16px}
 .fr.one{grid-template-columns:minmax(0,1fr)}
 .fr.one .card{grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto}
@@ -736,7 +736,7 @@ html:not([data-f]) .hl .col{grid-template-columns:minmax(0,1fr) var(--bf)}html:n
  .sc{min-height:100%;border-bottom:0;border-right:2px solid var(--navy)}
  .tx{padding:8px 10px 10px}.tx .t{font-size:18px}.tx .d{margin-bottom:8px}
  .fr.one .card{grid-template-columns:112px minmax(0,1fr)}.fr.one .sc{min-height:100%}
-.many .hd{--sg:98px}.many .hd h2{font-size:32px;padding-bottom:10px}
+.many .hd{--sg:98px}.many .hd h2{font-size:24px;padding-bottom:16px}
 .fr.q{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{padding:6px;column-gap:7px}.tile .sc{width:46px;height:46px;min-height:0;border:2px solid var(--navy)}.tile .tx{padding:0}.tile .tx .t{font-size:15.5px}.tile .u{font-size:12px;letter-spacing:-.02em}.tile .op{height:34px;font-size:15px}
  .tango{margin:22px 0 0;grid-template-columns:auto minmax(0,1fr) auto 20px;gap:0 12px;padding:0 10px 0 12px}
  .tango .td{display:none}
@@ -758,7 +758,7 @@ html:not([data-f]) .hl .col{grid-template-columns:minmax(0,1fr) var(--bf)}html:n
 @media(min-width:1140px){
  main{grid-template-columns:372px minmax(0,1fr)}
  .hd{--sg:108px}.hd h2{font-size:37px}
-.many .hd{--sg:100px}.many .hd h2{font-size:37px}.tile .sc{width:54px;height:54px}.tile .tx .t{font-size:16.5px}.tile .u{font-size:13px}
+.many .hd{--sg:100px}.many .hd h2{font-size:28px;padding-bottom:16px}.tile .sc{width:54px;height:54px}.tile .tx .t{font-size:16.5px}.tile .u{font-size:13px}
  .card{grid-template-columns:132px minmax(0,1fr)}
  .fr.one .card{grid-template-columns:132px minmax(0,1fr)}
 }
@@ -771,7 +771,7 @@ html:not([data-f]) .hl .col{grid-template-columns:minmax(0,1fr) var(--bf)}html:n
  .sc{min-height:100%;border-bottom:0;border-right:2px solid var(--navy)}
  .tx{padding:7px 10px 9px}.tx .t{font-size:17px}.tx .d{margin-bottom:7px}
  .fr.one{grid-template-columns:minmax(0,1fr)}
- .many .hd{--sg:94px}.many .hd h2{font-size:32px;padding-bottom:8px}.fr.q{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .many .hd{--sg:94px}.many .hd h2{font-size:29px;padding-bottom:8px}.fr.q{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .tile{padding:6px 8px;grid-template-columns:auto minmax(0,1fr) 92px!important;grid-template-rows:auto!important}.tile .sc{width:56px;height:56px;min-height:0;border:2px solid var(--navy)}
  .tile .tx{padding:0}.tile .tx .t{font-size:16.5px}.tile .u{font-size:13px}.tile .op{grid-column:auto;height:38px}
 }
@@ -1072,12 +1072,12 @@ LEX = ["サブネット", "マスク", "ネットワーク", "セキュリティ
 # 規則では正しく切れない題（題の全体 → | で切り方を書く）
 CUTS = {"情報セキュリティと法規": "情報セキュリティ|と法規",
         "デジタル化された情報とその表し方": "デジタル化された|情報と|その表し方",
-        "対策しにくい箇所": "対策しにくい|箇所", "期末テスト応援してます！": "期末テスト|応援してます！"}
+        "授業で多く扱えなかった箇所": "授業で多く|扱えなかった箇所", "期末テスト応援してます！": "期末テスト|応援してます！"}
 TITLE_EM = 10      # 題の 1 文節の幅の上限（和字 1・英数字 0.55）。超えると 320px で語の途中で折れる
 BF_EM = 7.5        # ベストフィットの欄（表の右の細い列）の上限。超える題は字を 13px にする（8.5 まで）
 BF_MAX = 8.5
 TILE_EM, TILE_SUB = 5, 7  # 強調を 3 つ以上並べるときの、タイルの名前の 1 行と、その下の 1 行の上限
-HEAD_EM, SIGN_EM = 7, 7   # 強調の見出しと札の 1 行の上限（どちらも 2 行まで）
+HEAD_EM, SIGN_EM = 8, 7   # 強調の見出しと札の 1 行の上限（どちらも 2 行まで）
 NBSP, WJ = " ", "⁠"
 _HEAD = "一-龥々〇ァ-ヶA-Za-z0-9「『（("
 
