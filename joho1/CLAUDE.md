@@ -98,7 +98,7 @@ hub.toml の `[tango]` は、強調の区画の下の入口と、強調が無い
 - Turtle Lab・サブネットマスク特講: 同じ `_ops/inject_backlinks.py` が、`</head>` の前の `<style>` と `<body>` の直後の細い帯（家の印＋「情報Ⅰ」）の 2 つを入れる。塊を外すと、本人の 1 本と 1 バイトも違わない。1 本を新しくしたら、置き換えてから流し直し、`--check` を通す。帯の色は一覧の上の帯（紺・金の二重線・淡い金の明朝）に合わせてあり、一覧の色を変えたら `CSS_BAR` も合わせて流し直す。
 - 学習ノートとベストフィットの一覧（`lectures/index.html`・`practices/index.html`）: 塊の案内のほかに、上のパンくずの先頭と下の「← 情報Ⅰ」も `../joho1/` へ向ける（どちらも 44px の押せる所）。この 2 か所は頁の本文なので、直した頁は commit するまで `--check` が HEAD との違いで止まる。
 - 2学期の回の一覧と回の頁: いちばん上の帯（家の印＋「情報Ⅰ」。Turtle Lab と同じ紺と金）と下のボタンを `情報Ⅰ_2学期/_ops/build_kai.py` が出す（下は、一覧が「情報Ⅰへ」、回の頁が「回の一覧へ」と「情報Ⅰへ」）。`index.html` を手で直さない。
-- 単語帳: `flashcards/_ops/app.html` の上の「情報Ⅰの一覧」。`flashcards/_ops/build.py` で組み直す。
+- 単語帳: 画面の上の「情報Ⅰの一覧」。画面の型は my-company の `education/high-school/資料/tango/app/src/index.html`（private）にあり、`tools/build.py --public` で組んで `flashcards/index.html` へ写す（`flashcards/CLAUDE.md` §1）。
 
 ## 公開安全と文章
 

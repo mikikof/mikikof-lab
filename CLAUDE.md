@@ -15,7 +15,7 @@
 | **Interactive Lecture Lab**(授業用HTMLスライド) | `lectures/` | `/lectures/` | [lectures/CLAUDE.md](lectures/CLAUDE.md) |
 | **Interactive Practice Lab**(演習用HTML教材) | `practices/` | `/practices/` | [practices/CLAUDE.md](practices/CLAUDE.md) |
 | **Quiz Form Kit**(Google フォーム小テスト作成キット / GAS) | `quiz/` | `/quiz/` | [quiz/CLAUDE.md](quiz/CLAUDE.md) |
-| **Flashcards**(情報Ⅰの単語帳。POINT 1〜31 の用語をカード・赤シート・4択・辞書で回す HTML 単一ファイル) | `flashcards/` | `/flashcards/` | [flashcards/CLAUDE.md](flashcards/CLAUDE.md)。正本は `flashcards/_ops/terms.json`、組むのは `flashcards/_ops/build.py`。`index.html` は生成物なので直接直さない |
+| **Flashcards**(情報Ⅰの単語帳。POINT 1〜31 の用語をカード・赤シート・4択・辞書で回す HTML 単一ファイル) | `flashcards/` | `/flashcards/` | [flashcards/CLAUDE.md](flashcards/CLAUDE.md)。語の正本は `flashcards/_ops/terms.json`。画面とアクションは my-company の `education/high-school/資料/tango/app/`（private）で組み、`index.html` はその写しなので直接直さない |
 | **情報Ⅰ 2学期**(50分授業1回ぶんの集約ハブ) | `情報Ⅰ_2学期/` | `/情報Ⅰ_2学期/` | [情報Ⅰ_2学期/CLAUDE.md](情報Ⅰ_2学期/CLAUDE.md) |
 | **Python Lab**(情報Ⅰ Python 特講。ポータルのカード 07・情報Ⅰの一覧の「ほかの道具」) | `情報Ⅰ_2学期/python特講/` | `/情報Ⅰ_2学期/python特講/` | 正本は my-company の `education/high-school/python特講/CLAUDE.md`。ここの `index.html` は組んだ 1 本の写しで、直接直さない |
 | **情報Ⅰの一覧**(学習ノート・ベストフィット・Web資料を章と POINT の順に並べた一覧。ポータルのカード 00) | `joho1/` | `/joho1/` | [joho1/CLAUDE.md](joho1/CLAUDE.md)。正本は `joho1/_ops/hub.toml`、生成は `joho1/_ops/build_hub.py`。`index.html` は生成物なので直接直さない |
